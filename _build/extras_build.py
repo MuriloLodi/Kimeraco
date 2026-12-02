@@ -184,6 +184,9 @@ PRECO_FAQ = [
     ("Por que um site custa tão diferente de um lugar para outro?", "Porque o preço junta coisas diferentes: tema pronto ou design exclusivo, quem escreve os textos, quantas páginas, se tem loja, integrações, SEO e suporte. Dois orçamentos só são comparáveis quando incluem as mesmas coisas."),
     ("Site feito em Wix ou construtor pronto é mais barato?", "A mensalidade pode parecer menor, mas você paga para sempre, fica preso à plataforma e o resultado costuma ser mais lento e genérico. Para quem quer só testar uma ideia pode servir; para empresa que quer aparecer no Google, um site próprio costuma compensar."),
     ("Loja virtual custa quanto?", "Loja virtual tem orçamento próprio, porque o valor muda com a plataforma (Shopify, WooCommerce ou sob medida), o número de produtos e as integrações. Fora a criação, existe a mensalidade da plataforma e as taxas do meio de pagamento."),
+    ("Quanto tempo leva para fazer um site?", "Na Kimera, de 15 a 30 dias, conforme o tamanho do projeto. O que mais atrasa costuma ser a espera por textos, fotos e aprovações, então ter esse material em mãos encurta o prazo."),
+    ("Vale a pena escolher o orçamento mais barato?", "Só se ele incluir o que você precisa. Um site barato que não aparece no Google, demora para abrir no celular ou deixa o domínio no nome de outra pessoa acaba saindo caro. Compare o que está incluso antes de comparar o valor."),
+    ("O que devo mandar para pedir um orçamento de site?", "O que sua empresa faz, quem é o seu cliente, quais páginas você imagina, se já tem logo, textos e fotos, e um ou dois sites de que você gosta. Com isso dá para fechar escopo e valor sem ficar no chute."),
     ("Como peço um orçamento na Kimera?", "Pelo WhatsApp: conte o que sua empresa faz, o que precisa no site e se já tem logo, textos e fotos. A resposta vem com escopo, prazo e valor fechado. O pagamento é 50% na entrada e 50% na entrega, por Pix, transferência ou cartão."),
 ]
 
@@ -192,8 +195,8 @@ def gerar_guia_preco(g):
     E = g.E
     path = "/quanto-custa-um-site/"
     trail = [("Início", "/"), ("Quanto custa um site", path)]
-    title = "Quanto Custa um Site? O que Define o Preço e Como Comparar Orçamentos | Kimera Co."
-    desc = "Quanto custa criar um site: o que faz o preço subir ou descer, os custos fixos (domínio, hospedagem, e-mail) e um checklist para comparar orçamentos sem cair em armadilha."
+    title = "Quanto Custa Fazer um Site em 2026? Custos e Orçamento | Kimera Co."
+    desc = "Quanto custa fazer um site em 2026: o que pesa no preço de cada tipo de site, os custos fixos (domínio, hospedagem, e-mail), custos escondidos e como pedir um orçamento certo."
     msg = "Olá! Li o guia no site da Kimera Co. e quero um orçamento para o meu site."
     tabela = [
         ("Domínio .com.br", "Cerca de R$ 40 por ano", "Registro direto no Registro.br, no seu CPF ou CNPJ."),
@@ -223,13 +226,73 @@ def gerar_guia_preco(g):
         "Tem contrato com escopo, prazo e forma de pagamento?",
     ]
     lis = "\n".join(f"            <li>{i}</li>" for i in checklist)
+    tipos = [
+        ("Landing page", "/landing-page/", "Quem vende um produto ou serviço só, ou roda anúncio", "Uma página longa. Pesam a copy de venda, a velocidade e a integração com WhatsApp, formulário ou pixel de anúncio.", "Menor"),
+        ("Site institucional", "/site-institucional/", "Empresa que quer ser encontrada e passar confiança", "Número de páginas, quem escreve os textos e se entra identidade visual junto.", "Intermediário"),
+        ("Site com blog", "/servicos.html", "Quem quer atrair visita pelo Google com conteúdo", "Painel para publicar, modelo de artigo e os primeiros textos, se forem escritos por nós.", "Intermediário"),
+        ("Loja virtual", "/loja-virtual/", "Quem vende online com carrinho e pagamento", "Plataforma, quantidade de produtos cadastrados, frete, meio de pagamento e integrações.", "Maior"),
+    ]
+    linhas_tipos = "\n".join(
+        f'            <tr><th scope="row"><a href="{u}">{E(t)}</a></th><td>{E(p)}</td><td>{E(o)}</td><td>{E(r)}</td></tr>'
+        for t, u, p, o, r in tipos
+    )
+    armadilhas = [
+        "<strong>Domínio no nome da agência.</strong> Se o registro não está no seu CPF ou CNPJ, trocar de fornecedor vira dor de cabeça.",
+        "<strong>Mensalidade obrigatória para o site continuar no ar.</strong> Pergunte se dá para levar o site para outra hospedagem e o que acontece se você parar de pagar.",
+        "<strong>Fidelidade e multa.</strong> Contratos de 12 ou 24 meses aparecem escondidos em planos com entrada baixa.",
+        "<strong>Ajuste cobrado à parte.</strong> Algumas propostas não incluem nenhuma rodada de alteração antes da entrega.",
+        "<strong>Texto e foto por sua conta, sem aviso.</strong> Se a proposta não diz quem produz o conteúdo, o site pode ficar parado esperando por você.",
+        "<strong>Site que ninguém acha.</strong> Sem títulos, velocidade e Search Console, o site existe, mas não aparece no Google.",
+    ]
+    lis_armadilhas = "\n".join(f"            <li>{i}</li>" for i in armadilhas)
+    pedido = [
+        ("O que a empresa faz", "Uma ou duas frases sobre o que você vende e em que cidade ou região atende."),
+        ("Quem é o seu cliente", "Quem compra de você e o que essa pessoa procura antes de chamar."),
+        ("Páginas que você imagina", "Pode ser uma lista simples: início, serviços, sobre, contato. A gente ajusta depois."),
+        ("O material que já existe", "Logo, textos, fotos, Instagram. Quanto mais pronto, menor o escopo."),
+        ("Sites de referência", "Um ou dois sites de que você gosta, de qualquer ramo. Ajuda a acertar o estilo."),
+        ("Prazo", "Se existe uma data, como uma inauguração ou uma campanha, avise logo no começo."),
+    ]
     body = f"""    <section class="kp-hero" aria-labelledby="h1">
       <div class="container">
         {g.breadcrumb_html(trail)}
         <p class="kp-eyebrow">Guia · atualizado em 2026</p>
-        <h1 class="kp-h1" id="h1">Quanto custa <em>um site profissional</em>?</h1>
-        <p class="kp-lead">Resposta honesta: depende do que entra no projeto. Um site de três páginas com texto pronto e um site completo com identidade visual e loja são trabalhos muito diferentes. Este guia mostra o que define o preço, os custos que aparecem depois e como comparar orçamentos de lugares diferentes.</p>
+        <h1 class="kp-h1" id="h1">Quanto custa <em>fazer um site</em> em 2026?</h1>
+        <p class="kp-lead">Resposta honesta: depende do que entra no projeto. Um site de três páginas com texto pronto e um site completo com identidade visual e loja são trabalhos muito diferentes. Este guia mostra o que pesa no preço de cada tipo de site, os custos que aparecem depois e como pedir um orçamento que dê para comparar.</p>
 {g.acoes(msg)}
+        <dl class="kp-facts">
+          <div class="kp-fact"><dt>Criação</dt><dd>Pagamento único, sob orçamento</dd></div>
+          <div class="kp-fact"><dt>Domínio .com.br</dt><dd>Cerca de R$ 40 por ano</dd></div>
+          <div class="kp-fact"><dt>Prazo comum</dt><dd>De 15 a 30 dias</dd></div>
+          <div class="kp-fact"><dt>Pagamento</dt><dd>50% na entrada, 50% na entrega</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="kp-section" aria-labelledby="res-t">
+      <div class="container kp-split">
+        <div><h2 class="kp-h2" id="res-t">A resposta curta</h2></div>
+        <div class="kp-prose">
+          <p>O preço de um site é a soma de duas partes. A primeira é a <strong>criação</strong>, paga uma vez, que muda conforme o tipo de site, o número de páginas, quem escreve os textos e o que precisa ser integrado. A segunda são os <strong>custos de manter o site no ar</strong>: domínio, hospedagem e, se você quiser, e-mail profissional e manutenção.</p>
+          <p>Por isso a mesma pergunta recebe respostas tão diferentes. Um orçamento só faz sentido quando diz o que está incluso. Mais abaixo tem uma lista de perguntas para fazer antes de fechar com qualquer pessoa, inclusive com a gente.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="kp-section" aria-labelledby="tip-t">
+      <div class="container">
+        <div class="kp-head">
+          <h2 class="kp-h2" id="tip-t">Quanto custa cada tipo de site</h2>
+          <p class="kp-sub">O tipo de site é o que mais mexe no valor. A última coluna compara os tipos entre si, do menor investimento ao maior.</p>
+        </div>
+        <div class="kp-table-wrap">
+          <table class="kp-table">
+            <thead><tr><th scope="col">Tipo</th><th scope="col">Para quem</th><th scope="col">O que pesa no preço</th><th scope="col">Investimento</th></tr></thead>
+            <tbody>
+{linhas_tipos}
+            </tbody>
+          </table>
+        </div>
       </div>
     </section>
 
@@ -274,6 +337,41 @@ def gerar_guia_preco(g):
       </div>
     </section>
 
+    <section class="kp-section" aria-labelledby="arm-t">
+      <div class="container kp-split">
+        <div>
+          <h2 class="kp-h2" id="arm-t">Custos escondidos que aparecem depois</h2>
+          <p class="kp-sub">O valor de entrada baixo às vezes esconde um custo que só aparece meses depois.</p>
+        </div>
+        <ul class="kp-list">
+{lis_armadilhas}
+        </ul>
+      </div>
+    </section>
+
+    <section class="kp-section" aria-labelledby="ped-t">
+      <div class="container">
+        <div class="kp-head">
+          <h2 class="kp-h2" id="ped-t">Como pedir um orçamento de site e receber um valor certo</h2>
+          <p class="kp-sub">Quanto mais claro o pedido, mais exato o orçamento. Mande isto para qualquer profissional e compare as respostas.</p>
+        </div>
+        <div class="kp-grid">
+{_cards(g, pedido, num=True)}
+        </div>
+      </div>
+    </section>
+
+    <section class="kp-section" aria-labelledby="diy-t">
+      <div class="container kp-split">
+        <div><h2 class="kp-h2" id="diy-t">Fazer sozinho ou contratar?</h2></div>
+        <div class="kp-prose">
+          <p><strong>Fazer sozinho</strong> num construtor como Wix ou similares custa pouco para começar e serve para testar uma ideia. Em troca, você paga a mensalidade enquanto o site existir, gasta horas aprendendo a ferramenta e costuma ficar com um site mais lento e parecido com muitos outros.</p>
+          <p><strong>Contratar</strong> custa mais no começo, mas o site sai pensado para o seu cliente, rápido no celular e pronto para o Google, com domínio e hospedagem no seu nome. Para empresa que quer receber contato pelo site, essa costuma ser a conta que fecha.</p>
+          <p>Se você já tem um site e só precisa que alguém cuide dele, veja a <a href="/manutencao-de-sites/">manutenção de sites</a>. Para e-mail com o nome da empresa, veja <a href="/email-profissional/">e-mail profissional</a>.</p>
+        </div>
+      </div>
+    </section>
+
     <section class="kp-section" aria-labelledby="ex-t">
       <div class="container kp-split">
         <div><h2 class="kp-h2" id="ex-t">Três projetos, três escopos</h2></div>
@@ -295,7 +393,7 @@ def gerar_guia_preco(g):
 
 {g.cta('Quer saber quanto fica <em style="font-style:normal;color:var(--c-accent)">o seu site</em>?', 'Manda o que sua empresa faz e o que precisa. A resposta vem pelo WhatsApp com escopo, prazo e valor fechado.', msg)}"""
     graph = [
-        {"@type": "Article", "@id": g.SITE + path + "#artigo", "headline": "Quanto custa um site profissional?",
+        {"@type": "Article", "@id": g.SITE + path + "#artigo", "headline": "Quanto custa fazer um site em 2026?",
          "description": desc, "inLanguage": "pt-BR", "url": g.SITE + path, "datePublished": "2026-11-21",
          "dateModified": g.HOJE, "author": g.org_ref(), "publisher": g.org_ref(),
          "image": g.SITE + "/assets/img/og-kimera.jpg", "mainEntityOfPage": g.SITE + path},
