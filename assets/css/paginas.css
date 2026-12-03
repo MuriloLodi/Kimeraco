@@ -127,3 +127,36 @@
 a.kp-card { transition: border-color .2s ease; }
 a.kp-card:hover { border-color: var(--c-accent); }
 @media (max-width: 400px) { .kp-h1 { font-size: 2.05rem; } }
+
+/* ─── Blog e oferta Site Simples (02/12/2026) ─── */
+.kp-meta { margin-top: var(--sp-24); font-family: var(--font-mono); font-size: var(--t-xs); color: rgba(255, 255, 255, 0.64); }
+.kp-hero--post .kp-h1 { font-size: clamp(2rem, 5vw, 3.6rem); max-width: 22ch; }
+.kp-section--post .container { display: grid; grid-template-columns: minmax(0, 70ch) minmax(0, 320px); gap: var(--sp-64); align-items: start; justify-content: space-between; }
+@media (max-width: 1024px) { .kp-section--post .container { grid-template-columns: minmax(0, 1fr); gap: var(--sp-48); } }
+.kp-article h2 { margin: var(--sp-48) 0 var(--sp-16); font-size: clamp(1.4rem, 3vw, 1.9rem); font-weight: 700; letter-spacing: -0.02em; line-height: 1.2; color: var(--c-white); }
+.kp-article h2:first-child { margin-top: 0; }
+.kp-article ul, .kp-article ol { margin: var(--sp-16) 0 0; padding-left: 1.3em; display: grid; gap: 10px; }
+.kp-article li::marker { color: var(--c-accent); }
+.kp-article ul + p, .kp-article ol + p, .kp-article .kp-table-wrap + p, .kp-article figure + p { margin-top: var(--sp-20); }
+.kp-article .kp-table-wrap { margin-top: var(--sp-20); }
+.kp-article .kp-table { font-size: .95rem; }
+.kp-oferta { position: sticky; top: calc(var(--nav-h) + 24px); }
+.kp-oferta .kp-actions { flex-direction: column; margin-top: var(--sp-24); }
+.kp-oferta .kp-actions .btn { justify-content: center; }
+.kp-oferta-t { font-size: 1.25rem; font-weight: 700; line-height: 1.25; }
+.kp-oferta p { margin-top: var(--sp-12); color: var(--c-white-72); line-height: 1.7; }
+@media (max-width: 1024px) { .kp-oferta { position: static; } }
+.kp-shot { margin: 0 0 var(--sp-24); border: 1px solid var(--c-border); border-radius: var(--r-lg); overflow: hidden; background: var(--c-black-200); }
+.kp-shot img { display: block; width: 100%; height: auto; }
+.kp-shot figcaption { padding: 12px 16px; font-size: var(--t-sm); color: rgba(255, 255, 255, 0.64); border-top: 1px solid var(--c-border); }
+.kp-shot--phone { max-width: 300px; margin: var(--sp-24) auto; }
+.kp-grid--posts { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+@media (max-width: 1024px) { .kp-grid--posts { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 640px) { .kp-grid--posts { grid-template-columns: minmax(0, 1fr); } }
+.kp-post { display: flex; flex-direction: column; }
+.kp-post-t { margin-top: var(--sp-12); font-size: 1.35rem; font-weight: 700; letter-spacing: -0.01em; line-height: 1.25; color: var(--c-white); }
+.kp-list--x li::before { content: "×"; color: rgba(255, 255, 255, 0.45); }
+.kp-card > p + .kp-actions { margin-top: var(--sp-20); }
+.kp-card .kp-list + p { margin-top: var(--sp-20); }
+.kp-oferta { min-width: 0; }
+.kp-oferta .kp-actions .btn { width: 100%; white-space: normal; text-align: center; padding-left: 20px; padding-right: 20px; }

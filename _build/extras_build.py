@@ -94,7 +94,7 @@ def gerar_segmento(g, s):
           <ul class="kp-list" style="margin-top:var(--sp-24)">
 {_lis(s['erros'])}
           </ul>
-          <div class="kp-prose" style="margin-top:var(--sp-32)"><p><strong>Qual plano escolher:</strong> {E(s['plano'])} <a href="/planos.html">Ver planos</a>.</p></div>
+          <div class="kp-prose" style="margin-top:var(--sp-32)"><p><strong>Qual plano escolher:</strong> {E(s['plano'])} {'<a href="/site-barato/">Conheça o Site Simples</a> ou <a href="/planos.html">veja os planos</a>.' if s.get('oferta') else '<a href="/planos.html">Ver planos</a>.'}</p></div>
         </div>
       </div>
     </section>
@@ -141,8 +141,8 @@ def gerar_hub_segmentos(g):
     E = g.E
     path = HUB
     trail = [("Início", "/"), ("Sites por segmento", path)]
-    title = "Sites por Segmento: Advogados, Clínicas, Restaurantes e Mais | Kimera Co."
-    desc = "Criação de sites pensados para cada tipo de negócio: advogados, clínicas, dentistas, psicólogos, contabilidade, restaurantes, imobiliárias e oficinas."
+    title = "Sites por Segmento: Confeitarias, Salões, MEI, Clínicas e Mais | Kimera Co."
+    desc = "Sites pensados para cada tipo de negócio: confeitarias, salões, MEI, oficinas, restaurantes, clínicas, dentistas, psicólogos, advogados, contabilidade e imobiliárias."
     msg = "Olá! Vim pelo site da Kimera Co. e quero um orçamento de site."
     cards = "\n".join(
         f'          <a class="kp-card" href="/{s["slug"]}/" style="display:block"><h3>Site para {E(s["nome"].lower())}</h3><p>{E(s["lead"].split(". ")[0])}.</p></a>'
@@ -179,7 +179,7 @@ def gerar_hub_segmentos(g):
 
 
 PRECO_FAQ = [
-    ("Quanto custa um site simples?", "Depende do que \"simples\" significa no seu caso: quantas páginas, quem escreve os textos, se entra identidade visual. Por isso a Kimera não trabalha com tabela fixa: você conta o que precisa e recebe uma proposta com valor fechado. Fora a criação, há o domínio, de cerca de R$ 40 por ano no Registro.br para .com.br."),
+    ("Quanto custa um site simples?", "Depende do que \"simples\" significa no seu caso: quantas páginas, quem escreve os textos, se entra identidade visual. Para quem precisa de uma página só, a Kimera tem o Site Simples, de uma página, com preço fixo. Para o resto, você conta o que precisa e recebe uma proposta com valor fechado. Fora a criação, há o domínio, de cerca de R$ 40 por ano no Registro.br para .com.br."),
     ("Quanto custa manter um site por mês?", "Depende de como ele foi feito. Sites estáticos podem ficar em hospedagens gratuitas ou baratas; sites com painel ou loja têm mensalidade de hospedagem ou de plataforma. Se quiser terceirizar atualizações e suporte, existe a manutenção mensal, orçada conforme o site."),
     ("Por que um site custa tão diferente de um lugar para outro?", "Porque o preço junta coisas diferentes: tema pronto ou design exclusivo, quem escreve os textos, quantas páginas, se tem loja, integrações, SEO e suporte. Dois orçamentos só são comparáveis quando incluem as mesmas coisas."),
     ("Site feito em Wix ou construtor pronto é mais barato?", "A mensalidade pode parecer menor, mas você paga para sempre, fica preso à plataforma e o resultado costuma ser mais lento e genérico. Para quem quer só testar uma ideia pode servir; para empresa que quer aparecer no Google, um site próprio costuma compensar."),
@@ -227,6 +227,7 @@ def gerar_guia_preco(g):
     ]
     lis = "\n".join(f"            <li>{i}</li>" for i in checklist)
     tipos = [
+        ("Site de uma página", "/site-barato/", "MEI e pequeno negócio que está começando", "Modelo pronto adaptado à sua marca, uma página só e texto a partir de um questionário. Na Kimera é o Site Simples, com preço fixo.", "Menor"),
         ("Landing page", "/landing-page/", "Quem vende um produto ou serviço só, ou roda anúncio", "Uma página longa. Pesam a copy de venda, a velocidade e a integração com WhatsApp, formulário ou pixel de anúncio.", "Menor"),
         ("Site institucional", "/site-institucional/", "Empresa que quer ser encontrada e passar confiança", "Número de páginas, quem escreve os textos e se entra identidade visual junto.", "Intermediário"),
         ("Site com blog", "/servicos.html", "Quem quer atrair visita pelo Google com conteúdo", "Painel para publicar, modelo de artigo e os primeiros textos, se forem escritos por nós.", "Intermediário"),

@@ -77,7 +77,9 @@ FOOTER = """  <footer role="contentinfo">
           <ul>
             <li><a href="/criacao-de-sites/">Atendimento no Brasil</a></li>
             <li><a href="/segmentos/">Sites por segmento</a></li>
+            <li><a href="/site-barato/">Site simples (uma página)</a></li>
             <li><a href="/quanto-custa-um-site/">Quanto custa um site</a></li>
+            <li><a href="/blog/">Blog</a></li>
             <li><a href="/freelancer-de-sites/">Freelancer de sites</a></li>
             <li><a href="/portfolio.html">Portfólio</a></li>
             <li><a href="/planos.html">Planos</a></li>
@@ -154,7 +156,7 @@ def faq_html(faq):
     return f'      <div class="kp-faq">\n{itens}\n      </div>'
 
 
-def page(path, title, description, body, graph, og_image="/assets/img/og-kimera.jpg", wpp_msg=None):
+def page(path, title, description, body, graph, og_image="/assets/img/og-kimera.jpg", wpp_msg=None, og_type="website"):
     url = SITE + path
     orc = wpp(wpp_msg or "Olá! Vim pelo site da Kimera Co. e quero um orçamento de site.")
     schema = {"@context": "https://schema.org", "@graph": graph}
@@ -170,7 +172,7 @@ def page(path, title, description, body, graph, og_image="/assets/img/og-kimera.
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
   <link rel="canonical" href="{url}">
   <meta property="og:locale" content="pt_BR">
-  <meta property="og:type" content="website">
+  <meta property="og:type" content="{og_type}">
   <meta property="og:site_name" content="Kimera Co.">
   <meta property="og:title" content="{E(title)}">
   <meta property="og:description" content="{E(description)}">
@@ -519,6 +521,8 @@ def main():
         pass
     from extras_build import gerar_extras
     gerados += gerar_extras(sys.modules[__name__])
+    from blog import gerar_blog
+    gerados += gerar_blog(sys.modules[__name__])
     escrever_sitemap([p for _, p in gerados])
     print(f"{len(gerados)} páginas geradas.")
 

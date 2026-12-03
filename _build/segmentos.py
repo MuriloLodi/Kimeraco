@@ -2,10 +2,11 @@
 # Cada segmento tem contexto, estrutura de páginas, regras do conselho e FAQ próprios.
 # Regras de conselho: escreva só o que é seguro e geral; o cliente confirma o detalhe com o conselho dele.
 
-def G(slug, nome, singular, title, desc, h1, lead, contexto, estrutura, regras_titulo, regras, erros, faq, plano, imagem=None):
+def G(slug, nome, singular, title, desc, h1, lead, contexto, estrutura, regras_titulo, regras, erros, faq, plano, imagem=None, oferta=False):
+    # oferta=True: a página indica o Site Simples (/site-barato/) para quem está começando.
     return dict(slug=slug, nome=nome, singular=singular, title=title, desc=desc, h1=h1, lead=lead,
                 contexto=contexto, estrutura=estrutura, regras_titulo=regras_titulo, regras=regras,
-                erros=erros, faq=faq, plano=plano, imagem=imagem)
+                erros=erros, faq=faq, plano=plano, imagem=imagem, oferta=oferta)
 
 
 SEGMENTOS = [
@@ -219,5 +220,91 @@ SEGMENTOS = [
        ("O site ajuda a aparecer no Google Maps?", "Ajuda a fortalecer o Perfil da Empresa no Google, que é o que aparece no mapa. Os dois juntos funcionam melhor que só um."),
        ("Atendem oficinas de qualquer cidade?", "Sim, com atendimento online.")],
       "O plano Essencial costuma resolver. Autocenters com vários serviços e unidades vão para o Profissional.",
-      imagem=("/assets/img/miquimfreios-capa.webp", "Landing page da Miquim Freios criada pela Kimera Co.", "Miquim Freios: landing page para oficina criada pela Kimera Co.")),
+      imagem=("/assets/img/miquimfreios-capa.webp", "Landing page da Miquim Freios criada pela Kimera Co.", "Miquim Freios: landing page para oficina criada pela Kimera Co."),
+      oferta=True),
+]
+
+
+# Pequenos negócios (02/12/2026): público da oferta Site Simples (/site-barato/).
+SEGMENTOS += [
+    G("site-para-confeitaria", "Confeitarias e docerias", "confeitaria",
+      "Site para Confeitaria com Pedido no WhatsApp | Kimera Co.",
+      "Site para confeitaria, doceria e quem faz doce por encomenda: cardápio com preços, pedido pronto no WhatsApp e SEO para aparecer na sua cidade.",
+      "Site para confeitaria <em>com o pedido pronto no WhatsApp</em>",
+      "Cardápio organizado, fotos dos doces, preços claros e um botão que já manda o pedido montado para o seu WhatsApp. Para confeitarias, docerias e quem faz doce por encomenda em casa.",
+      ["Quem encomenda doce para festa pesquisa perto da data e com pressa: \"docinhos para festa em Toledo\", \"cento de brigadeiro preço\", \"bolo de aniversário por encomenda\". A pessoa quer ver foto, sabores, quanto custa o cento e como pedir. Se tiver que mandar cinco mensagens para descobrir isso, ela pergunta para a próxima confeitaria.",
+       "No Instagram o cardápio se perde entre os posts e o preço vira \"chama no direct\". Um site resolve isso com <strong>o cardápio sempre no mesmo lugar</strong>, as regras da encomenda escritas (cento, meio cento, sabores por caixa) e o pedido saindo pronto para o WhatsApp. Foi assim que a Kimera fez o site da <a href=\"/blog/site-para-doceria-case-docele-encanto/\">Docelê Encanto</a>, uma doceria de Toledo (PR)."],
+      [("Início", "O que você faz, a cidade onde entrega e o botão de pedido logo no topo."),
+       ("Cardápio", "Sabores com foto, linhas (tradicional, gourmet, bolos) e preço por quantidade."),
+       ("Monte seu pedido", "A pessoa escolhe sabores e quantidade e o site manda a mensagem pronta para o WhatsApp."),
+       ("Como funciona a encomenda", "Prazo mínimo, retirada ou entrega, área de entrega e pagamento."),
+       ("Página para a bio do Instagram", "Um link só, com cardápio, pedido e contatos, no lugar do Linktree.")],
+      "Cuidados de quem vende comida pela internet",
+      ["Deixar claro o <strong>prazo mínimo de encomenda</strong> e até quando dá para mudar o pedido.",
+       "Informar ingredientes que causam alergia (leite, amendoim, castanhas, glúten) quando o cliente perguntar ou na descrição do sabor.",
+       "Escrever a área de entrega e se há taxa, para não perder tempo com pedido de fora.",
+       "Se vende de casa sem loja aberta, não precisa mostrar o endereço: no Google, o negócio aparece pela cidade que atende."],
+      ["Cardápio só em imagem, que o Google não lê e que fica pequeno no celular.",
+       "Preço escondido, que faz a pessoa desistir antes de perguntar.",
+       "Fotos escuras ou de banco de imagem, que não mostram o seu doce de verdade."],
+      [("Confeitaria que trabalha em casa precisa de site?", "Não é obrigatório, mas ajuda muito: o site aparece no Google para quem não te segue no Instagram e organiza o cardápio e o pedido. Para quem está começando, o Site Simples, de uma página só, costuma bastar."),
+       ("O site aceita pagamento?", "Pode aceitar, mas a maioria das confeitarias prefere fechar o pedido e o Pix pelo WhatsApp, porque cada encomenda tem data e detalhes. O site manda o pedido montado e você confirma."),
+       ("Dá para mudar preço e sabor depois?", "Dá. No site da Docelê, preços e sabores ficam num lugar só; mudou ali, muda no site inteiro. Se não quiser mexer, a manutenção mensal cuida disso."),
+       ("Vocês já fizeram site para doceria?", "Sim. O site da Docelê Encanto, de Toledo (PR), tem cardápio montável com pedido pelo WhatsApp e página para a bio do Instagram. Contamos como foi no blog.")],
+      "Para quem está começando, o Site Simples resolve: uma página com cardápio, fotos e pedido pelo WhatsApp. Confeitaria com várias linhas e página por produto vai para o Essencial ou o Profissional.",
+      oferta=True),
+
+    G("site-para-salao-de-beleza", "Salões de beleza", "salão de beleza",
+      "Site para Salão de Beleza com Agendamento | Kimera Co.",
+      "Site para salão de beleza, barbearia, manicure e estética: serviços, fotos dos trabalhos, equipe e agendamento pelo WhatsApp. Atendimento online.",
+      "Site para salão de beleza <em>que vira horário marcado</em>",
+      "Serviços com descrição, fotos dos trabalhos, equipe e um botão para agendar pelo WhatsApp ou pelo sistema de agenda que você já usa. Para salões, barbearias, manicures, esteticistas e designers de sobrancelha.",
+      ["Muita cliente de salão chega por indicação e pelo Instagram. Mas quem mudou de bairro, está visitando a cidade ou quer um serviço específico pesquisa no Google: \"progressiva em Cascavel\", \"manicure perto de mim\", \"salão que faz mechas\". Ela olha fotos, vê se o salão faz aquele serviço e quer marcar sem ligar.",
+       "O site de salão funciona quando mostra <strong>cada serviço com o nome que a cliente pesquisa</strong>, fotos reais de trabalhos feitos ali e um caminho curto para agendar. Se você já usa um aplicativo de agenda, o site leva direto para ele; se agenda pelo WhatsApp, a mensagem já sai com o serviço escolhido."],
+      [("Início", "Os serviços principais, o bairro e o botão de agendar."),
+       ("Serviços", "Cabelo, unhas, sobrancelha, estética: cada um com o que é e quanto tempo leva."),
+       ("Trabalhos", "Galeria com fotos reais, com autorização das clientes."),
+       ("Equipe", "Quem atende e a especialidade de cada profissional."),
+       ("Agendamento e contato", "WhatsApp ou link da agenda, endereço, mapa e horário.")],
+      "O que a cliente quer ver antes de marcar",
+      ["Se o salão faz <strong>aquele serviço específico</strong> (não só \"cabelo\", mas mechas, progressiva, corte masculino).",
+       "Fotos de trabalhos reais, com autorização de quem aparece.",
+       "Faixa de preço ou \"a partir de\", quando o valor varia com o cabelo.",
+       "Horário de funcionamento igual ao do Perfil da Empresa no Google."],
+      ["Galeria com fotos de banco de imagem ou de outro salão.",
+       "Lista de serviços sem nenhuma descrição.",
+       "Agendamento que exige cadastro e senha antes de ver os horários."],
+      [("Salão precisa de site se já tem Instagram?", "O Instagram mostra o trabalho para quem já te segue. O site aparece no Google para quem procura o serviço na sua cidade e ainda não te conhece. Os dois juntos funcionam melhor."),
+       ("O site pode ter agendamento online?", "Pode. Se você usa um aplicativo de agenda, o site leva para ele. Se agenda pelo WhatsApp, o botão abre a conversa com o serviço já escrito na mensagem."),
+       ("Posso colocar foto das clientes?", "Pode, com autorização de quem aparece. A gente monta a galeria com as fotos que você já tem permissão para usar."),
+       ("Atendem salões de qualquer cidade?", "Sim. O atendimento é online, e para o Oeste do Paraná dá para combinar uma conversa presencial.")],
+      "Salão pequeno, barbearia ou profissional autônoma começa bem no Site Simples. Salão com equipe grande e muitos serviços vai para o Essencial ou o Profissional.",
+      oferta=True),
+
+    G("site-para-mei", "MEI e autônomos", "negócio MEI",
+      "Site para MEI: Simples, Barato e no Seu Nome | Kimera Co.",
+      "Site para MEI e autônomo: uma página com seus serviços, contato no WhatsApp, CNPJ e domínio no seu nome. Preço fixo e entrega rápida.",
+      "Site para MEI <em>simples, barato e no seu nome</em>",
+      "Uma página que explica o que você faz, onde atende e como te chamar, com domínio registrado no seu nome. Para MEI, prestador de serviço e autônomo que quer parecer profissional sem gastar como empresa grande.",
+      ["Quem é MEI costuma fazer tudo sozinho: atende, vende, entrega e ainda cuida do Instagram. Um site grande, com dez páginas e blog, não cabe nessa rotina. O que cabe é <strong>uma página bem feita</strong>, que responde as perguntas de sempre (o que você faz, onde atende, quanto custa mais ou menos, como contratar) e que você manda no WhatsApp quando alguém pede \"me passa mais informação\".",
+       "Para quem trabalha com orçamento (eletricista, diarista, fotógrafo, personal, costureira), o site também passa confiança: o cliente vê CNPJ, fotos de trabalhos reais e um endereço que termina em .com.br, e não só um perfil numa rede social."],
+      [("Quem é você", "Nome, o que faz e a cidade ou região que atende."),
+       ("Serviços", "O que você faz, com foto e, se quiser, um \"a partir de\"."),
+       ("Trabalhos ou produtos", "Fotos reais, antes e depois, ou o que você vende."),
+       ("Como contratar", "Os passos: chamou, recebeu orçamento, marcou."),
+       ("Contato e dados", "WhatsApp, Instagram, CNPJ e horário de atendimento.")],
+      "O que o site de um MEI precisa ter",
+      ["<strong>CNPJ e nome empresarial</strong> visíveis, ainda mais se você vende pela internet.",
+       "Domínio .com.br registrado no seu CPF ou CNPJ, e não no nome de quem fez o site.",
+       "Política de privacidade se o site tiver formulário que coleta dados.",
+       "Contato que funciona: WhatsApp que você responde e e-mail que você lê."],
+      ["Site com página vazia ou \"em construção\" por meses.",
+       "Domínio e hospedagem no nome do sobrinho ou da agência, que somem quando a pessoa some.",
+       "Texto genérico que serve para qualquer empresa e não diz o que você faz."],
+      [("MEI pode ter site?", "Pode. Não existe nenhuma restrição para o MEI ter site, e um domínio .com.br pode ser registrado no CNPJ do MEI no Registro.br."),
+       ("Quanto custa manter o site de um MEI?", "No Site Simples, o custo fixo é o domínio, de cerca de R$ 40 por ano no Registro.br. Como é um site estático, não há mensalidade de plataforma."),
+       ("Preciso mostrar o CNPJ no site?", "Se você vende produtos ou serviços pela internet, a lei do comércio eletrônico pede nome empresarial e CNPJ visíveis. Mesmo quando não é obrigatório, mostrar passa confiança."),
+       ("E se eu crescer e precisar de mais páginas?", "O site cresce junto. Dá para passar do Site Simples para um plano maior aproveitando o que já foi feito.")],
+      "O Site Simples foi pensado para o MEI: uma página, preço fixo e domínio no seu nome. Quem precisa de várias páginas ou blog vai para o Essencial.",
+      oferta=True),
 ]
