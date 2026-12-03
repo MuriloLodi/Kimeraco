@@ -43,6 +43,19 @@
       highlight: true
     },
     {
+      id: "docele-encanto",
+      category: "sites",
+      title: "Docelê Encanto",
+      desc: "Site de doceria com cardápio interativo: a pessoa monta a caixa, escolhe os sabores e o pedido chega pronto no WhatsApp.",
+      cover: "assets/img/docele-capa.webp",
+      images: ["assets/img/docele.webp", "assets/img/docele-cardapio-celular.webp", "assets/img/docele-bio-celular.webp"],
+      tags: ["Site", "Doceria"],
+      chips: ["cardápio interativo", "pedido no WhatsApp", "SEO local"],
+      meta: { Stack: "HTML/CSS/JS", Objetivo: "Pedidos" },
+      link: "https://doceleencanto.com.br/",
+      highlight: true
+    },
+    {
       id: "criativos-exemplo-2",
       category: "criativos",
       title: "Criativos para Tráfego",

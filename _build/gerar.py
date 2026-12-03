@@ -16,6 +16,7 @@ from datetime import date
 
 sys.path.insert(0, os.path.dirname(__file__))
 from servicos import SERVICOS  # noqa: E402
+from visual_v2 import aplicar as visual_v2  # noqa: E402  (nav e rodapé novos)
 
 try:
     from regioes import ESTADOS, CIDADES  # noqa: E402
@@ -207,7 +208,7 @@ def page(path, title, description, body, graph, og_image="/assets/img/og-kimera.
     out = os.path.join(ROOT, path.strip("/"), "index.html")
     os.makedirs(os.path.dirname(out), exist_ok=True)
     with open(out, "w", encoding="utf-8", newline="\n") as f:
-        f.write(doc)
+        f.write(visual_v2(doc))
     return path
 
 

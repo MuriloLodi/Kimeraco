@@ -135,17 +135,20 @@ function init() {
     : null;
   const stops = [
     { sel: '#hero', shape: 'atom', x: 2.9, y: 0.1, s: 1, op: 1, spin: true },
+    { sel: '#manifesto', shape: 'atom', x: 3.7, y: -0.6, s: 0.8, op: 0.55, spin: true },
+    { sel: '#solucoes', shape: 'site', x: 3.2, y: -0.3, s: 1.05, op: 0.95, spin: false },
+    { sel: '#vitrine', shape: 'field', x: 0, y: 0, s: 1, op: 0.22, spin: false },
     { sel: '#value', shape: 'site', x: 3.3, y: -0.2, s: 0.95, op: 0.32, spin: false },
     { sel: '#metodo', shape: 'chart', x: -3.4, y: -0.6, s: 0.8, op: 0.16, spin: false },
     { sel: '#portfolio', shape: 'field', x: 0, y: 0, s: 1, op: 0.4, spin: false },
     { sel: '#depoimentos', shape: 'field', x: 0, y: 0, s: 1, op: 0.35, spin: false },
     { sel: '#faq', shape: 'field', x: 0, y: 0, s: 1, op: 0.3, spin: false },
     { sel: '#cta-final', shape: 'funnel', x: 3.4, y: 0, s: 1, op: 0.75, spin: true },
-    { sel: 'footer', shape: 'wordmark', x: 0, y: 0, s: 1.55, op: 0.55, spin: false, anchor: '.kp-wordmark' },
+    { sel: 'footer', shape: 'atom', x: 0, y: 0.25, s: 0.55, op: 0.75, spin: true, anchor: '.kp-wordmark' },
   ].map(st => {
     if (mobile) {
       const m = st.sel === '#hero' ? D.hero : st.shape === 'field' ? D.mid : D.side;
-      Object.assign(st, { x: m[0], y: m[1], s: st.anchor ? 0.62 : m[2], op: st.anchor ? 0.5 : m[3] });
+      Object.assign(st, { x: m[0], y: st.sel === '#solucoes' ? 2.0 : m[1], s: st.anchor ? 0.36 : st.sel === '#solucoes' ? 0.5 : m[2], op: st.anchor ? 0.55 : st.sel === '#solucoes' ? 0.45 : m[3] });
     }
     return { ...st, el: document.querySelector(st.sel), anchorEl: st.anchor && document.querySelector(st.anchor) };
   }).filter(st => st.el);
@@ -184,7 +187,8 @@ function init() {
   const group = new THREE.Group(); group.add(points); scene.add(group);
 
   // ─── estado ─────────────────────────────────────────────────────────
-  let cur = stops[0], target = getShape(cur.shape);
+  let cur = stops[0], curName = cur.shape, target = getShape(curName);
+  const wantShape = st => st.el.dataset.shape || st.shape;
   const look = { x: cur.x, y: cur.y, s: cur.s, op: 0 };
   let spin = 0, mx = 0, my = 0, smx = 0, smy = 0;
 
@@ -192,7 +196,7 @@ function init() {
     const mid = innerHeight * 0.5;
     let best = stops[0];
     for (const st of stops) { const r = st.el.getBoundingClientRect(); if (r.top <= mid) best = st; }
-    if (best !== cur) { cur = best; target = getShape(cur.shape); }
+    if (best !== cur) cur = best;
   }
 
   function resize() {
@@ -213,6 +217,8 @@ function init() {
   function step(dt, t) {
     for (let i = 0; i < N * 3; i++) pos[i] += (target[i] - pos[i]) * speed[(i / 3) | 0];
     posAttr.needsUpdate = true;
+    const want = wantShape(cur);
+    if (want !== curName) { curName = want; target = getShape(want); }
     const k = 1 - Math.pow(0.04, dt);
     let ty = cur.y;
     if (cur.anchorEl) { // acompanha o elemento (marca no rodapé)
@@ -222,7 +228,7 @@ function init() {
     look.x += (cur.x - look.x) * k; look.y += (ty - look.y) * (cur.anchorEl ? Math.max(k, 0.5) : k);
     look.s += (cur.s - look.s) * k; look.op += (cur.op - look.op) * k;
     smx += (mx - smx) * k; smy += (my - smy) * k;
-    if (cur.spin) spin += dt * 0.18;
+    if (cur.spin || curName === 'funnel') spin += dt * 0.18;
     else spin += (Math.round(spin / 6.2832) * 6.2832 - spin) * k; // volta de frente
     group.position.set(look.x + smx * 0.4, look.y - smy * 0.3, 0);
     group.scale.setScalar(look.s);
@@ -238,7 +244,7 @@ function init() {
   }
 
   if (reduced) { // sem animação: desenha a forma pronta e só troca ao rolar
-    const still = () => { pos.set(target); look.x = cur.x; look.y = cur.anchorEl ? -((cur.anchorEl.getBoundingClientRect().top + cur.anchorEl.getBoundingClientRect().height / 2) / innerHeight - 0.5) * VIS_H : cur.y; look.s = cur.s; look.op = cur.op; posAttr.needsUpdate = true; step(0, 0); };
+    const still = () => { const w = wantShape(cur); if (w !== curName) { curName = w; target = getShape(w); } pos.set(target); look.x = cur.x; look.y = cur.anchorEl ? -((cur.anchorEl.getBoundingClientRect().top + cur.anchorEl.getBoundingClientRect().height / 2) / innerHeight - 0.5) * VIS_H : cur.y; look.s = cur.s; look.op = cur.op; posAttr.needsUpdate = true; step(0, 0); };
     addEventListener('scroll', () => requestAnimationFrame(still), { passive: true });
     still();
   } else loop();
