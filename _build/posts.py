@@ -223,4 +223,214 @@ POSTS = [
             ("Dá para fazer um site assim no Site Simples?", "Uma página com cardápio, fotos e pedido pelo WhatsApp, sim. O site da Docelê tem mais que isso (páginas por linha e a página da bio), então é um projeto maior."),
         ],
     ),
+
+    dict(
+        slug="google-maps-sem-endereco",
+        curto="Google Maps trabalhando de casa",
+        titulo="Como Aparecer no Google Maps Trabalhando de Casa",
+        h1="Como aparecer no Google Maps <em>trabalhando de casa</em>",
+        desc="Dá para aparecer no Google Maps sem loja e sem mostrar o endereço de casa. Veja como configurar o Perfil da Empresa e o que faz o Google suspender.",
+        lead="Doceira, manicure que atende a domicílio, eletricista, diarista: dá para aparecer no mapa do Google sem loja aberta e sem expor o endereço da sua casa.",
+        categoria="Google",
+        data="2026-12-03",
+        links=[("Site para confeitaria", "/site-para-confeitaria/"), ("Site para MEI", "/site-para-mei/")],
+        corpo="""          <p>Quando alguém pesquisa "docinhos para festa" ou "eletricista perto de mim", o Google mostra primeiro um mapa com três empresas. Muita gente acha que só aparece ali quem tem loja com porta para a rua. Não é bem assim: dá para <strong>aparecer no Google Maps trabalhando de casa</strong>, sem mostrar o seu endereço para ninguém.</p>
+          <p>O nome disso no Google é <strong>empresa de área de atendimento</strong>. Você diz em quais cidades ou bairros atende, esconde o endereço e o perfil aparece para quem pesquisa nessas regiões.</p>
+
+          <h2>Quem pode usar a área de atendimento</h2>
+          <p>Serve para quem vai até o cliente ou entrega no endereço dele e não recebe ninguém no próprio endereço. Alguns exemplos:</p>
+          <ul>
+            <li>confeitaria ou doceria de encomenda que entrega na cidade;</li>
+            <li>manicure, cabeleireira ou maquiadora que atende a domicílio;</li>
+            <li>eletricista, encanador, pintor, diarista;</li>
+            <li>fotógrafo, personal trainer, técnico de informática.</li>
+          </ul>
+          <p>Se você recebe cliente em casa, com horário marcado, aí o caso é outro: o Google trata como endereço de atendimento, e o endereço aparece no perfil.</p>
+
+          <h2>Passo a passo para criar o perfil</h2>
+          <ol>
+            <li>Entre em <strong>business.google.com</strong> com a conta Google que você usa no celular.</li>
+            <li>Escreva o <strong>nome real do negócio</strong>, do jeito que aparece na sua fachada, nota ou Instagram.</li>
+            <li>Escolha a categoria principal. Seja específico: "Confeitaria" é melhor que "Loja de alimentos".</li>
+            <li>Quando o Google perguntar se os clientes podem ir até você, responda que não.</li>
+            <li>Informe o endereço quando o Google pedir. Ele usa isso só para verificar, e o endereço fica escondido.</li>
+            <li>Adicione as cidades ou bairros que você atende.</li>
+            <li>Coloque telefone, WhatsApp e o endereço do seu site.</li>
+            <li>Faça a verificação. O Google pode pedir um vídeo mostrando o negócio, uma ligação ou outro método que aparecer na tela.</li>
+          </ol>
+
+          <h2>O que faz o Google suspender o perfil</h2>
+          <p>Suspensão é o pior cenário, porque o perfil some do mapa e voltar dá trabalho. Os motivos mais comuns:</p>
+          <ul>
+            <li><strong>Palavra-chave no nome.</strong> "Docelê Encanto" está certo. "Docelê Encanto Docinhos Toledo Entrega" chama a suspensão.</li>
+            <li><strong>Endereço que não é seu.</strong> Endereço de amigo, de caixa postal ou de coworking onde você nunca está.</li>
+            <li><strong>Endereço aparecendo sem atender no local.</strong> Se você não recebe cliente, esconda o endereço.</li>
+            <li><strong>Um perfil por cidade.</strong> Quem trabalha de casa tem um perfil só, com várias cidades na área de atendimento.</li>
+          </ul>
+
+          <h2>O que ajuda o perfil a aparecer</h2>
+          <p>Ninguém controla a posição no mapa, mas algumas coisas pesam a seu favor:</p>
+          <ul>
+            <li><strong>Avaliações de clientes.</strong> Peça depois de cada entrega ou serviço, mandando o link curto de avaliação pelo WhatsApp. Responda todas, inclusive as ruins.</li>
+            <li><strong>Fotos reais.</strong> Do produto, do serviço pronto, da embalagem. Coloque fotos novas com frequência.</li>
+            <li><strong>Perfil completo.</strong> Horário, descrição, serviços e produtos preenchidos.</li>
+            <li><strong>Site com a cidade no texto.</strong> O site reforça para o Google o que você faz e onde atende.</li>
+          </ul>
+
+          <h2>Quanto tempo leva para aparecer no mapa</h2>
+          <p>Depois da verificação, o perfil costuma aparecer em poucos dias para quem pesquisa o nome do seu negócio. Aparecer para buscas como "doceria em Toledo" leva mais tempo e depende das avaliações, das fotos e de quantos concorrentes atendem a mesma região.</p>
+          <p>Enquanto isso, use o perfil todo dia como vitrine: poste fotos de encomendas entregues, responda perguntas e mantenha o horário certo nos feriados. Perfil parado passa a impressão de negócio fechado.</p>
+          <p>Uma conferência rápida antes de dar o perfil por pronto:</p>
+          <ul>
+            <li>nome igual ao do Instagram e do site;</li>
+            <li>categoria principal específica;</li>
+            <li>endereço escondido e cidades da área de atendimento preenchidas;</li>
+            <li>WhatsApp e site no perfil;</li>
+            <li>pelo menos 10 fotos reais.</li>
+          </ul>
+
+          <h2>Por que o site ajuda o perfil</h2>
+          <p>O perfil tem espaço curto. O site explica com calma o que você vende, quanto custa, como pedir e quais cidades atende. Quando o perfil aponta para um site que diz as mesmas coisas, com o mesmo nome e o mesmo telefone, o Google tem mais certeza de quem você é.</p>
+          <p>Foi o caminho que seguimos com a Docelê Encanto, doceria de Toledo (PR) que não tem loja aberta. O site fala de Toledo e da entrega na cidade, e o perfil no Google fica como área de atendimento, sem endereço. O projeto está contado em <a href="/blog/site-para-doceria-case-docele-encanto/">como fizemos o site da Docelê</a>.</p>
+
+          <h2>Precisa de um site para ligar no perfil?</h2>
+          <p>Não precisa ser grande. Uma página com o que você faz, onde atende, fotos e WhatsApp resolve. É o que entra no <a href="/site-barato/">Site Simples</a> da Kimera{PRECO}, com domínio no seu nome. Se você é MEI, veja também o que o <a href="/site-para-mei/">site de um MEI precisa ter</a>.</p>""",
+        faq=[
+            ("Posso aparecer no Google Maps sem endereço?", "Pode. Na configuração do Perfil da Empresa, diga que não atende clientes no local, esconda o endereço e informe as cidades ou bairros que você atende."),
+            ("O Google mostra o endereço da minha casa?", "Não, se você marcar que não recebe clientes no local. O endereço é usado só para a verificação e fica escondido do público."),
+            ("Posso ter um perfil para cada cidade que atendo?", "Não. Quem trabalha de casa deve ter um perfil só, com todas as cidades na área de atendimento. Perfis repetidos podem ser suspensos."),
+        ],
+    ),
+
+    dict(
+        slug="o-que-o-site-de-um-mei-precisa-ter",
+        curto="O que o site de um MEI precisa ter",
+        titulo="Site para MEI: o que Precisa Ter (CNPJ, Contato e Mais)",
+        h1="Site para MEI: <em>o que ele precisa ter</em>",
+        desc="O que o site de um MEI precisa ter: CNPJ, contato que funciona, domínio no seu nome e privacidade. Lista prática para conferir antes de publicar.",
+        lead="Site de MEI não precisa ser grande. Precisa ter as informações certas, cumprir o básico da lei e estar no seu nome. Esta é a lista para conferir.",
+        categoria="MEI",
+        data="2026-12-03",
+        links=[("Site para MEI", "/site-para-mei/"), ("Site ou só Instagram?", "/blog/site-ou-instagram/")],
+        corpo="""          <p>Quem é MEI costuma fazer tudo sozinho, e o site entra na lista de coisas que ficam para depois. Quando chega a hora, aparece a dúvida: o que um <strong>site para MEI</strong> precisa ter? A resposta cabe numa lista curta. Ela mistura o que a lei pede, o que passa confiança e o que evita dor de cabeça no futuro.</p>
+          <p>Este texto é um guia prático, não uma consulta jurídica. Se você vende pela internet, vale confirmar os detalhes com o seu contador.</p>
+
+          <h2>1. Nome empresarial e CNPJ</h2>
+          <p>Se o seu site vende produto ou serviço, a regra do comércio eletrônico (Decreto 7.962, de 2013) pede que ele mostre, em lugar fácil de achar, o <strong>nome empresarial e o CNPJ</strong>, além de endereço físico e eletrônico para contato. O rodapé é o lugar comum para isso.</p>
+          <p>Mesmo quando o site só apresenta o seu trabalho e o pedido acontece pelo WhatsApp, mostrar o CNPJ passa confiança. Quem não te conhece vê que existe uma empresa formalizada por trás.</p>
+          <p>E se você trabalha de casa e não quer mostrar o endereço completo? Converse com o seu contador sobre o seu caso. No Google, dá para esconder o endereço do perfil; explicamos em <a href="/blog/google-maps-sem-endereco/">como aparecer no Google Maps trabalhando de casa</a>.</p>
+
+          <h2>2. O que você faz, em uma frase</h2>
+          <p>A primeira tela do site precisa responder: quem é você, o que faz e onde atende. "Bolos e docinhos por encomenda em Toledo (PR)" diz mais que "Seja bem-vindo ao nosso site". Quem chega pelo Google decide em segundos se ficou no lugar certo.</p>
+
+          <h2>3. Contato que funciona</h2>
+          <ul>
+            <li><strong>WhatsApp com mensagem pronta.</strong> O botão abre a conversa com um texto inicial, como "Oi, vim pelo site e quero um orçamento".</li>
+            <li><strong>E-mail que você lê.</strong> Se não lê, deixe só o WhatsApp.</li>
+            <li><strong>Horário de atendimento</strong>, para o cliente saber quando esperar resposta.</li>
+          </ul>
+
+          <h2>4. Domínio no seu CPF ou CNPJ</h2>
+          <p>O endereço do site (seunegocio.com.br) é registrado no Registro.br e custa cerca de R$ 40 por ano. O MEI pode registrar no próprio CNPJ. O cuidado é um só: <strong>o domínio precisa estar no seu nome</strong>, e não no de quem fez o site. Se estiver no nome de outra pessoa, o endereço do seu negócio é dela.</p>
+
+          <h2>5. Política de privacidade, se tiver formulário</h2>
+          <p>Se o site tem formulário que pede nome, telefone ou e-mail, ele coleta dados pessoais, e a LGPD entra em cena. O básico é ter uma página de privacidade dizendo que dados você coleta, para quê e como a pessoa pede para apagar. Se o contato é só pelo botão do WhatsApp e o site não guarda nada, a necessidade é menor, mas a página ainda passa seriedade.</p>
+
+          <h2>6. Fotos reais do seu trabalho</h2>
+          <p>Banco de imagem deixa o site com cara de qualquer empresa. Fotos do celular, bem iluminadas, mostrando o produto pronto ou o serviço feito, convencem mais. Pegue as melhores do seu Instagram.</p>
+
+          <h2>7. Funcionar bem no celular</h2>
+          <p>A maioria das pessoas vai abrir o seu site pelo celular, vindo do Instagram ou do Google. Abra você mesmo no seu celular antes de publicar: o texto está legível? O botão do WhatsApp aparece sem precisar procurar?</p>
+
+          <h2>8. Estar no Google</h2>
+          <p>Site no ar não quer dizer site no Google. Na entrega, o site precisa ter título e descrição pensados para a busca e ser cadastrado no Google Search Console, a ferramenta gratuita do Google que mostra se o site foi encontrado e por quais buscas aparece.</p>
+
+          <h2>Erros que mais aparecem em site de MEI</h2>
+          <ul>
+            <li><strong>Telefone antigo.</strong> O número mudou, o site não. Confira o WhatsApp a cada troca de chip.</li>
+            <li><strong>Preço desatualizado.</strong> Se não dá para manter o preço em dia, use "a partir de" ou combine pelo WhatsApp.</li>
+            <li><strong>Link do Instagram quebrado.</strong> Mudou o @, mude o link.</li>
+            <li><strong>Site esquecido.</strong> Abra o seu site uma vez por mês, do celular, como se fosse cliente.</li>
+          </ul>
+
+          <h2>O que o site de um MEI não precisa ter</h2>
+          <ul>
+            <li>Dez páginas. Uma página bem feita resolve para começar.</li>
+            <li>Blog, se você não vai escrever.</li>
+            <li>Loja com carrinho, se você vende pelo WhatsApp.</li>
+            <li>Animação pesada que faz o site demorar a abrir.</li>
+          </ul>
+
+          <h2>Um site de MEI pronto</h2>
+          <p>O <a href="/site-barato/">Site Simples</a> da Kimera foi pensado para esse caso: uma página com o que você faz, fotos, WhatsApp e onde atende, domínio no seu nome, Search Console configurado e preço fixo{PRECO}. Na página de <a href="/site-para-mei/">site para MEI</a> tem a estrutura que costumamos usar.</p>""",
+        faq=[
+            ("MEI é obrigado a ter site?", "Não. Mas se tiver site e vender por ele, precisa mostrar nome empresarial, CNPJ e contato, como pede a regra do comércio eletrônico."),
+            ("Posso registrar o domínio no CNPJ do MEI?", "Pode. O Registro.br aceita o CNPJ do MEI para registrar um domínio .com.br, e esse é o melhor caminho para o endereço ficar com a empresa."),
+            ("Site de MEI precisa de política de privacidade?", "Se o site tem formulário que coleta nome, telefone ou e-mail, sim. É a forma de cumprir o básico da LGPD."),
+        ],
+    ),
+
+    dict(
+        slug="como-registrar-dominio-com-br",
+        curto="Como registrar um domínio .com.br",
+        titulo="Como Registrar um Domínio .com.br no Seu Nome",
+        h1="Como registrar um domínio .com.br <em>no seu nome</em>",
+        desc="Passo a passo para registrar um domínio .com.br no Registro.br, no seu CPF ou CNPJ, e por que ele nunca deve ficar no nome de quem fez o site.",
+        lead="O domínio é o endereço do seu negócio na internet. Registrar leva poucos minutos, custa cerca de R$ 40 por ano e precisa ficar no seu nome.",
+        categoria="Começando",
+        data="2026-12-03",
+        links=[("E-mail profissional", "/email-profissional/"), ("Site por 100 reais existe?", "/blog/site-por-100-reais/")],
+        corpo="""          <p>O domínio é o endereço que a pessoa digita para chegar no seu site, como kimeraco.com.br. Ele vale mais do que parece: vai no cartão, na bio do Instagram, no adesivo do carro, no e-mail. Por isso ele precisa ser seu, de verdade. Dá para <strong>registrar um domínio .com.br</strong> em poucos minutos, sem depender de ninguém.</p>
+
+          <h2>Onde se registra um .com.br</h2>
+          <p>Todo domínio terminado em .br é administrado pelo <strong>Registro.br</strong>, o órgão brasileiro responsável por isso. Dá para registrar direto lá, sem intermediário. Algumas hospedagens também registram por você, mas aí confira em nome de quem o domínio fica.</p>
+          <p>O preço de um .com.br no Registro.br é de cerca de R$ 40 por ano.</p>
+
+          <h2>Antes de registrar: escolha o nome</h2>
+          <ul>
+            <li><strong>Curto e fácil de falar.</strong> Teste dizendo em voz alta para alguém e veja se a pessoa consegue escrever.</li>
+            <li><strong>Sem hífen</strong>, se der. Hífen é difícil de explicar por telefone.</li>
+            <li><strong>Igual ou parecido com o nome do negócio</strong> e com o @ do Instagram.</li>
+            <li>Se o nome que você quer já tiver dono, tente juntar a cidade ou o que você faz: docesdamaria.com.br, mariadocestoledo.com.br.</li>
+          </ul>
+
+          <h2>Passo a passo no Registro.br</h2>
+          <ol>
+            <li>Entre em <strong>registro.br</strong> e digite o nome na busca para ver se está disponível.</li>
+            <li>Se estiver livre, clique para registrar. O site pede para você entrar ou criar uma conta.</li>
+            <li>Crie a conta com o <strong>seu CPF</strong> ou, se tiver empresa, faça o registro no <strong>CNPJ</strong>. O MEI pode usar o próprio CNPJ.</li>
+            <li>Confira os dados: o titular do domínio precisa ser você ou a sua empresa.</li>
+            <li>Escolha por quanto tempo quer registrar e pague. As formas de pagamento aparecem no fim do pedido.</li>
+            <li>O domínio só fica seu depois que o pagamento é confirmado. Se o prazo vencer sem pagamento, o pedido é cancelado e o nome volta a ficar livre.</li>
+          </ol>
+
+          <h2>Depois de registrar: apontar para o site</h2>
+          <p>Registrar o domínio é como comprar o número de telefone. Ainda falta ligar esse número a um aparelho, que é o seu site. Isso se faz no painel do Registro.br, em "DNS", colocando os dados que a hospedagem do site informar.</p>
+          <p>Essa parte assusta, mas é trabalho de quem faz o site. Você registra no seu nome e passa o acesso, ou faz junto numa chamada de vídeo. O que não pode é a pessoa registrar no CPF dela "para facilitar".</p>
+
+          <h2>Por que o domínio nunca deve ficar no nome de quem fez o site</h2>
+          <ul>
+            <li>Se você trocar de fornecedor, precisa que a pessoa transfira o domínio. Se ela sumir ou não quiser, você perde o endereço.</li>
+            <li>Se a pessoa esquecer de renovar, o seu site sai do ar e o nome pode ser registrado por outro.</li>
+            <li>O e-mail com o seu domínio (contato@seunegocio.com.br) também depende dele.</li>
+          </ul>
+          <p>Se o seu domínio hoje está no nome de outra pessoa, peça a transferência para o seu CPF ou CNPJ. O próprio Registro.br tem o caminho para isso.</p>
+
+          <h2>.com.br ou .com?</h2>
+          <p>Para negócio que atende no Brasil, o .com.br é o caminho mais natural: as pessoas estão acostumadas, e ele mostra logo que a empresa é daqui. O .com serve bem para quem vende para fora do país ou quando o .com.br já tem dono. Se puder, registre o .com.br primeiro.</p>
+
+          <h2>Quanto tempo leva para o site abrir no domínio novo</h2>
+          <p>Depois que o pagamento é confirmado e o DNS é configurado, o site costuma abrir no endereço novo em algumas horas. Em alguns casos leva mais tempo para todos os provedores de internet atualizarem. Se não abrir no mesmo dia, espere um pouco antes de mexer em tudo de novo.</p>
+
+          <h2>Renovação: o que não pode esquecer</h2>
+          <p>O domínio é pago por período. Antes de vencer, o Registro.br manda aviso para o e-mail da conta, então use um e-mail que você lê. Se quiser esquecer o assunto por um tempo, dá para pagar mais de um ano de uma vez.</p>
+
+          <h2>Site e domínio no seu nome desde o começo</h2>
+          <p>No <a href="/site-barato/">Site Simples</a> da Kimera{PRECO}, o domínio é registrado no seu CPF ou CNPJ, e a gente explica cada passo do Registro.br. Se você quer também um e-mail com o seu domínio, veja <a href="/email-profissional/">e-mail profissional</a>. E se está comparando preços de site, leia <a href="/blog/site-por-100-reais/">site por 100 reais existe?</a></p>""",
+        faq=[
+            ("Quanto custa um domínio .com.br?", "No Registro.br, cerca de R$ 40 por ano. Dá para pagar mais de um ano de uma vez."),
+            ("Pessoa física pode registrar .com.br?", "Pode, usando o CPF. Quem tem empresa, inclusive MEI, pode registrar no CNPJ."),
+            ("O que acontece se eu não renovar o domínio?", "O site e o e-mail com aquele endereço param de funcionar, e depois de um tempo o nome volta a ficar livre para outra pessoa registrar."),
+        ],
+    ),
 ]
