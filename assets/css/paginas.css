@@ -160,3 +160,8 @@ a.kp-card:hover { border-color: var(--c-accent); }
 .kp-card .kp-list + p { margin-top: var(--sp-20); }
 .kp-oferta { min-width: 0; }
 .kp-oferta .kp-actions .btn { width: 100%; white-space: normal; text-align: center; padding-left: 20px; padding-right: 20px; }
+
+/* Páginas de município (dados do IBGE) */
+.kp-fonte { margin-top: var(--sp-16); font-size: var(--t-xs); color: rgba(255, 255, 255, 0.64); }
+.kp-links--todos { gap: 8px; }
+.kp-links--todos a { padding: 6px 12px; font-size: var(--t-xs); }

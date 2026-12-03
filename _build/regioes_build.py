@@ -1,5 +1,6 @@
 """Geração das páginas de estado e cidade. Chamado por gerar.py."""
 from regioes import ESTADOS, CIDADES
+from municipios import municipios_da_uf, vizinhos_html
 
 BASE = "/criacao-de-sites/"
 REGIOES_ORDEM = ["Sul", "Sudeste", "Centro-Oeste", "Nordeste", "Norte"]
@@ -63,15 +64,17 @@ def gerar_estado(g, e):
     title = title.replace("Sites No ", "Sites no ").replace("Sites Na ", "Sites na ").replace("Sites Em ", "Sites em ")
     msg = f"Olá! Vim pelo site da Kimera Co. Minha empresa é {de} e quero um orçamento de site."
 
-    cidades_pag = {c["nome"]: c for c in CIDADES if c["estado"] == e["slug"]}
+    munis = municipios_da_uf(e["uf"])
+    por_nome = {m["nome"]: m for m in munis}
     itens = []
     for nome in e["cidades"]:
         base_nome = nome.split(" (")[0]
-        if base_nome in cidades_pag:
-            itens.append(f'          <li><a href="{cidade_url(cidades_pag[base_nome])}">{E(nome)}</a></li>')
+        if base_nome in por_nome:
+            itens.append(f'          <li><a href="{por_nome[base_nome]["path"]}">{E(nome)}</a></li>')
         else:
             itens.append(f'          <li><span>{E(nome)}</span></li>')
     cidades_html = "\n".join(itens)
+    todos_html = "\n".join(f'          <li><a href="{m["path"]}">{E(m["nome"])}</a></li>' for m in munis)
 
     vizinhos = [x for x in ESTADOS if x["regiao"] == e["regiao"] and x["slug"] != e["slug"]]
     viz_html = "\n".join(f'          <li><a href="{estado_url(x)}">{E(x["nome"])}</a></li>' for x in vizinhos)
@@ -126,11 +129,23 @@ def gerar_estado(g, e):
     <section class="kp-section" aria-labelledby="cid-t">
       <div class="container">
         <div class="kp-head">
-          <h2 class="kp-h2" id="cid-t">Cidades {E(de)} que atendemos</h2>
-          <p class="kp-sub">Estas são as principais, mas qualquer município {E(de)} é atendido do mesmo jeito.</p>
+          <h2 class="kp-h2" id="cid-t">Principais cidades {E(de)}</h2>
+          <p class="kp-sub">Qualquer município {E(de)} é atendido do mesmo jeito. A lista completa está logo abaixo.</p>
         </div>
         <ul class="kp-links">
 {cidades_html}
+        </ul>
+      </div>
+    </section>
+
+    <section class="kp-section" aria-labelledby="todos-t">
+      <div class="container">
+        <div class="kp-head">
+          <h2 class="kp-h2" id="todos-t">Todos os {len(munis)} municípios {E(de)}</h2>
+          <p class="kp-sub">Cada página traz população, ramos de negócio da cidade (dados do IBGE) e as cidades vizinhas.</p>
+        </div>
+        <ul class="kp-links kp-links--todos">
+{todos_html}
         </ul>
       </div>
     </section>
@@ -256,6 +271,7 @@ def gerar_cidade(g, c):
 {outras_html}
           </ul>
         </div>
+{vizinhos_html(g, c["slug"])}
       </div>
     </section>
 

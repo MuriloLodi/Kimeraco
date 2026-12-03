@@ -86,7 +86,7 @@ for pg in paginas:
         if not os.path.exists(f):
             erro(f"{pg}: link interno quebrado {h}")
 
-sitemap = open("sitemap.xml", encoding="utf-8").read()
+sitemap = "".join(open(f, encoding="utf-8").read() for f in glob.glob("sitemap*.xml"))
 for p in POSTS:
     url = f"https://kimeraco.com.br/blog/{p['slug']}/"
     if url not in sitemap:

@@ -1,0 +1,1 @@
+# URL<TAB>data do pedido de indexação no Search Console. Uma linha por pedido aceito.

@@ -519,6 +519,8 @@ def main():
         gerados += gerar_regioes(sys.modules[__name__])
     except ImportError:
         pass
+    from municipios import gerar_municipios
+    gerados += gerar_municipios(sys.modules[__name__])
     from extras_build import gerar_extras
     gerados += gerar_extras(sys.modules[__name__])
     from blog import gerar_blog
@@ -561,15 +563,38 @@ def escrever_sitemap(paths):
             reg[p] = [h, HOJE]
         return reg[p][1]
 
-    linhas = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
-    for p, pr in ESTATICAS:
-        linhas.append(f"  <url><loc>{SITE}{p}</loc><lastmod>{lastmod(p)}</lastmod><priority>{pr}</priority></url>")
+    import glob
+    import re as _re
+    for velho in glob.glob(os.path.join(ROOT, "sitemap-*.xml")):
+        os.remove(velho)
+
+    def urlset(itens):
+        linhas = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
+        for p, pr in itens:
+            linhas.append(f"  <url><loc>{SITE}{p}</loc><lastmod>{lastmod(p)}</lastmod><priority>{pr}</priority></url>")
+        linhas.append("</urlset>")
+        return "\n".join(linhas) + "\n"
+
+    # Páginas de cidade (/criacao-de-sites/<cidade>-<uf>/) vão num sitemap por UF; o resto no geral.
+    geral, por_uf = list(ESTATICAS), {}
     for p in paths:
-        pr = "0.8" if p.count("/") <= 2 else "0.6"
-        linhas.append(f"  <url><loc>{SITE}{p}</loc><lastmod>{lastmod(p)}</lastmod><priority>{pr}</priority></url>")
-    linhas.append("</urlset>")
+        m = _re.fullmatch(r"/criacao-de-sites/[a-z0-9-]+-([a-z]{2})/", p)
+        if m:
+            por_uf.setdefault(m.group(1), []).append((p, "0.5"))
+        else:
+            geral.append((p, "0.8" if p.count("/") <= 2 else "0.6"))
+    arquivos = {"sitemap-geral.xml": urlset(geral)}
+    for uf in sorted(por_uf):
+        arquivos[f"sitemap-cidades-{uf}.xml"] = urlset(por_uf[uf])
+    idx = ['<?xml version="1.0" encoding="UTF-8"?>', '<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
+    for nome, conteudo in arquivos.items():
+        with open(os.path.join(ROOT, nome), "w", encoding="utf-8", newline="\n") as f:
+            f.write(conteudo)
+        ult = max(_re.findall(r"<lastmod>(.*?)</lastmod>", conteudo))
+        idx.append(f"  <sitemap><loc>{SITE}/{nome}</loc><lastmod>{ult}</lastmod></sitemap>")
+    idx.append("</sitemapindex>")
     with open(os.path.join(ROOT, "sitemap.xml"), "w", encoding="utf-8", newline="\n") as f:
-        f.write("\n".join(linhas) + "\n")
+        f.write("\n".join(idx) + "\n")
     with open(reg_path, "w", encoding="utf-8", newline="\n") as f:
         json.dump(reg, f, indent=0, sort_keys=True)
 
