@@ -1,0 +1,470 @@
+{
+"/": [
+"693d7a859c7fa8c424998917fe524ca2b0b662ea",
+"2026-12-02"
+],
+"/blog/": [
+"ceaabf0ac0c3f68cd873af41840386ca73884d5f",
+"2026-12-02"
+],
+"/blog/site-ou-instagram/": [
+"c5b84f8ba13dc21eebcfda326a96499006c20346",
+"2026-12-02"
+],
+"/blog/site-para-doceria-case-docele-encanto/": [
+"9a7395ab9b1e62914fbeb8161c837fce9f7c5208",
+"2026-12-02"
+],
+"/blog/site-por-100-reais/": [
+"86581b201994cf67ded28eec4b136d61eed04426",
+"2026-12-02"
+],
+"/criacao-de-sites/": [
+"a78763ba33b85d3f3fabfce415310e90e56eecf4",
+"2026-12-02"
+],
+"/criacao-de-sites/acre/": [
+"142bf02a72af82f0300fa596c08bc99615d9dd17",
+"2026-12-02"
+],
+"/criacao-de-sites/alagoas/": [
+"b70c4b9999ab63928077eccb1deeedff8d7ea63e",
+"2026-12-02"
+],
+"/criacao-de-sites/amapa/": [
+"c325db86b5b9a3f5726c75cdc2e3f9023747aeeb",
+"2026-12-02"
+],
+"/criacao-de-sites/amazonas/": [
+"0435c807395a9e98362ca3f5f86fe36c1b98b902",
+"2026-12-02"
+],
+"/criacao-de-sites/aracaju-se/": [
+"bf0f55e04c85423e507c11ce02061560c2597175",
+"2026-12-02"
+],
+"/criacao-de-sites/bahia/": [
+"2e1cf984d4c5a2c305d124dfc6c322c94046cd9c",
+"2026-12-02"
+],
+"/criacao-de-sites/belem-pa/": [
+"cb5fba577d87482450b8eb1495217366562c74d0",
+"2026-12-02"
+],
+"/criacao-de-sites/belo-horizonte-mg/": [
+"7bdddc312401c4a1b07f7b3b083c5d502ee73851",
+"2026-12-02"
+],
+"/criacao-de-sites/blumenau-sc/": [
+"7e4ae4ffb7e4314d518fa1cd540d78eafe885b4c",
+"2026-12-02"
+],
+"/criacao-de-sites/boa-vista-rr/": [
+"0d8e99cd0c7ce0513dad34afec674c55c86c99f5",
+"2026-12-02"
+],
+"/criacao-de-sites/brasilia-df/": [
+"3e57e330be05ccd6c3d2570a8d17d9d517453a7d",
+"2026-12-02"
+],
+"/criacao-de-sites/campinas-sp/": [
+"bbbdbfbe6c7800bebe9fd55836c2471b8eb80436",
+"2026-12-02"
+],
+"/criacao-de-sites/campo-grande-ms/": [
+"981cf291fe54e5898f528d27d75e5502c877ea3a",
+"2026-12-02"
+],
+"/criacao-de-sites/campo-mourao-pr/": [
+"1d0df51e4bba3cce398bd4e954faabdd2c309125",
+"2026-12-02"
+],
+"/criacao-de-sites/cascavel-pr/": [
+"0a47b6fc6d4e2e9e84288ddd3520ac5fbc060faf",
+"2026-12-02"
+],
+"/criacao-de-sites/caxias-do-sul-rs/": [
+"1825716ad92eea62d1c4d58034a9602465072a97",
+"2026-12-02"
+],
+"/criacao-de-sites/ceara/": [
+"3b44cf2cee2af5882a6783cb63e9cbda2e5b9e1f",
+"2026-12-02"
+],
+"/criacao-de-sites/contagem-mg/": [
+"35d2e9b622759bec1bf05f244d34a8866c3e9ac1",
+"2026-12-02"
+],
+"/criacao-de-sites/cuiaba-mt/": [
+"507e2f92d5a951347db7173e3e99ab65e6e1256c",
+"2026-12-02"
+],
+"/criacao-de-sites/curitiba-pr/": [
+"c9bd5161c3373e9c872f899f29979e23754daf06",
+"2026-12-02"
+],
+"/criacao-de-sites/distrito-federal/": [
+"33a76f16f88db56f9ea426d3acb3401c7dd9d88f",
+"2026-12-02"
+],
+"/criacao-de-sites/espirito-santo/": [
+"bd95467f483f16cc34e2d3f45683f5a059202038",
+"2026-12-02"
+],
+"/criacao-de-sites/estado-de-sao-paulo/": [
+"d3b761f054d8c4ed7addc542226c61fe49cd9e5c",
+"2026-12-02"
+],
+"/criacao-de-sites/estado-do-rio-de-janeiro/": [
+"8410fc39e0c7fe5fbd82ee674bbf7476a8dab31b",
+"2026-12-02"
+],
+"/criacao-de-sites/feira-de-santana-ba/": [
+"14181d835939ff63a754bc61665fe7fbccc87c63",
+"2026-12-02"
+],
+"/criacao-de-sites/florianopolis-sc/": [
+"2942271d8d7990b99b7b6bfa47ca57015353bc7e",
+"2026-12-02"
+],
+"/criacao-de-sites/fortaleza-ce/": [
+"e3be2ba6f239b365382e6eef551e9e33890476fa",
+"2026-12-02"
+],
+"/criacao-de-sites/foz-do-iguacu-pr/": [
+"a4c4640067e4c85b09a699982ff04d8c3732f7fd",
+"2026-12-02"
+],
+"/criacao-de-sites/francisco-beltrao-pr/": [
+"d2ac6bb0136ec6fbde0a949b0173a4ab2ff351eb",
+"2026-12-02"
+],
+"/criacao-de-sites/goiania-go/": [
+"4e77ce66a950545b157b234941a390afca25254f",
+"2026-12-02"
+],
+"/criacao-de-sites/goias/": [
+"2dd7eedff22cacf4eba17032ffe3da4487dd9919",
+"2026-12-02"
+],
+"/criacao-de-sites/guarapuava-pr/": [
+"23fac3f509bbac3eee87e74277e726cf3a411ce6",
+"2026-12-02"
+],
+"/criacao-de-sites/guarulhos-sp/": [
+"eea9d1900dab3a18e5d6cd344a6d2328a27b51c1",
+"2026-12-02"
+],
+"/criacao-de-sites/joao-pessoa-pb/": [
+"c0e5de50d25697b7d10b07369a1f6deaac20d7cb",
+"2026-12-02"
+],
+"/criacao-de-sites/joinville-sc/": [
+"d8c510a51f581ceca2f2f836808bfd477dae1d79",
+"2026-12-02"
+],
+"/criacao-de-sites/juiz-de-fora-mg/": [
+"a85bce06c5e0b025691f09c536ef21679f5e6e9f",
+"2026-12-02"
+],
+"/criacao-de-sites/londrina-pr/": [
+"28c5f80b77f58b9e087c3e56cab3dc7f1332356a",
+"2026-12-02"
+],
+"/criacao-de-sites/macapa-ap/": [
+"ca9df326413ee169b742cc00f46dd4374455e499",
+"2026-12-02"
+],
+"/criacao-de-sites/maceio-al/": [
+"3dfaeeb05ebb3310d96203478a274801e820d81b",
+"2026-12-02"
+],
+"/criacao-de-sites/manaus-am/": [
+"26e05ca548e89cb36d0d4be669515b4004ad6071",
+"2026-12-02"
+],
+"/criacao-de-sites/maranhao/": [
+"723377743ffa8f1d805146a7635a420758791f48",
+"2026-12-02"
+],
+"/criacao-de-sites/marechal-candido-rondon-pr/": [
+"d62f24f24e2772354cd8ea80333e784940b369aa",
+"2026-12-02"
+],
+"/criacao-de-sites/maringa-pr/": [
+"79e1b759e74ba0b03eba3eba3d2a1b8e1014dbfe",
+"2026-12-02"
+],
+"/criacao-de-sites/mato-grosso-do-sul/": [
+"93e79bcdd41db267ec1d00148895dd5932030e79",
+"2026-12-02"
+],
+"/criacao-de-sites/mato-grosso/": [
+"f3a62337973850f80ec8d917eaa6c416c348b2d1",
+"2026-12-02"
+],
+"/criacao-de-sites/medianeira-pr/": [
+"abed24c86005b450aa6d768e161bd83ef84d9217",
+"2026-12-02"
+],
+"/criacao-de-sites/minas-gerais/": [
+"91b81fdc08f092c000f1f9a87c8bff67b7f407e6",
+"2026-12-02"
+],
+"/criacao-de-sites/natal-rn/": [
+"5a6b23c3586084fa96c7793bb42fa8cfce6f5109",
+"2026-12-02"
+],
+"/criacao-de-sites/niteroi-rj/": [
+"ac39e1cfc998a1ccd7520046b324b17d49798d8f",
+"2026-12-02"
+],
+"/criacao-de-sites/osasco-sp/": [
+"e11de20dceb58f6380cb54b0b137ffe01d73a7ed",
+"2026-12-02"
+],
+"/criacao-de-sites/palmas-to/": [
+"4fea556616bac529b29018e2b8c43604e5812eff",
+"2026-12-02"
+],
+"/criacao-de-sites/para/": [
+"656479c7ebea32dd496b92d1c516128f0ddcf41e",
+"2026-12-02"
+],
+"/criacao-de-sites/paraiba/": [
+"f1f006057f8f37c5ffae53e7a8b5bcd4cf5409e8",
+"2026-12-02"
+],
+"/criacao-de-sites/parana/": [
+"b278837631593e49bfd12da1b4f56ff2c77856eb",
+"2026-12-02"
+],
+"/criacao-de-sites/paranavai-pr/": [
+"bc99c6e4eebed3635510c91ca9bff47b76306ac2",
+"2026-12-02"
+],
+"/criacao-de-sites/pato-branco-pr/": [
+"a66ab77767c354ef49d4e31be4813adbb8662e44",
+"2026-12-02"
+],
+"/criacao-de-sites/pernambuco/": [
+"5a19cc114e5820931a92b50dc5457f28a4baf285",
+"2026-12-02"
+],
+"/criacao-de-sites/piaui/": [
+"8cf705d25ac2aa720284774ca9e893811655bc66",
+"2026-12-02"
+],
+"/criacao-de-sites/ponta-grossa-pr/": [
+"399c1705956d59de6dcc3cb1db38ebda1986b7d2",
+"2026-12-02"
+],
+"/criacao-de-sites/porto-alegre-rs/": [
+"414152157e628cf93f91dd06db22970cbe8249d3",
+"2026-12-02"
+],
+"/criacao-de-sites/porto-velho-ro/": [
+"ec771412f0ab69687103fb02787eb1bc16d7804b",
+"2026-12-02"
+],
+"/criacao-de-sites/recife-pe/": [
+"34b4c1f26721b60f0f833ebc2b4ff7db5709b683",
+"2026-12-02"
+],
+"/criacao-de-sites/ribeirao-preto-sp/": [
+"e524dfc88773b936deaf0c34714f8f895696ed41",
+"2026-12-02"
+],
+"/criacao-de-sites/rio-branco-ac/": [
+"6d536c54ebf3a88f24847b78bb0b11542a726b42",
+"2026-12-02"
+],
+"/criacao-de-sites/rio-de-janeiro-rj/": [
+"740a2f64882bf8e94c71e079a0f81dbef9d5e0d8",
+"2026-12-02"
+],
+"/criacao-de-sites/rio-grande-do-norte/": [
+"4f7a221c7344724b1c32f2c3bc280eca62635fee",
+"2026-12-02"
+],
+"/criacao-de-sites/rio-grande-do-sul/": [
+"c4087083df1197bb2f1c852f86567f10415b08a9",
+"2026-12-02"
+],
+"/criacao-de-sites/rondonia/": [
+"3320d96b21caf93f9a97112c0b5991d92a805aad",
+"2026-12-02"
+],
+"/criacao-de-sites/roraima/": [
+"3b3d9ed4c89e851e7d7accc6efe09239791e06e0",
+"2026-12-02"
+],
+"/criacao-de-sites/salvador-ba/": [
+"f4339e9250cc9049a6a03f1dcc85cd1e4ac5fe26",
+"2026-12-02"
+],
+"/criacao-de-sites/santa-catarina/": [
+"98cfbbc2c4fbe6ca7b07fe2ca894f639171fcb2b",
+"2026-12-02"
+],
+"/criacao-de-sites/santos-sp/": [
+"13f4e4e8b0976ba1f3ee53fed994b36f9a7a10ed",
+"2026-12-02"
+],
+"/criacao-de-sites/sao-bernardo-do-campo-sp/": [
+"7ae15ec02f5d4f492edb5182555aece50161c6f3",
+"2026-12-02"
+],
+"/criacao-de-sites/sao-jose-dos-campos-sp/": [
+"71ed23ac9bec047492c5d5ce77ff1728c99b9bb5",
+"2026-12-02"
+],
+"/criacao-de-sites/sao-luis-ma/": [
+"45345efeb5f2e90d3c1b483da6f237737a272065",
+"2026-12-02"
+],
+"/criacao-de-sites/sao-paulo-sp/": [
+"f1e51c47e00746eb1590e61f2101550971da8713",
+"2026-12-02"
+],
+"/criacao-de-sites/sergipe/": [
+"7684f665858e4c4fc422a652ac332ef9ce1a7c70",
+"2026-12-02"
+],
+"/criacao-de-sites/sorocaba-sp/": [
+"0faa4a7a38435018b16fd65583a2b9cc67f50ff6",
+"2026-12-02"
+],
+"/criacao-de-sites/teresina-pi/": [
+"b0580600dad8c75443db9f90f998f5f2225520b2",
+"2026-12-02"
+],
+"/criacao-de-sites/tocantins/": [
+"86b959470585e23f44140dc5470c35ed8418bce3",
+"2026-12-02"
+],
+"/criacao-de-sites/toledo-pr/": [
+"b86030503c29135ba7d5c4775aeafc5c3e39c426",
+"2026-12-02"
+],
+"/criacao-de-sites/uberlandia-mg/": [
+"29f6d9a688c17a68eacc8a8a22dd179d6d617efb",
+"2026-12-02"
+],
+"/criacao-de-sites/umuarama-pr/": [
+"5e040fec30760d55868383f4b1d4afd849811b23",
+"2026-12-02"
+],
+"/criacao-de-sites/vila-velha-es/": [
+"6297d453c51051b41dc7b7b463ac70c3c93d5f70",
+"2026-12-02"
+],
+"/criacao-de-sites/vitoria-es/": [
+"d410a74f543efae17bf5a5aa827271a27f069e92",
+"2026-12-02"
+],
+"/email-profissional/": [
+"f3b02656445f98f3bfd5742baa11d1325e726913",
+"2026-12-02"
+],
+"/freelancer-de-sites/": [
+"9163a29b8a7ab92853b59578ef0d76e0e5a6693d",
+"2026-12-02"
+],
+"/identidade-visual/": [
+"f576292e9b686211e3d0a2c6d0ce9c548bfefd5f",
+"2026-12-02"
+],
+"/landing-page/": [
+"ee8a30b423fab14c31cfc999ca73ac3e44916fb8",
+"2026-12-02"
+],
+"/loja-virtual/": [
+"07d4260a91705d2f7ad1a5f03a9830941c9757cf",
+"2026-12-02"
+],
+"/manutencao-de-sites/": [
+"0707ebca6dd57bf6762c8ae1e4f9deb132921d10",
+"2026-12-02"
+],
+"/planos.html": [
+"55b2d8e5e40f853686595aef41615e7bae6209c0",
+"2026-12-02"
+],
+"/portfolio.html": [
+"87d7c85f345f986289a20024c5c74e83ff48e515",
+"2026-12-02"
+],
+"/privacy.html": [
+"4cb52ab19715ff4821741cdae3ad2812b3f3a9fe",
+"2026-12-02"
+],
+"/quanto-custa-um-site/": [
+"3f8f9a4075aa4b8dcd749b455ad60d47a040f340",
+"2026-12-02"
+],
+"/segmentos/": [
+"86a7bd2d4f9ce47cdac79eb3f7ca0d0f56a9cff9",
+"2026-12-02"
+],
+"/servicos.html": [
+"48fab3c9c061adeaef639602f88291baf1332cf1",
+"2026-12-02"
+],
+"/site-barato/": [
+"de83437f5e55350972f237ea6309a39c5c143736",
+"2026-12-02"
+],
+"/site-institucional/": [
+"15e442a0e3aaebaa6910ee77622a77a37ea46548",
+"2026-12-02"
+],
+"/site-para-advogados/": [
+"bf07aba268b971e87e9c76f8054b2ca72182d479",
+"2026-12-02"
+],
+"/site-para-clinicas/": [
+"6e963fee11ca23538c29cc7ff502005b1f012034",
+"2026-12-02"
+],
+"/site-para-confeitaria/": [
+"8d34165cbb7523026b8fa17ffa20718473481770",
+"2026-12-02"
+],
+"/site-para-contabilidade/": [
+"f058ceb039ae05f6b0899b4236505a01bc0e72af",
+"2026-12-02"
+],
+"/site-para-dentistas/": [
+"f3fde818ea766b90c2ee6c1633065e816822e2d3",
+"2026-12-02"
+],
+"/site-para-imobiliarias/": [
+"6340d2aea4c6e019a4dd2f90328dfb0e2f271bee",
+"2026-12-02"
+],
+"/site-para-mei/": [
+"ec00f79e41d7ba0dd9ce27b098ff72489e0e7958",
+"2026-12-02"
+],
+"/site-para-oficinas/": [
+"a49280d9d8c9fcb7541055873db53cefb1c91a58",
+"2026-12-02"
+],
+"/site-para-psicologos/": [
+"64112536c22aaf01e4359eeb4abe892930636551",
+"2026-12-02"
+],
+"/site-para-restaurantes/": [
+"904dd73a49f9ed6c54fccfe6483861216c7360b0",
+"2026-12-02"
+],
+"/site-para-salao-de-beleza/": [
+"4ae1795e903934f676964e71abb21d52bdb485a1",
+"2026-12-02"
+],
+"/terms.html": [
+"23686b25d05b7216cea1e3084edcca9e6fd843f7",
+"2026-12-02"
+]
+}

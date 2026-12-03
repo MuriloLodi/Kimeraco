@@ -396,7 +396,8 @@ def gerar_guia_preco(g):
     graph = [
         {"@type": "Article", "@id": g.SITE + path + "#artigo", "headline": "Quanto custa fazer um site em 2026?",
          "description": desc, "inLanguage": "pt-BR", "url": g.SITE + path, "datePublished": "2026-11-21",
-         "dateModified": g.HOJE, "author": g.org_ref(), "publisher": g.org_ref(),
+         "dateModified": "2026-12-02",  # mude quando reescrever o guia
+         "author": g.org_ref(), "publisher": g.org_ref(),
          "image": g.SITE + "/assets/img/og-kimera.jpg", "mainEntityOfPage": g.SITE + path},
         g.breadcrumb_schema(trail),
         g.faq_schema(PRECO_FAQ),

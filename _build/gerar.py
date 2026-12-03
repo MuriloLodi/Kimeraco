@@ -538,15 +538,40 @@ ESTATICAS = [
 
 
 def escrever_sitemap(paths):
+    """lastmod só muda quando o HTML da página muda (hash guardado em _build/lastmod.json)."""
+    import hashlib
+    reg_path = os.path.join(ROOT, "_build", "lastmod.json")
+    try:
+        with open(reg_path, encoding="utf-8") as f:
+            reg = json.load(f)
+    except (OSError, ValueError):
+        reg = {}
+
+    def lastmod(p):
+        arq = os.path.join(ROOT, p.strip("/") or "index.html")
+        if os.path.isdir(arq):
+            arq = os.path.join(arq, "index.html")
+        try:
+            with open(arq, "rb") as f:
+                h = hashlib.sha1(f.read()).hexdigest()
+        except OSError:
+            return HOJE
+        antigo = reg.get(p)
+        if not antigo or antigo[0] != h:
+            reg[p] = [h, HOJE]
+        return reg[p][1]
+
     linhas = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
     for p, pr in ESTATICAS:
-        linhas.append(f"  <url><loc>{SITE}{p}</loc><lastmod>{HOJE}</lastmod><priority>{pr}</priority></url>")
+        linhas.append(f"  <url><loc>{SITE}{p}</loc><lastmod>{lastmod(p)}</lastmod><priority>{pr}</priority></url>")
     for p in paths:
         pr = "0.8" if p.count("/") <= 2 else "0.6"
-        linhas.append(f"  <url><loc>{SITE}{p}</loc><lastmod>{HOJE}</lastmod><priority>{pr}</priority></url>")
+        linhas.append(f"  <url><loc>{SITE}{p}</loc><lastmod>{lastmod(p)}</lastmod><priority>{pr}</priority></url>")
     linhas.append("</urlset>")
     with open(os.path.join(ROOT, "sitemap.xml"), "w", encoding="utf-8", newline="\n") as f:
         f.write("\n".join(linhas) + "\n")
+    with open(reg_path, "w", encoding="utf-8", newline="\n") as f:
+        json.dump(reg, f, indent=0, sort_keys=True)
 
 
 if __name__ == "__main__":
