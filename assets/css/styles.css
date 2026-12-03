@@ -3457,3 +3457,36 @@ body {
 /* Celulares estreitos: título do hero cabe sem cortar palavra (ex.: "convertem." no portfólio) */
 @media (max-width: 400px) { .hero-title { font-size: 36px !important; } }
 @media (max-width: 360px) { .hero-title { font-size: 32px !important; } }
+
+/* ─── PARTÍCULAS 3D + BARRA DE PROGRESSO (home) ─────────────── */
+#kp-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+}
+
+#kp-canvas ~ #swup {
+  position: relative;
+  z-index: 1;
+}
+
+#kp-canvas ~ #swup #cta-final,
+#kp-canvas ~ #swup #depoimentos {
+  background: rgba(8, 8, 8, 0.55);
+}
+
+#kp-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  z-index: 1001;
+  background: linear-gradient(90deg, var(--c-accent), #ff7a5c);
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  pointer-events: none;
+}
