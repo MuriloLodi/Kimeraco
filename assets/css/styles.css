@@ -4146,3 +4146,59 @@ body {
   mask-image: linear-gradient(180deg, #000 88%, transparent);
 }
 .kx-arc .kx-browser figcaption { background: rgba(8,8,8,.58); }
+
+/* vitrine v4: vidro de verdade (borda grossa, reflexo que anda com o giro) + plaquinha com o nome */
+.kx-carousel:hover .kx-browser-screen img { animation-play-state: running; }
+.kx-arc .kx-browser {
+  border-radius: 24px;
+  border: 1px solid rgba(255,255,255,.28);
+  background: #0c0c0c;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  box-shadow: 0 40px 90px rgba(0,0,0,.65), 0 0 0 1px rgba(0,0,0,.6);
+}
+.kx-arc .kx-browser:hover { border-color: rgba(255,255,255,.4); box-shadow: 0 40px 90px rgba(0,0,0,.65), 0 0 0 1px rgba(0,0,0,.6); }
+.kx-arc .kx-browser-screen { overflow: hidden; border-radius: inherit; }
+/* a placa de vidro por cima do site: espessura nas bordas + brilho no canto */
+.kx-arc .kx-browser-screen::after {
+  content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
+  border-radius: inherit;
+  background:
+    radial-gradient(120% 60% at 0% 0%, rgba(255,255,255,.22), rgba(255,255,255,0) 55%),
+    linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,0) 30%, rgba(0,0,0,0) 70%, rgba(0,0,0,.28));
+  box-shadow:
+    inset 0 1.5px 0 rgba(255,255,255,.65),
+    inset 1.5px 0 0 rgba(255,255,255,.25),
+    inset -1px 0 0 rgba(255,255,255,.12),
+    inset 0 -1px 0 rgba(255,255,255,.18),
+    inset 0 0 0 7px rgba(255,255,255,.045),
+    inset 0 0 40px rgba(255,255,255,.07);
+}
+/* faixa de reflexo diagonal; anda conforme o card gira na roda (--a vem do JS) */
+.kx-arc .kx-browser-screen::before {
+  content: ""; position: absolute; z-index: 1; pointer-events: none;
+  top: -20%; bottom: -20%; left: 0; width: 55%;
+  background: linear-gradient(105deg, rgba(255,255,255,0) 0%, rgba(255,255,255,.13) 42%, rgba(255,255,255,.04) 58%, rgba(255,255,255,0) 100%);
+  transform: translateX(calc(60% + var(--a, 0) * -260%)) skewX(-8deg);
+  mix-blend-mode: screen;
+}
+/* nome: plaquinha de vidro fosco pequena, embaixo à esquerda */
+.kx-arc .kx-browser figcaption {
+  position: absolute; left: 14px; bottom: 14px; right: auto; z-index: 2;
+  display: inline-flex;
+  padding: 7px 13px;
+  border-radius: 12px;
+  border: 1px solid rgba(255,255,255,.22);
+  border-top-color: rgba(255,255,255,.4);
+  background: rgba(255,255,255,.1);
+  -webkit-backdrop-filter: blur(12px) saturate(160%);
+  backdrop-filter: blur(12px) saturate(160%);
+  box-shadow: 0 6px 20px rgba(0,0,0,.3);
+  font-size: .86rem;
+  line-height: 1.2;
+  text-shadow: 0 1px 2px rgba(0,0,0,.45);
+}
+.kx-arc .kx-browser figcaption strong { font-weight: 600; color: #fff; }
+
+/* home: o "Kimera" do rodapé é feito pelas partículas, então o texto fica escondido */
+.kx-home .kp-wordmark span { visibility: hidden; }

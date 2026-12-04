@@ -144,11 +144,11 @@ function init() {
     { sel: '#depoimentos', shape: 'field', x: 0, y: 0, s: 1, op: 0.35, spin: false },
     { sel: '#faq', shape: 'field', x: 0, y: 0, s: 1, op: 0.3, spin: false },
     { sel: '#cta-final', shape: 'funnel', x: 3.4, y: 0, s: 1, op: 0.75, spin: true },
-    { sel: 'footer', shape: 'atom', x: 0, y: 0.25, s: 0.55, op: 0.75, spin: true, anchor: '.kp-wordmark' },
+    { sel: 'footer', shape: 'wordmark', x: 0, y: 0, s: 1.55, op: 0.7, spin: false, anchor: '.kp-wordmark' },
   ].map(st => {
     if (mobile) {
       const m = st.sel === '#hero' ? D.hero : st.shape === 'field' ? D.mid : D.side;
-      Object.assign(st, { x: m[0], y: st.sel === '#solucoes' ? 2.0 : m[1], s: st.anchor ? 0.36 : st.sel === '#solucoes' ? 0.5 : m[2], op: st.anchor ? 0.55 : st.sel === '#solucoes' ? 0.45 : m[3] });
+      Object.assign(st, { x: m[0], y: st.sel === '#solucoes' ? 2.0 : m[1], s: st.anchor ? 0.62 : st.sel === '#solucoes' ? 0.5 : m[2], op: st.anchor ? 0.55 : st.sel === '#solucoes' ? 0.45 : m[3] });
     }
     return { ...st, el: document.querySelector(st.sel), anchorEl: st.anchor && document.querySelector(st.anchor) };
   }).filter(st => st.el);

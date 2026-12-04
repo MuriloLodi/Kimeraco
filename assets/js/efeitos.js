@@ -116,7 +116,7 @@
     arc.classList.add('kx-arc');
     const track = arc.querySelector('.kx-carousel-track');
     const base = [...track.children].filter(c => c.getAttribute('aria-hidden') !== 'true');
-    let cards = [], R = 1600, step = 0.2, vis = 0.5, off = 0, hover = false, drag = null;
+    let cards = [], R = 1600, step = 0.2, vis = 0.5, off = 0, drag = null;
 
     const layout = () => {
       const w = innerWidth, cw = base[0].offsetWidth, gap = w < 700 ? 18 : 30;
@@ -138,11 +138,12 @@
     let last = performance.now();
     const tick = now => {
       const dt = Math.min(0.05, (now - last) / 1000); last = now;
-      if (!reduced && !hover && !drag) off -= step * dt / 3.2; // um site a cada ~3 s
+      if (!reduced && !drag) off -= step * dt / 3.2; // um site a cada ~3 s
       const span = step * cards.length;
       cards.forEach((c, i) => {
         const a = (((i * step + off) % span) + span) % span - span / 2;
         c.style.transform = `rotate(${a}rad)`;
+        c.style.setProperty('--a', a.toFixed(3)); // o reflexo do vidro anda junto
         const d = Math.min(1, Math.abs(a) / vis);
         c.style.setProperty('--dim', (d * 0.7).toFixed(3)); // escurece nas pontas
         c.style.zIndex = 100 - Math.round(d * 99);          // o do meio fica por cima
@@ -150,8 +151,6 @@
       requestAnimationFrame(tick);
     };
 
-    arc.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') hover = true; });
-    arc.addEventListener('pointerleave', () => { hover = false; });
     arc.addEventListener('pointerdown', e => {
       drag = { x: e.clientX, off, moved: false };
       arc.classList.add('is-drag');
