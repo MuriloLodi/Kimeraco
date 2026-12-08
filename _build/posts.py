@@ -433,4 +433,92 @@ POSTS = [
             ("O que acontece se eu não renovar o domínio?", "O site e o e-mail com aquele endereço param de funcionar, e depois de um tempo o nome volta a ficar livre para outra pessoa registrar."),
         ],
     ),
+
+    dict(
+        slug="wix-canva-ou-contratar-site",
+        curto="Wix, Canva ou contratar um site",
+        titulo="Wix ou Contratar Site: o que Compensa para Começar",
+        h1="Wix, Canva ou contratar alguém: <em>o que compensa para quem está começando</em>",
+        desc="Wix ou contratar site? Compare o plano grátis, a mensalidade, o seu tempo e o que cada caminho entrega para quem está abrindo um pequeno negócio.",
+        lead="Dá para montar o site sozinho, e às vezes compensa. Veja o que cada caminho pede de dinheiro e de tempo, e quando vale mais a pena pagar para alguém fazer.",
+        categoria="Preço",
+        data="2026-12-08",
+        links=[("Quanto custa um site", "/quanto-custa-um-site/"), ("Site por 100 reais existe?", "/blog/site-por-100-reais/")],
+        corpo="""          <p>Quem está começando um negócio costuma chegar na mesma dúvida: montar o site sozinho num construtor como o Wix ou o Canva, ou contratar alguém? Não existe resposta única. A comparação de <strong>Wix ou contratar site</strong> depende de quanto tempo você tem, do que o negócio precisa e de quanto você quer gastar por mês, e não só de quanto custa no primeiro dia.</p>
+          <p>A Kimera faz sites e tem interesse nesse assunto, então vale avisar: aqui o objetivo é mostrar os dois lados com o que cada caminho entrega de verdade. Para alguns negócios, fazer sozinho é a melhor escolha.</p>
+
+          <h2>O que são Wix e Canva nessa conversa</h2>
+          <p>São ferramentas em que você escolhe um modelo, troca textos e fotos e publica. Não precisa saber programar. O Wix e outros construtores têm mais recursos de site, e o Canva também permite publicar uma página simples. Em todos, o site mora na conta da plataforma e funciona enquanto você usa o serviço.</p>
+
+          <h2>O que muda no plano grátis</h2>
+          <p>Os construtores costumam ter um plano sem custo. Ele serve para testar e aprender, mas tem três limites que importam para quem vende:</p>
+          <ul>
+            <li><strong>Endereço da plataforma.</strong> O site abre num endereço que leva o nome do construtor, e não em seunegocio.com.br.</li>
+            <li><strong>Marca da plataforma.</strong> Aparece um aviso ou um banner do construtor na página.</li>
+            <li><strong>Menos recursos.</strong> Algumas funções ficam só nos planos pagos.</li>
+          </ul>
+          <p>Para um negócio que quer passar confiança, endereço próprio faz diferença. Você vai precisar do plano pago, ou de outro caminho, para usar o seu domínio.</p>
+
+          <h2>A mensalidade que não acaba</h2>
+          <p>No plano pago, a cobrança é mensal ou anual e dura enquanto o site existir. Se você para de pagar, o site sai do ar, e o que você montou fica preso na plataforma. Em geral não dá para levar o site pronto para outro lugar: se mudar de ideia, refaz do zero.</p>
+          <p>Já um site feito em arquivos simples e hospedado sem custo mensal tem só o domínio como gasto fixo, de cerca de R$ 40 por ano no Registro.br. Vale perguntar isso para qualquer fornecedor, seja plataforma ou pessoa.</p>
+
+          <h2>O custo que ninguém coloca na conta: o seu tempo</h2>
+          <p>Montar um site sozinho exige tempo para:</p>
+          <ul>
+            <li>aprender a ferramenta;</li>
+            <li>escolher o modelo e ajustar para o celular;</li>
+            <li>escrever os textos e tratar as fotos;</li>
+            <li>configurar o domínio e o Google.</li>
+          </ul>
+          <p>Para quem gosta disso, é tempo bem gasto. Para quem atende cliente o dia inteiro, o site vai sendo adiado e fica pela metade. Um site começado e nunca publicado não traz cliente nenhum.</p>
+
+          <h2>Wix, Canva ou contratar: quando cada um compensa</h2>
+          <div class="kp-table-wrap">
+            <table class="kp-table">
+              <thead><tr><th scope="col">&nbsp;</th><th scope="col">Fazer sozinho</th><th scope="col">Contratar</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">Dinheiro no começo</th><td>Pode ser zero no plano grátis</td><td>Pagamento único ou parcelado, conforme o combinado</td></tr>
+                <tr><th scope="row">Dinheiro depois</th><td>Mensalidade enquanto o site existir, no plano pago</td><td>Depende do acordo; pergunte antes de fechar</td></tr>
+                <tr><th scope="row">Seu tempo</th><td>Alto no início</td><td>Questionário, envio das fotos e conferência</td></tr>
+                <tr><th scope="row">Endereço próprio</th><td>Só em plano pago</td><td>Deve ser registrado no seu nome</td></tr>
+                <tr><th scope="row">Mudar o site depois</th><td>Você mesmo mexe, quando quiser</td><td>Depende de quem fez e do combinado</td></tr>
+                <tr><th scope="row">Levar para outro lugar</th><td>Em geral não dá</td><td>Depende do formato; pergunte</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>Em resumo:</p>
+          <ul>
+            <li><strong>Fazer sozinho compensa</strong> se você gosta de mexer em ferramenta, tem tempo livre, ainda está testando a ideia e aceita um site mais simples no começo.</li>
+            <li><strong>Contratar compensa</strong> se o seu tempo vale mais atendendo cliente, se você quer o site pronto logo e com domínio no seu nome, ou se já tentou sozinho e não saiu do rascunho.</li>
+          </ul>
+
+          <h2>Perguntas para fazer em qualquer um dos dois caminhos</h2>
+          <ol>
+            <li>O endereço do site vai ser seunegocio.com.br e vai estar no meu CPF ou CNPJ?</li>
+            <li>Existe mensalidade? O que acontece se eu parar de pagar?</li>
+            <li>Consigo levar o site para outro lugar se quiser?</li>
+            <li>O site abre bem no celular?</li>
+            <li>Alguém vai cadastrar o site no Google Search Console?</li>
+            <li>Quanto custa e quanto demora trocar um preço ou uma foto?</li>
+          </ol>
+          <p>Quem vai por conta própria precisa achar as respostas na própria plataforma. Quem contrata precisa ouvir as respostas antes de pagar. Se a pessoa enrola, desconfie.</p>
+
+          <h2>Um exemplo para pensar</h2>
+          <p>Imagine uma manicure que atende a domicílio e tem pouco tempo livre. Se ela gosta de aprender, pode montar uma página no construtor num fim de semana e ajustar com calma. Se ela já sabe que vai deixar o site para depois, talvez seja melhor pagar uma vez por uma página pronta e usar o fim de semana para descansar ou atender mais uma cliente.</p>
+          <p>Imagine agora uma doceria que muda o cardápio todo mês. Aqui conta quem vai trocar os preços: se for você, o construtor facilita. Se for o fornecedor, combine antes quanto custa cada mudança e em quanto tempo ela fica pronta.</p>
+          <p>Nos dois casos a pergunta certa é a mesma: quem vai cuidar do site daqui a seis meses, e quanto isso custa em dinheiro e em tempo?</p>
+
+          <h2>E o Instagram, não resolve?</h2>
+          <p>Para começar, às vezes sim. Mas ele não aparece para quem pesquisa no Google, e o cardápio e os preços se perdem no feed. Explicamos a diferença em <a href="/blog/site-ou-instagram/">site ou só Instagram</a>.</p>
+
+          <h2>Uma terceira opção: site simples, pronto e no seu nome</h2>
+          <p>Entre montar tudo sozinho e pagar por um projeto grande existe o meio-termo. O <a href="/site-barato/">Site Simples</a> da Kimera é uma página, com modelo adaptado às suas cores e ao seu logo, texto escrito por nós a partir de um questionário, domínio registrado no seu nome, Search Console configurado na entrega e preço fixo{PRECO}. Sem mensalidade da Kimera para o site continuar no ar.</p>
+          <p>Para entender o que entra em cada faixa de preço, leia <a href="/quanto-custa-um-site/">quanto custa um site</a> e também <a href="/blog/site-por-100-reais/">site por 100 reais existe?</a></p>""",
+        faq=[
+            ("Wix ou contratar um site: qual sai mais barato?", "No primeiro mês, o plano grátis do construtor. Mas ele não dá endereço próprio. Some a mensalidade do plano pago, o domínio e o seu tempo antes de comparar com um preço único de quem faz."),
+            ("Dá para ter domínio próprio no Wix?", "Dá, nos planos pagos. O domínio .com.br é registrado no Registro.br, por cerca de R$ 40 por ano, e conectado ao construtor. Confirme sempre que ele fica no seu nome."),
+            ("Se eu fizer sozinho, posso passar o site para outra pessoa depois?", "Em geral não dá para levar o site pronto de um construtor para outro lugar. Muitas vezes é preciso refazer. Guarde os textos e as fotos em uma pasta sua para não perder o trabalho."),
+        ],
+    ),
 ]
