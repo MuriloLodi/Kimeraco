@@ -1,1 +1,12 @@
 # URL<TAB>data do pedido de indexação no Search Console. Uma linha por pedido aceito.
+https://kimeraco.com.br/criacao-de-sites/curitiba-pr/	2026-12-10
+https://kimeraco.com.br/criacao-de-sites/rio-de-janeiro-rj/	2026-12-10
+https://kimeraco.com.br/criacao-de-sites/belo-horizonte-mg/	2026-12-10
+https://kimeraco.com.br/criacao-de-sites/porto-alegre-rs/	2026-12-10
+https://kimeraco.com.br/criacao-de-sites/recife-pe/	2026-12-10
+https://kimeraco.com.br/criacao-de-sites/fortaleza-ce/	2026-12-10
+https://kimeraco.com.br/criacao-de-sites/campinas-sp/	2026-12-10
+https://kimeraco.com.br/criacao-de-sites/londrina-pr/	2026-12-10
+https://kimeraco.com.br/criacao-de-sites/maringa-pr/	2026-12-10
+https://kimeraco.com.br/criacao-de-sites/foz-do-iguacu-pr/	2026-12-10
+https://kimeraco.com.br/criacao-de-sites/minas-gerais/	2026-12-10

@@ -373,9 +373,9 @@ POSTS = [
     dict(
         slug="como-registrar-dominio-com-br",
         curto="Como registrar um domínio .com.br",
-        titulo="Como Registrar um Domínio .com.br no Seu Nome",
+        titulo="Domínio .com.br: Como Registrar no Seu Nome, Passo a Passo",
         h1="Como registrar um domínio .com.br <em>no seu nome</em>",
-        desc="Passo a passo para registrar um domínio .com.br no Registro.br, no seu CPF ou CNPJ, e por que ele nunca deve ficar no nome de quem fez o site.",
+        desc="Quanto custa e como registrar um domínio .com.br no Registro.br, no seu CPF ou CNPJ: passo a passo, renovação e o erro que mais dá dor de cabeça.",
         lead="O domínio é o endereço do seu negócio na internet. Registrar leva poucos minutos, custa cerca de R$ 40 por ano e precisa ficar no seu nome.",
         categoria="Começando",
         data="2026-12-03",
