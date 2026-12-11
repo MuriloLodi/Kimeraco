@@ -1,6 +1,13 @@
 # Ordem de pedido de indexação das páginas de cidade (gerada por _build/municipios.py).
 # Prioridade: Toledo, Cascavel, Oeste do PR, capitais, depois por população (Censo 2022).
 # Topo: páginas de estado que o Search Console marcou como 'Detectada, mas não indexada' em 10/12.
+# Topo (10/12): ferramentas grátis e matéria de e-mail com domínio, publicadas em 10/12.
+https://kimeraco.com.br/ferramentas/
+https://kimeraco.com.br/ferramentas/link-whatsapp/
+https://kimeraco.com.br/ferramentas/qr-code-whatsapp/
+https://kimeraco.com.br/ferramentas/assinatura-de-email/
+https://kimeraco.com.br/ferramentas/contador-de-caracteres/
+https://kimeraco.com.br/blog/email-com-dominio-proprio/
 https://kimeraco.com.br/criacao-de-sites/pernambuco/
 https://kimeraco.com.br/criacao-de-sites/ceara/
 https://kimeraco.com.br/criacao-de-sites/goias/
