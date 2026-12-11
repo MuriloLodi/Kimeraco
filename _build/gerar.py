@@ -524,6 +524,8 @@ def main():
     gerados += gerar_municipios(sys.modules[__name__])
     from extras_build import gerar_extras
     gerados += gerar_extras(sys.modules[__name__])
+    from ferramentas import gerar_ferramentas
+    gerados += gerar_ferramentas(sys.modules[__name__])
     from blog import gerar_blog
     gerados += gerar_blog(sys.modules[__name__])
     escrever_sitemap([p for _, p in gerados])

@@ -521,4 +521,72 @@ POSTS = [
             ("Se eu fizer sozinho, posso passar o site para outra pessoa depois?", "Em geral não dá para levar o site pronto de um construtor para outro lugar. Muitas vezes é preciso refazer. Guarde os textos e as fotos em uma pasta sua para não perder o trabalho."),
         ],
     ),
+
+    dict(
+        slug="email-com-dominio-proprio",
+        curto="E-mail com domínio próprio",
+        titulo="Como Criar E-mail com Domínio Próprio (contato@suaempresa)",
+        h1="Como criar e-mail com <em>domínio próprio</em>",
+        desc="Como ter um e-mail contato@suaempresa.com.br: as opções, como apontar o domínio no Registro.br e os erros que fazem o e-mail cair no spam.",
+        lead="Um e-mail no endereço da sua empresa passa mais confiança do que um @gmail.com. Montar não é difícil, mas tem três ou quatro detalhes que fazem diferença.",
+        categoria="Começando",
+        data="2026-12-10",
+        links=[("E-mail profissional", "/email-profissional/"), ("Gerador de assinatura de e-mail", "/ferramentas/assinatura-de-email/")],
+        corpo="""          <p>Quando um cliente recebe um orçamento de <strong>contato@docesdaana.com.br</strong>, ele entende na hora que existe uma empresa por trás. Quando recebe de docesdaana2019@gmail.com, a impressão é outra, mesmo que o trabalho seja ótimo. Ter <strong>e-mail com domínio próprio</strong> é um dos jeitos mais baratos de parecer o negócio sério que você já é.</p>
+          <p>Este guia explica o que você precisa, quais são as opções e o passo a passo para o e-mail funcionar sem cair no spam.</p>
+
+          <h2>O que você precisa antes de começar</h2>
+          <ul>
+            <li><strong>Um domínio registrado no seu nome</strong>, como suaempresa.com.br. Se ainda não tem, veja <a href="/blog/como-registrar-dominio-com-br/">como registrar um domínio .com.br</a>. O domínio é a parte depois do @.</li>
+            <li><strong>Um serviço de e-mail</strong> que guarda as mensagens e entrega as que você manda. O domínio sozinho não recebe e-mail: ele só aponta para esse serviço.</li>
+            <li><strong>Acesso à configuração do domínio</strong> (no Registro.br, é a área de DNS). É lá que você diz para onde os e-mails devem ir.</li>
+          </ul>
+
+          <h2>As opções que existem</h2>
+          <p>Existem basicamente três caminhos. Os preços mudam com frequência, então confira o valor atual no site de cada serviço antes de decidir.</p>
+          <div class="kp-tablewrap">
+            <table class="kp-table">
+              <thead><tr><th scope="col">Opção</th><th scope="col">Como funciona</th><th scope="col">Bom para</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">Google Workspace</th><td>O e-mail fica dentro do Gmail que você já conhece, com agenda e Drive. Cobrança mensal por pessoa.</td><td>Quem quer o Gmail de sempre, só que com o endereço da empresa</td></tr>
+                <tr><th scope="row">Microsoft 365</th><td>E-mail no Outlook, com Word e Excel no pacote, conforme o plano. Cobrança mensal ou anual por pessoa.</td><td>Quem já trabalha com Outlook e Office</td></tr>
+                <tr><th scope="row">E-mail da hospedagem</th><td>Muitas hospedagens de site incluem algumas contas de e-mail no plano. Você lê pelo webmail ou configura no celular.</td><td>Quem já paga hospedagem e quer gastar pouco</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>Há também serviços menores, alguns com plano grátis e limites (poucas contas, pouco espaço, sem aplicativo). Servem para testar, mas leia as regras antes de colocar o e-mail no cartão de visita.</p>
+
+          <h2>Passo a passo, do domínio ao primeiro e-mail</h2>
+          <ol>
+            <li><strong>Escolha o serviço</strong> e crie a conta usando o seu domínio. O serviço vai pedir para provar que o domínio é seu.</li>
+            <li><strong>Prove que o domínio é seu.</strong> Normalmente o serviço mostra um registro do tipo TXT para você colar no DNS do domínio. No Registro.br, entre no domínio, abra a parte de DNS e adicione o registro.</li>
+            <li><strong>Aponte os e-mails para o serviço.</strong> O serviço informa os registros <strong>MX</strong>. Eles dizem ao mundo: "e-mail para este domínio vai para tal lugar". Apague MX antigos que não usa mais e cadastre os novos exatamente como o serviço mostra.</li>
+            <li><strong>Configure SPF, DKIM e DMARC.</strong> São três registros de texto que provam que os e-mails saíram mesmo de você. Sem eles, boa parte das mensagens vai para o spam. O próprio serviço de e-mail mostra os valores a copiar.</li>
+            <li><strong>Espere a propagação.</strong> Mudança no DNS pode levar de alguns minutos a algumas horas para valer em todo lugar.</li>
+            <li><strong>Teste.</strong> Mande um e-mail do novo endereço para um Gmail e para um Outlook, responda de volta e veja se nada caiu no spam.</li>
+          </ol>
+
+          <h2>Os erros que mais dão dor de cabeça</h2>
+          <ul>
+            <li><strong>Pular o SPF e o DKIM.</strong> O e-mail até sai, mas o cliente não vê porque foi para o spam. É o erro mais comum.</li>
+            <li><strong>Domínio no nome de outra pessoa.</strong> Se quem fez o site registrou o domínio no CPF dele, o seu e-mail depende dele para sempre. Confira no Registro.br quem é o titular.</li>
+            <li><strong>Deixar o domínio vencer.</strong> Venceu, o site e o e-mail param juntos. Deixe a renovação automática ligada ou anote a data.</li>
+            <li><strong>Criar uma conta para cada pessoa sem precisar.</strong> Em serviços cobrados por pessoa, endereços como orcamento@ e financeiro@ podem ser apelidos (aliases) da mesma conta, sem custo a mais.</li>
+            <li><strong>Mexer no DNS do site sem saber.</strong> Os registros do site e os do e-mail ficam no mesmo lugar. Apagar o registro errado tira o site do ar. Na dúvida, tire um print de tudo antes de mudar.</li>
+          </ul>
+
+          <h2>Quais endereços criar</h2>
+          <p>Para um negócio pequeno, um endereço principal resolve: <strong>contato@</strong> ou o seu nome, como <strong>ana@</strong>. Endereço com nome passa um atendimento mais pessoal; contato@ fica bem em quem tem mais de uma pessoa respondendo. Evite endereços longos ou com números, que são difíceis de ditar por telefone.</p>
+
+          <h2>Depois de pronto: assinatura e Google</h2>
+          <p>Com o e-mail funcionando, monte uma assinatura com nome, telefone que abre o WhatsApp e o endereço do site. Dá para fazer em um minuto no nosso <a href="/ferramentas/assinatura-de-email/">gerador de assinatura de e-mail grátis</a>. Aproveite e troque o e-mail no Perfil da Empresa no Google, no Instagram e na nota fiscal, para o cliente ver o mesmo endereço em todo lugar.</p>
+
+          <h2>Prefere que alguém configure?</h2>
+          <p>Se mexer em DNS não é com você, a Kimera configura o <a href="/email-profissional/">e-mail profissional</a> no seu domínio, com SPF, DKIM e DMARC, e deixa tudo no seu nome. Se você ainda não tem site, o <a href="/site-barato/">Site Simples</a> já sai com o domínio registrado no seu CPF ou CNPJ.</p>""",
+        faq=[
+            ("Dá para ter e-mail com domínio próprio de graça?", "Existem serviços com plano grátis e limites de contas e de espaço, e algumas hospedagens incluem e-mail no plano do site. O domínio em si é pago: um .com.br custa cerca de R$ 40 por ano no Registro.br."),
+            ("Posso continuar usando o aplicativo do Gmail?", "Pode. Com o Google Workspace o e-mail fica no próprio Gmail. Com outros serviços, dá para adicionar a conta no aplicativo do Gmail ou do Outlook no celular."),
+            ("Por que meu e-mail novo está caindo no spam?", "Na maioria das vezes faltam os registros SPF, DKIM e DMARC no DNS do domínio. Cadastre os três com os valores que o seu serviço de e-mail informa e teste de novo."),
+        ],
+    ),
 ]

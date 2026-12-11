@@ -165,3 +165,24 @@ a.kp-card:hover { border-color: var(--c-accent); }
 .kp-fonte { margin-top: var(--sp-16); font-size: var(--t-xs); color: rgba(255, 255, 255, 0.64); }
 .kp-links--todos { gap: 8px; }
 .kp-links--todos a { padding: 6px 12px; font-size: var(--t-xs); }
+
+/* Ferramentas grátis */
+.kp-tool { margin-top: var(--sp-32); display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: var(--sp-32); padding: var(--sp-32); border: 1px solid var(--c-border); border-radius: var(--r-lg); background: var(--c-black-100); }
+.kp-tool-campos, .kp-tool-saida { display: flex; flex-direction: column; gap: var(--sp-16); min-width: 0; }
+.kp-campo { display: flex; flex-direction: column; gap: 8px; }
+.kp-campo > span { font-family: var(--font-mono); font-size: var(--t-xs); color: var(--c-white-72); }
+.kp-campo input, .kp-campo textarea { width: 100%; padding: 12px 14px; font: inherit; font-size: 16px; color: #fff; background: rgba(255,255,255,0.04); border: 1px solid var(--c-border); border-radius: var(--r-md); resize: vertical; }
+.kp-campo input:focus, .kp-campo textarea:focus { outline: 2px solid var(--c-accent); outline-offset: 1px; }
+.kp-campo input[type=color] { padding: 4px; height: 44px; width: 88px; cursor: pointer; }
+.kp-tool-aviso { min-height: 1.4em; font-size: var(--t-xs); color: var(--c-white-72); }
+.kp-tool .kp-actions { margin-top: 0; }
+.kp-tool button[disabled], .kp-tool a[aria-disabled=true] { opacity: .45; cursor: not-allowed; }
+.kp-qr { display: grid; place-items: center; min-height: 260px; padding: var(--sp-16); border: 1px dashed var(--c-border); border-radius: var(--r-md); color: var(--c-white-72); text-align: center; }
+.kp-qr img { width: 240px; height: 240px; max-width: 100%; image-rendering: pixelated; border-radius: 4px; }
+.kp-assinatura { padding: var(--sp-24); background: #fff; border-radius: var(--r-md); overflow-x: auto; }
+.kp-limites { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.kp-limites li { display: flex; justify-content: space-between; gap: var(--sp-16); padding: 12px 14px; border: 1px solid var(--c-border); border-radius: var(--r-md); }
+.kp-limites li strong { font-family: var(--font-mono); white-space: nowrap; color: #7ee08a; }
+.kp-limites li.kp-passou { border-color: var(--c-accent); }
+.kp-limites li.kp-passou strong { color: var(--c-accent); }
+@media (max-width: 760px) { .kp-tool { grid-template-columns: minmax(0,1fr); padding: var(--sp-20); gap: var(--sp-24); } }

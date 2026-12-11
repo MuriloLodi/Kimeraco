@@ -23,6 +23,7 @@ LINKS = [
     ("/site-barato/", "Site simples (uma página)"),
     ("/quanto-custa-um-site/", "Quanto custa um site"),
     ("/blog/", "Blog"),
+    ("/ferramentas/", "Ferramentas grátis"),
     ("/freelancer-de-sites/", "Freelancer de sites"),
     ("/portfolio.html", "Portfólio"),
     ("/servicos.html", "Serviços"),

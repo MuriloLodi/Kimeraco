@@ -1,0 +1,386 @@
+"""Ferramentas grátis para pequenos negócios (/ferramentas/).
+
+Tudo roda no navegador de quem usa: nenhum dado é enviado para servidor, não há chave de API
+nem backend. Cada ferramenta tem texto próprio (como usar, onde colocar, perguntas) para a
+página não ser só um formulário.
+"""
+
+BASE = "/ferramentas/"
+
+# ---------------------------------------------------------------------------
+# Conteúdo de cada ferramenta
+# ---------------------------------------------------------------------------
+
+LINK_WPP = dict(
+    slug="link-whatsapp",
+    nome="Gerador de link do WhatsApp",
+    curto="Link do WhatsApp",
+    title="Gerador de Link do WhatsApp com Mensagem (Grátis)",
+    h1='Gerador de link do WhatsApp <em>com mensagem pronta</em>',
+    desc="Crie seu link do WhatsApp (wa.me) com mensagem pronta em segundos. Grátis, sem cadastro, funciona no celular. Copie e cole na bio, no Google e no site.",
+    lead="Digite seu número e a mensagem que o cliente vai mandar. O link sai pronto para colar na bio do Instagram, no perfil do Google ou no seu site.",
+)
+QR_WPP = dict(
+    slug="qr-code-whatsapp",
+    nome="Gerador de QR Code do WhatsApp",
+    curto="QR Code do WhatsApp",
+    title="Gerador de QR Code do WhatsApp Grátis (Baixe em PNG)",
+    h1='QR Code do WhatsApp <em>para imprimir</em>',
+    desc="Gere um QR Code que abre uma conversa no seu WhatsApp com mensagem pronta. Grátis, sem cadastro. Baixe em PNG para balcão, cardápio, cartão e embalagem.",
+    lead="O cliente aponta a câmera do celular e cai direto na conversa com você, com a mensagem já escrita. Bom para balcão, cardápio, cartão de visita e embalagem.",
+)
+ASSINATURA = dict(
+    slug="assinatura-de-email",
+    nome="Gerador de assinatura de e-mail",
+    curto="Assinatura de e-mail",
+    title="Gerador de Assinatura de E-mail Grátis (Gmail e Outlook)",
+    h1='Gerador de assinatura <em>de e-mail</em>',
+    desc="Monte uma assinatura de e-mail profissional com nome, cargo, telefone, WhatsApp e site. Grátis, sem cadastro. Copie e cole no Gmail ou no Outlook.",
+    lead="Preencha os campos, veja a assinatura pronta e copie com um clique. Funciona no Gmail, no Outlook e na maioria dos programas de e-mail.",
+)
+CONTADOR = dict(
+    slug="contador-de-caracteres",
+    nome="Contador de caracteres",
+    curto="Contador de caracteres",
+    title="Contador de Caracteres para Bio, Google e Site (Grátis)",
+    h1='Contador de caracteres <em>com os limites de cada lugar</em>',
+    desc="Conte caracteres e veja na hora se o texto cabe na bio do Instagram, na descrição do Perfil da Empresa no Google, no título e na descrição do seu site.",
+    lead="Cole o texto e veja quantos caracteres ele tem e se cabe em cada lugar: bio do Instagram, Perfil da Empresa no Google, título e descrição de página.",
+)
+TODAS = [LINK_WPP, QR_WPP, ASSINATURA, CONTADOR]
+
+
+def _form_wpp(prefixo, extra_saida):
+    return f"""        <div class="kp-tool" data-tool="{prefixo}">
+          <div class="kp-tool-campos">
+            <label class="kp-campo">
+              <span>WhatsApp com DDD</span>
+              <input type="tel" inputmode="tel" id="{prefixo}-tel" placeholder="(45) 99999-9999" autocomplete="tel">
+            </label>
+            <label class="kp-campo">
+              <span>Mensagem que o cliente vai mandar (opcional)</span>
+              <textarea id="{prefixo}-msg" rows="3" placeholder="Olá! Vi seu perfil e quero fazer um pedido."></textarea>
+            </label>
+            <p class="kp-tool-aviso" id="{prefixo}-aviso" role="status" aria-live="polite"></p>
+          </div>
+          <div class="kp-tool-saida">
+{extra_saida}
+          </div>
+        </div>"""
+
+
+JS_WPP_BASE = r"""
+function kpNumero(v){var d=(v||'').replace(/\D/g,'');if(d.indexOf('00')===0)d=d.slice(2);if(d.length===10||d.length===11)d='55'+d;return d;}
+function kpLink(tel,msg){var n=kpNumero(tel);if(n.length<12||n.length>13)return '';return 'https://wa.me/'+n+(msg&&msg.trim()?'?text='+encodeURIComponent(msg.trim()):'');}
+function kpCopiar(texto,botao){var ok=function(){var t=botao.textContent;botao.textContent='Copiado!';setTimeout(function(){botao.textContent=t;},1600);};
+ if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(texto).then(ok);}else{var a=document.createElement('textarea');a.value=texto;document.body.appendChild(a);a.select();try{document.execCommand('copy');ok();}catch(e){}document.body.removeChild(a);}}
+"""
+
+
+def _corpo_link(g):
+    saida = """            <label class="kp-campo">
+              <span>Seu link</span>
+              <input type="text" id="lw-out" readonly placeholder="O link aparece aqui">
+            </label>
+            <div class="kp-actions">
+              <button type="button" class="btn btn-primary" id="lw-copiar" disabled>Copiar link</button>
+              <a class="btn btn-secondary" id="lw-testar" href="#" target="_blank" rel="noopener noreferrer" aria-disabled="true">Testar no WhatsApp</a>
+            </div>"""
+    script = f"""<script>{JS_WPP_BASE}
+(function(){{var t=document.getElementById('lw-tel'),m=document.getElementById('lw-msg'),o=document.getElementById('lw-out'),c=document.getElementById('lw-copiar'),x=document.getElementById('lw-testar'),av=document.getElementById('lw-aviso');
+function at(){{var l=kpLink(t.value,m.value);o.value=l;c.disabled=!l;x.href=l||'#';x.setAttribute('aria-disabled',l?'false':'true');
+av.textContent=(t.value&&!l)?'Confira o número: DDD + número, como (45) 99999-9999.':'';}}
+t.addEventListener('input',at);m.addEventListener('input',at);c.addEventListener('click',function(){{kpCopiar(o.value,c);}});
+x.addEventListener('click',function(e){{if(x.getAttribute('aria-disabled')==='true')e.preventDefault();}});}})();
+</script>"""
+    secoes = [
+        ("Como usar o link", [
+            "Digite o número com DDD, do jeito que você escreveria para um cliente. A ferramenta coloca o código do Brasil (55) sozinha. Se o seu WhatsApp é de outro país, digite o número completo com o código do país.",
+            "A mensagem é opcional, mas ajuda muito. Quando o cliente clica, a conversa abre com o texto já escrito, e ele só precisa apertar enviar. Mensagem do tipo \"Olá! Vi seu perfil no Instagram e quero fazer um pedido\" também te diz de onde o cliente veio.",
+        ]),
+        ("Onde colocar o link", [
+            "<strong>Bio do Instagram:</strong> no campo de links do perfil. Um link direto para o WhatsApp tira um passo do caminho do cliente.",
+            "<strong>Perfil da Empresa no Google:</strong> no campo de site ou de agendamento, se você ainda não tem site.",
+            "<strong>Site:</strong> no botão de contato e no botão flutuante. Uma mensagem diferente em cada página (\"Quero um orçamento de bolo\", \"Quero agendar corte\") mostra de qual página o pedido veio.",
+            "<strong>Anúncios e status:</strong> no botão do anúncio ou no texto do status.",
+        ]),
+        ("Dica: um link por lugar", [
+            "Faça um link com uma mensagem diferente para cada lugar onde você divulga. Quando a conversa chegar, você sabe na hora se o cliente veio do Instagram, do Google ou do panfleto, sem precisar de nenhuma ferramenta paga.",
+        ]),
+    ]
+    faq = [
+        ("O link do WhatsApp expira?", "Não. O link wa.me funciona enquanto o número existir no WhatsApp. Se trocar de número, gere um link novo e troque nos lugares onde colou."),
+        ("Funciona com WhatsApp Business?", "Funciona. O link abre a conversa com o número, seja WhatsApp normal ou Business."),
+        ("Vocês guardam o meu número?", "Não. A ferramenta roda só no seu navegador: o número e a mensagem não são enviados para nenhum servidor."),
+        ("Preciso salvar o número do cliente para ele me chamar?", "Não. O cliente clica no link e a conversa abre, mesmo sem ter o seu número salvo."),
+    ]
+    return _form_wpp("lw", saida), script, secoes, faq
+
+
+def _corpo_qr(g):
+    saida = """            <div class="kp-qr" id="qw-qr" aria-live="polite"><p>O QR Code aparece aqui.</p></div>
+            <div class="kp-actions">
+              <button type="button" class="btn btn-primary" id="qw-baixar" disabled>Baixar PNG</button>
+            </div>"""
+    script = f"""<script src="/assets/js/vendor/qrcode-generator-1.4.4.min.js"></script>
+<script>{JS_WPP_BASE}
+(function(){{var t=document.getElementById('qw-tel'),m=document.getElementById('qw-msg'),box=document.getElementById('qw-qr'),b=document.getElementById('qw-baixar'),av=document.getElementById('qw-aviso'),png='';
+function at(){{var l=kpLink(t.value,m.value);av.textContent=(t.value&&!l)?'Confira o número: DDD + número, como (45) 99999-9999.':'';
+if(!l||typeof qrcode!=='function'){{box.innerHTML='<p>O QR Code aparece aqui.</p>';b.disabled=true;png='';return;}}
+var q=qrcode(0,'M');q.addData(l);q.make();var n=q.getModuleCount(),cel=10,mar=4,tam=(n+mar*2)*cel,cv=document.createElement('canvas');cv.width=cv.height=tam;
+var cx=cv.getContext('2d');cx.fillStyle='#fff';cx.fillRect(0,0,tam,tam);cx.fillStyle='#000';
+for(var r=0;r<n;r++)for(var c=0;c<n;c++)if(q.isDark(r,c))cx.fillRect((c+mar)*cel,(r+mar)*cel,cel,cel);
+png=cv.toDataURL('image/png');box.innerHTML='';var im=new Image();im.src=png;im.alt='QR Code que abre o WhatsApp';im.width=240;im.height=240;box.appendChild(im);b.disabled=false;}}
+t.addEventListener('input',at);m.addEventListener('input',at);
+b.addEventListener('click',function(){{if(!png)return;var a=document.createElement('a');a.href=png;a.download='qrcode-whatsapp.png';document.body.appendChild(a);a.click();document.body.removeChild(a);}});}})();
+</script>"""
+    secoes = [
+        ("Onde usar o QR Code", [
+            "<strong>Balcão e caixa:</strong> o cliente que gostou chama você depois para encomendar de novo.",
+            "<strong>Cardápio e embalagem:</strong> quem comeu e gostou pede o próximo direto pelo celular.",
+            "<strong>Cartão de visita e panfleto:</strong> ninguém precisa digitar número.",
+            "<strong>Carro, vitrine e fachada:</strong> funciona até para quem passa na rua com a loja fechada.",
+        ]),
+        ("Para imprimir sem dor de cabeça", [
+            "Imprima com pelo menos 2 cm de lado; para fachada e vitrine, bem maior. Deixe uma borda branca em volta do código (a ferramenta já coloca) e teste com a câmera de dois celulares diferentes antes de mandar imprimir em quantidade.",
+            "Escreva uma frase do lado do código, como \"Aponte a câmera e peça pelo WhatsApp\". Muita gente ainda não sabe que é só apontar a câmera.",
+        ]),
+        ("O que vai dentro do código", [
+            "O QR Code guarda um link wa.me com o seu número e a mensagem. Se você trocar de número, o código impresso para de funcionar, então gere um novo. Se quiser um link para colar em vez de imprimir, use o <a class=\"kp-link\" href=\"/ferramentas/link-whatsapp/\">gerador de link do WhatsApp</a>.",
+        ]),
+    ]
+    faq = [
+        ("O QR Code do WhatsApp vence?", "Não. Ele é um link fixo para o seu número. Só para de funcionar se o número deixar de existir no WhatsApp."),
+        ("Posso usar o QR Code em material impresso da minha empresa?", "Pode. A imagem é sua, gerada no seu navegador, sem marca d'água."),
+        ("Vocês guardam o meu número?", "Não. Tudo é feito no seu navegador; o número não é enviado para nenhum servidor."),
+    ]
+    return _form_wpp("qw", saida), script, secoes, faq
+
+
+def _corpo_assinatura(g):
+    campos = [("as-nome", "Nome", "Ana Souza", "text"), ("as-cargo", "Cargo ou área", "Confeiteira", "text"),
+              ("as-empresa", "Empresa", "Doces da Ana", "text"), ("as-tel", "Telefone ou WhatsApp", "(45) 99999-9999", "tel"),
+              ("as-email", "E-mail", "contato@docesdaana.com.br", "email"), ("as-site", "Site", "docesdaana.com.br", "text"),
+              ("as-ig", "Instagram (sem @)", "docesdaana", "text")]
+    inputs = "\n".join(
+        f'            <label class="kp-campo"><span>{r}</span><input type="{t}" id="{i}" placeholder="{p}"></label>'
+        for i, r, p, t in campos)
+    form = f"""        <div class="kp-tool">
+          <div class="kp-tool-campos">
+{inputs}
+            <label class="kp-campo"><span>Cor de destaque</span><input type="color" id="as-cor" value="#e11d2a"></label>
+          </div>
+          <div class="kp-tool-saida">
+            <div class="kp-assinatura" id="as-prev" aria-live="polite"></div>
+            <div class="kp-actions">
+              <button type="button" class="btn btn-primary" id="as-copiar">Copiar assinatura</button>
+              <button type="button" class="btn btn-secondary" id="as-html">Copiar HTML</button>
+            </div>
+          </div>
+        </div>"""
+    script = r"""<script>
+(function(){var ids=['nome','cargo','empresa','tel','email','site','ig','cor'],el={};ids.forEach(function(k){el[k]=document.getElementById('as-'+k);});
+var prev=document.getElementById('as-prev');
+function esc(s){return (s||'').replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+function val(k){return (el[k].value||el[k].placeholder||'').trim();}
+function html(){var cor=el.cor.value||'#e11d2a',l=[],tel=val('tel'),d=tel.replace(/\D/g,''),site=val('site').replace(/^https?:\/\//,''),ig=val('ig').replace(/^@/,'');
+if(d.length===10||d.length===11)d='55'+d;
+if(tel)l.push(d.length>=12?'<a href="https://wa.me/'+d+'" style="color:#222;text-decoration:none">'+esc(tel)+'</a>':esc(tel));
+if(val('email'))l.push('<a href="mailto:'+esc(val('email'))+'" style="color:#222;text-decoration:none">'+esc(val('email'))+'</a>');
+if(site)l.push('<a href="https://'+esc(site)+'" style="color:#222;text-decoration:none">'+esc(site)+'</a>');
+if(ig)l.push('<a href="https://instagram.com/'+esc(ig)+'" style="color:#222;text-decoration:none">@'+esc(ig)+'</a>');
+return '<table cellpadding="0" cellspacing="0" border="0" style="font-family:Arial,Helvetica,sans-serif;font-size:13px;line-height:1.5;color:#222"><tr>'+
+'<td style="border-left:3px solid '+esc(cor)+';padding-left:12px">'+
+'<div style="font-size:15px;font-weight:bold;color:#111">'+esc(val('nome'))+'</div>'+
+'<div style="color:#555">'+esc(val('cargo'))+(val('cargo')&&val('empresa')?' · ':'')+'<span style="color:'+esc(cor)+';font-weight:bold">'+esc(val('empresa'))+'</span></div>'+
+'<div style="margin-top:6px">'+l.join(' &nbsp;|&nbsp; ')+'</div></td></tr></table>';}
+function at(){prev.innerHTML=html();}
+ids.forEach(function(k){el[k].addEventListener('input',at);});at();
+function aviso(b){var t=b.textContent;b.textContent='Copiado!';setTimeout(function(){b.textContent=t;},1600);}
+document.getElementById('as-copiar').addEventListener('click',function(){var b=this,h=html();
+ if(window.ClipboardItem&&navigator.clipboard&&window.isSecureContext){navigator.clipboard.write([new ClipboardItem({'text/html':new Blob([h],{type:'text/html'}),'text/plain':new Blob([prev.innerText],{type:'text/plain'})})]).then(function(){aviso(b);});}
+ else{var r=document.createRange();r.selectNodeContents(prev);var s=getSelection();s.removeAllRanges();s.addRange(r);try{document.execCommand('copy');aviso(b);}catch(e){}s.removeAllRanges();}});
+document.getElementById('as-html').addEventListener('click',function(){var b=this,h=html();
+ if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(h).then(function(){aviso(b);});}});
+})();
+</script>"""
+    secoes = [
+        ("Como colocar no Gmail", [
+            "Clique em <strong>Copiar assinatura</strong>. No Gmail, abra a engrenagem, <strong>Ver todas as configurações</strong>, desça até <strong>Assinatura</strong>, crie uma nova e cole (Ctrl+V). Desça até o fim da página e salve.",
+        ]),
+        ("Como colocar no Outlook", [
+            "No Outlook na web ou no programa, vá em <strong>Configurações</strong>, <strong>E-mail</strong>, <strong>Redigir e responder</strong> (ou <strong>Assinaturas</strong>), crie uma assinatura e cole. Se a formatação sumir, use <strong>Copiar HTML</strong> em programas que aceitam assinatura em HTML.",
+        ]),
+        ("O que uma boa assinatura tem", [
+            "Nome, o que você faz e um jeito rápido de falar com você. Telefone que vira link do WhatsApp, e-mail e site bastam. Evite imagem grande no lugar do texto: muitos programas de e-mail bloqueiam imagem, e a assinatura some.",
+            "Assinatura com e-mail @suaempresa.com.br passa mais confiança do que @gmail.com. Se ainda não tem, veja como funciona o <a class=\"kp-link\" href=\"/email-profissional/\">e-mail profissional</a> e o <a class=\"kp-link\" href=\"/blog/como-registrar-dominio-com-br/\">registro do domínio .com.br</a>.",
+        ]),
+    ]
+    faq = [
+        ("A assinatura funciona no celular?", "Funciona. Ela é feita em tabela simples com estilos dentro do HTML, o formato que os aplicativos de e-mail mostram melhor."),
+        ("Vocês guardam meus dados?", "Não. Tudo é montado no seu navegador; nada é enviado para servidor."),
+        ("Posso usar logo na assinatura?", "Esta versão é só texto, de propósito: assinatura em texto nunca quebra. Se precisar de logo, coloque a imagem pelo próprio editor de assinatura do Gmail ou do Outlook depois de colar."),
+    ]
+    return form, script, secoes, faq
+
+
+LIMITES = [
+    ("bio", "Bio do Instagram", 150),
+    ("gbp", "Descrição do Perfil da Empresa no Google", 750),
+    ("title", "Título de página (aparece no Google)", 60),
+    ("meta", "Descrição de página (aparece no Google)", 155),
+    ("wpp", "Recado do WhatsApp Business", 139),
+]
+
+
+def _corpo_contador(g):
+    linhas = "\n".join(
+        f'              <li data-lim="{n}"><span>{r}</span><strong id="cc-{k}">0 / {n}</strong></li>' for k, r, n in LIMITES)
+    form = f"""        <div class="kp-tool">
+          <div class="kp-tool-campos">
+            <label class="kp-campo"><span>Seu texto</span><textarea id="cc-txt" rows="7" placeholder="Cole ou digite aqui"></textarea></label>
+            <p class="kp-tool-aviso"><span id="cc-car">0</span> caracteres · <span id="cc-pal">0</span> palavras · <span id="cc-lin">0</span> linhas</p>
+          </div>
+          <div class="kp-tool-saida">
+            <ul class="kp-limites">
+{linhas}
+            </ul>
+          </div>
+        </div>"""
+    keys = ",".join(f"'{k}'" for k, _, _ in LIMITES)
+    script = f"""<script>
+(function(){{var t=document.getElementById('cc-txt'),ks=[{keys}];
+function conta(s){{return Array.from(s).length;}}
+function at(){{var s=t.value,n=conta(s);document.getElementById('cc-car').textContent=n;
+document.getElementById('cc-pal').textContent=s.trim()?s.trim().split(/\\s+/).length:0;
+document.getElementById('cc-lin').textContent=s?s.split(/\\n/).length:0;
+ks.forEach(function(k){{var e=document.getElementById('cc-'+k),li=e.parentNode,lim=+li.getAttribute('data-lim');e.textContent=n+' / '+lim;li.classList.toggle('kp-passou',n>lim);}});}}
+t.addEventListener('input',at);at();}})();
+</script>"""
+    secoes = [
+        ("De onde vêm os limites", [
+            "<strong>Bio do Instagram:</strong> 150 caracteres, contando espaços e emojis. Emoji às vezes conta como mais de um caractere no aplicativo; se ficar no limite, teste no próprio Instagram.",
+            "<strong>Perfil da Empresa no Google:</strong> a descrição aceita até 750 caracteres. As primeiras linhas são as que mais aparecem, então comece pelo que você faz e onde atende.",
+            "<strong>Título e descrição de página:</strong> o Google não tem um limite fixo de caracteres; ele corta pelo espaço na tela. Por volta de 60 caracteres no título e 155 na descrição é o que costuma aparecer inteiro.",
+            "<strong>Recado do WhatsApp Business:</strong> o campo \"Recado\" do perfil aceita 139 caracteres.",
+        ]),
+        ("Para que serve na prática", [
+            "Escrever a bio, a descrição do Google e o título do site no tamanho certo evita texto cortado no meio da frase, que passa uma impressão de descuido. Se for escrever a descrição do perfil no Google, veja também <a class=\"kp-link\" href=\"/blog/google-maps-sem-endereco/\">como aparecer no Google Maps trabalhando de casa</a>.",
+        ]),
+    ]
+    faq = [
+        ("Espaço conta como caractere?", "Conta. Espaços, pontuação e emojis entram na conta em todos esses lugares."),
+        ("O texto que eu colo fica salvo?", "Não. A contagem é feita no seu navegador e nada é enviado para servidor."),
+    ]
+    return form, script, secoes, faq
+
+
+CORPOS = {"link-whatsapp": _corpo_link, "qr-code-whatsapp": _corpo_qr,
+          "assinatura-de-email": _corpo_assinatura, "contador-de-caracteres": _corpo_contador}
+
+
+def gerar_ferramenta(g, f):
+    E = g.E
+    path = f"{BASE}{f['slug']}/"
+    trail = [("Início", "/"), ("Ferramentas grátis", BASE), (f["curto"], path)]
+    form, script, secoes, faq = CORPOS[f["slug"]](g)
+    outras = "\n".join(
+        f'          <a class="kp-card" href="{BASE}{x["slug"]}/"><h3>{E(x["nome"])}</h3><p>{E(x["lead"])}</p></a>'
+        for x in TODAS if x is not f)
+    sec_html = "\n".join(f"""    <section class="kp-section" aria-labelledby="s{i}-t">
+      <div class="container kp-split">
+        <div><h2 class="kp-h2" id="s{i}-t">{E(t)}</h2></div>
+        <div class="kp-prose">
+{chr(10).join(f"          <p>{p}</p>" for p in ps)}
+        </div>
+      </div>
+    </section>""" for i, (t, ps) in enumerate(secoes))
+    msg = "Olá! Vim pelas ferramentas grátis da Kimera Co. e quero saber do Site Simples."
+    body = f"""    <section class="kp-hero" aria-labelledby="h1">
+      <div class="container">
+        {g.breadcrumb_html(trail)}
+        <p class="kp-eyebrow">Ferramenta grátis · sem cadastro</p>
+        <h1 class="kp-h1" id="h1">{f['h1']}</h1>
+        <p class="kp-lead">{E(f['lead'])}</p>
+{form}
+        <p class="kp-fonte">Roda no seu navegador: nada do que você digita é enviado para servidor.</p>
+      </div>
+    </section>
+
+{sec_html}
+
+    <section class="kp-section" aria-labelledby="oferta-t">
+      <div class="container kp-split">
+        <div><h2 class="kp-h2" id="oferta-t">Quer um site para colocar tudo isso?</h2></div>
+        <div class="kp-prose">
+          <p>O <a class="kp-link" href="/site-barato/">Site Simples</a> é uma página com o que o seu negócio faz, fotos, endereço ou área de atendimento e botão de WhatsApp com mensagem pronta, no seu próprio domínio. Preço fixo, feito por gente, sem mensalidade de plataforma.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="kp-section" aria-labelledby="faq-t">
+      <div class="container">
+        <div class="kp-head"><h2 class="kp-h2" id="faq-t">Perguntas frequentes</h2></div>
+{g.faq_html(faq)}
+      </div>
+    </section>
+
+    <section class="kp-section" aria-labelledby="mais-t">
+      <div class="container">
+        <div class="kp-head"><h2 class="kp-h2" id="mais-t">Outras ferramentas grátis</h2></div>
+        <div class="kp-grid">
+{outras}
+        </div>
+      </div>
+    </section>
+{script}"""
+    graph = [
+        {"@type": "WebPage", "@id": g.SITE + path, "url": g.SITE + path, "name": f["title"], "description": f["desc"],
+         "inLanguage": "pt-BR", "isPartOf": {"@id": g.SITE + "/#website"}},
+        {"@type": "WebApplication", "name": f["nome"], "url": g.SITE + path, "applicationCategory": "BusinessApplication",
+         "operatingSystem": "Qualquer (navegador)", "isAccessibleForFree": True, "inLanguage": "pt-BR",
+         "offers": {"@type": "Offer", "price": "0", "priceCurrency": "BRL"}, "provider": g.org_ref()},
+        g.breadcrumb_schema(trail),
+        g.faq_schema(faq),
+    ]
+    return g.page(path, f["title"], f["desc"], body, graph, wpp_msg=msg)
+
+
+def gerar_hub(g):
+    E = g.E
+    path = BASE
+    trail = [("Início", "/"), ("Ferramentas grátis", path)]
+    title = "Ferramentas Grátis para Pequenos Negócios | Kimera Co."
+    desc = "Ferramentas grátis e sem cadastro para pequenos negócios: link e QR Code do WhatsApp, assinatura de e-mail e contador de caracteres para bio e Google."
+    cards = "\n".join(
+        f'          <a class="kp-card" href="{BASE}{x["slug"]}/"><h3>{E(x["nome"])}</h3><p>{E(x["lead"])}</p></a>' for x in TODAS)
+    body = f"""    <section class="kp-hero" aria-labelledby="h1">
+      <div class="container">
+        {g.breadcrumb_html(trail)}
+        <p class="kp-eyebrow">Grátis · sem cadastro · roda no navegador</p>
+        <h1 class="kp-h1" id="h1">Ferramentas grátis <em>para pequenos negócios</em></h1>
+        <p class="kp-lead">Coisas pequenas que fazem o cliente chegar mais fácil até você: link e QR Code do WhatsApp, assinatura de e-mail e textos no tamanho certo para a bio e para o Google.</p>
+      </div>
+    </section>
+
+    <section class="kp-section" aria-labelledby="lista-t">
+      <div class="container">
+        <div class="kp-head"><h2 class="kp-h2" id="lista-t">Escolha a ferramenta</h2></div>
+        <div class="kp-grid">
+{cards}
+        </div>
+      </div>
+    </section>"""
+    graph = [
+        {"@type": "CollectionPage", "@id": g.SITE + path, "url": g.SITE + path, "name": title, "description": desc,
+         "inLanguage": "pt-BR", "isPartOf": {"@id": g.SITE + "/#website"}},
+        g.breadcrumb_schema(trail),
+    ]
+    return g.page(path, title, desc, body, graph)
+
+
+def gerar_ferramentas(g):
+    out = [("ferramentas", gerar_hub(g))]
+    for f in TODAS:
+        out.append(("ferramenta", gerar_ferramenta(g, f)))
+    return out
