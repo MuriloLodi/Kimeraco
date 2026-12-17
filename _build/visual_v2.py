@@ -22,6 +22,7 @@ LINKS = [
     ("/segmentos/", "Sites por segmento"),
     ("/site-barato/", "Site simples (uma página)"),
     ("/quanto-custa-um-site/", "Quanto custa um site"),
+    ("/orcamento-de-site/", "Simulador de orçamento"),
     ("/blog/", "Blog"),
     ("/ferramentas/", "Ferramentas grátis"),
     ("/freelancer-de-sites/", "Freelancer de sites"),

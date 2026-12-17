@@ -79,6 +79,7 @@ FOOTER = """  <footer role="contentinfo">
             <li><a href="/criacao-de-sites/">Atendimento no Brasil</a></li>
             <li><a href="/segmentos/">Sites por segmento</a></li>
             <li><a href="/site-barato/">Site simples (uma página)</a></li>
+            <li><a href="/orcamento-de-site/">Simulador de orçamento</a></li>
             <li><a href="/quanto-custa-um-site/">Quanto custa um site</a></li>
             <li><a href="/blog/">Blog</a></li>
             <li><a href="/freelancer-de-sites/">Freelancer de sites</a></li>
@@ -526,9 +527,11 @@ def main():
     gerados += gerar_extras(sys.modules[__name__])
     from ferramentas import gerar_ferramentas
     gerados += gerar_ferramentas(sys.modules[__name__])
+    from simulador import gerar_simulador
+    gerados += gerar_simulador(sys.modules[__name__])
     from blog import gerar_blog
     gerados += gerar_blog(sys.modules[__name__])
-    escrever_sitemap([p for _, p in gerados])
+    escrever_sitemap([p for k, p in gerados if k != "noindex"])
     print(f"{len(gerados)} páginas geradas.")
 
 

@@ -362,6 +362,20 @@ def vizinhos_html(g, slug):
         </div>"""
 
 
+# Quais páginas automáticas ficam no Google (17/12/2026).
+# As 5.571 páginas entraram no índice em dezembro, o Google testou e tirou quase todas da busca
+# (impressões de 504 páginas para 25 em dois dias): o texto é parecido demais de uma cidade para outra.
+# Ficam indexadas só as que fazem sentido para a Kimera: a região de Toledo (atendimento presencial)
+# e as cidades grandes. As outras continuam no ar para quem chega por link, com noindex e fora do sitemap.
+POP_MIN_INDEX = 200000
+ROBOTS_INDEX = '<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">'
+ROBOTS_NOINDEX = '<meta name="robots" content="noindex, follow">'
+
+
+def indexar(m):
+    return m["intermediaria_id"] == REGIAO_PRESENCIAL or (m["pop"] or 0) >= POP_MIN_INDEX
+
+
 def gerar_municipios(g):
     from blog import OFERTA
     todos, imed = dados()
@@ -369,7 +383,16 @@ def gerar_municipios(g):
     for m in todos:
         if m["escrita"]:
             continue
-        out.append(("municipio", gerar_municipio(g, m, vizinhos(m, imed), OFERTA.get("preco"))))
+        path = gerar_municipio(g, m, vizinhos(m, imed), OFERTA.get("preco"))
+        if indexar(m):
+            out.append(("municipio", path))
+            continue
+        arq = os.path.join(os.path.dirname(DADOS), "..", path.strip("/"), "index.html")
+        with open(arq, encoding="utf-8") as f:
+            doc = f.read()
+        with open(arq, "w", encoding="utf-8", newline="\n") as f:
+            f.write(doc.replace(ROBOTS_INDEX, ROBOTS_NOINDEX))
+        out.append(("noindex", path))
     return out
 
 # Para atualizar os dados do IBGE:

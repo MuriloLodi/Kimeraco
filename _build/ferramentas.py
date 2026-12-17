@@ -47,7 +47,7 @@ CONTADOR = dict(
     desc="Conte caracteres e veja na hora se o texto cabe na bio do Instagram, na descrição do Perfil da Empresa no Google, no título e na descrição do seu site.",
     lead="Cole o texto e veja quantos caracteres ele tem e se cabe em cada lugar: bio do Instagram, Perfil da Empresa no Google, título e descrição de página.",
 )
-TODAS = [LINK_WPP, QR_WPP, ASSINATURA, CONTADOR]
+TODAS = [LINK_WPP, QR_WPP, ASSINATURA, CONTADOR]  # DOMINIO entra no fim do arquivo
 
 
 def _form_wpp(prefixo, extra_saida):
@@ -275,8 +275,101 @@ t.addEventListener('input',at);at();}})();
     return form, script, secoes, faq
 
 
+DOMINIO = dict(
+    slug="consultar-dominio",
+    nome="Consulta de domínio .com.br",
+    curto="Consultar domínio .com.br",
+    title="Consultar Domínio .com.br Grátis: Veja se Está Livre",
+    h1='Consultar domínio .com.br: <em>veja se está livre</em>',
+    desc="Digite o nome e veja na hora se o domínio .com.br está livre ou já tem dono, com data de vencimento e sugestões de nome. Grátis, sem cadastro.",
+    lead="Digite o nome que você quer para o site. A consulta vai direto na base pública do Registro.br e mostra se o .com.br está livre, quando vence se já tiver dono e outras opções de nome.",
+)
+
+
+def _corpo_dominio(g):
+    form = """        <div class="kp-tool">
+          <div class="kp-tool-campos">
+            <label class="kp-campo">
+              <span>Nome do domínio</span>
+              <input type="text" id="cd-nome" placeholder="docesdaana" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="60">
+            </label>
+            <label class="kp-campo">
+              <span>Cidade, para sugerir outras opções (opcional)</span>
+              <input type="text" id="cd-cidade" placeholder="toledo" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="40">
+            </label>
+            <div class="kp-actions">
+              <button type="button" class="btn btn-primary" id="cd-btn">Consultar</button>
+            </div>
+            <p class="kp-tool-aviso" id="cd-aviso" role="status" aria-live="polite"></p>
+          </div>
+          <div class="kp-tool-saida">
+            <ul class="kp-limites kp-dominios" id="cd-res" aria-live="polite">
+              <li><span>O resultado aparece aqui.</span></li>
+            </ul>
+          </div>
+        </div>"""
+    script = r"""<script>
+(function(){
+var nome=document.getElementById('cd-nome'),cid=document.getElementById('cd-cidade'),btn=document.getElementById('cd-btn'),av=document.getElementById('cd-aviso'),res=document.getElementById('cd-res'),rodando=false;
+var OK=/^[a-z0-9àáâãéêíóôõúüç-]{2,26}$/;
+function limpa(v){v=(v||'').toLowerCase().trim().replace(/^https?:\/\//,'').replace(/^www\./,'').split('/')[0];
+ v=v.replace(/\.com\.br$/,'').replace(/\.(com|br|net)$/,'');return v.replace(/\s+/g,'').replace(/\./g,'');}
+function valido(n){return OK.test(n)&&n.charAt(0)!=='-'&&n.charAt(n.length-1)!=='-'&&!/^\d+$/.test(n);}
+function puny(n){try{return new URL('http://'+n+'.com.br').hostname;}catch(e){return '';}}
+function esc(s){return s.replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+function data(iso){var d=new Date(iso);return isNaN(d)?'':d.toLocaleDateString('pt-BR',{timeZone:'UTC'});}
+function consulta(n){var h=puny(n);if(!h)return Promise.resolve({st:'erro'});
+ return fetch('https://rdap.registro.br/domain/'+h,{headers:{accept:'application/rdap+json'}}).then(function(r){
+  if(r.status===404)return {st:'livre'};
+  if(r.status===200)return r.json().then(function(j){var v='';(j.events||[]).forEach(function(e){if(e.eventAction==='expiration')v=data(e.eventDate);});return {st:'ocupado',vence:v};});
+  return {st:'erro'};}).catch(function(){return {st:'erro'};});}
+function linha(n,r){var d=esc(n)+'.com.br',t,c='';
+ if(r.st==='livre'){t='Parece livre';c='kp-livre';}
+ else if(r.st==='ocupado'){t='Já tem dono'+(r.vence?' · vence em '+r.vence:'');c='kp-passou';}
+ else{t='Não consegui consultar';c='';}
+ return '<li class="'+c+'"><span>'+d+'</span><strong>'+t+'</strong></li>';}
+function sugestoes(n,c){var s=[],add=function(x){if(x!==n&&valido(x)&&s.indexOf(x)<0)s.push(x);};
+ if(c){add(n+c);add(n+'-'+c);}add(n+'oficial');add(n+'br');return s.slice(0,4);}
+function roda(){if(rodando)return;var n=limpa(nome.value),c=limpa(cid.value).replace(/[^a-z0-9àáâãéêíóôõúüç]/g,'');
+ if(!n){res.innerHTML='';av.textContent='Digite o nome que você quer, sem o .com.br.';return;}
+ if(!valido(n)){res.innerHTML='';av.textContent='O nome precisa ter de 2 a 26 caracteres: letras, números ou hífen, sem começar ou terminar com hífen e sem ser só número.';return;}
+ av.textContent='Consultando...';rodando=true;btn.disabled=true;res.innerHTML='';
+ var lista=[n].concat(sugestoes(n,c)),i=0;
+ (function prox(){if(i>=lista.length){rodando=false;btn.disabled=false;av.textContent=lista.length>1?'A primeira linha é o nome que você digitou; as outras são sugestões.':'';return;}
+  var x=lista[i++];consulta(x).then(function(r){res.insertAdjacentHTML('beforeend',linha(x,r));setTimeout(prox,350);});})();}
+btn.addEventListener('click',roda);
+[nome,cid].forEach(function(e){e.addEventListener('keydown',function(ev){if(ev.key==='Enter'){ev.preventDefault();roda();}});});
+})();
+</script>"""
+    secoes = [
+        ("Como ler o resultado", [
+            "<strong>Parece livre:</strong> a base pública do Registro.br não tem esse domínio. Na maioria das vezes dá para registrar na hora. Confirme no site do <a class=\"kp-link\" href=\"https://registro.br/\" target=\"_blank\" rel=\"noopener\">Registro.br</a>, porque alguns nomes são reservados ou estão em processo de liberação e só aparecem lá.",
+            "<strong>Já tem dono:</strong> alguém já registrou. A ferramenta mostra a data de vencimento, mas um domínio vencido não fica livre no mesmo dia: ele passa por um período em que o dono ainda pode renovar e depois por um processo de liberação do Registro.br.",
+            "<strong>Não consegui consultar:</strong> a base do Registro.br limita consultas seguidas. Espere um minuto e tente de novo.",
+        ]),
+        ("Está livre. E agora?", [
+            "Registre no seu nome, com o seu CPF ou o CNPJ da empresa, direto no Registro.br. O .com.br custa cerca de R$ 40 por ano. O passo a passo está em <a class=\"kp-link\" href=\"/blog/como-registrar-dominio-com-br/\">como registrar um domínio .com.br</a>.",
+            "Não deixe para depois um nome que você gostou: o registro é de quem pedir primeiro. E não deixe o domínio no nome de quem vai fazer o seu site. Se um dia vocês pararem de trabalhar juntos, o endereço do site e do e-mail continua seu.",
+        ]),
+        ("Como escolher um bom nome", [
+            "Curto, fácil de falar ao telefone e sem letra que gere dúvida. Se você precisa soletrar o nome toda vez, o cliente vai errar. Evite hífen quando der: as pessoas esquecem dele.",
+            "O nome do negócio é a primeira opção. Se estiver ocupado, juntar a cidade ou o que você faz costuma funcionar: docesdaanatoledo, anadocesfinos. Não use marca de outra empresa no nome, mesmo que o domínio esteja livre, porque o dono da marca pode pedir o domínio de volta.",
+            "Com o domínio registrado, você já pode ter um <a class=\"kp-link\" href=\"/blog/email-com-dominio-proprio/\">e-mail com domínio próprio</a>, como contato@seunegocio.com.br, mesmo antes de ter site.",
+        ]),
+    ]
+    faq = [
+        ("A consulta é oficial?", "A ferramenta consulta a base pública de dados de domínios do Registro.br (RDAP), a mesma informação que o Registro.br mostra. O registro em si só é feito no site do Registro.br."),
+        ("Quais nomes são aceitos no .com.br?", "De 2 a 26 caracteres, com letras, números, hífen e letras com acento ou ç. O nome não pode começar nem terminar com hífen e não pode ser só número."),
+        ("Pessoa física pode registrar .com.br?", "Pode. O .com.br aceita CPF ou CNPJ. Para empresa, prefira o CNPJ, assim o domínio fica com o negócio."),
+        ("Vocês guardam o nome que eu pesquisei?", "Não. A consulta sai do seu navegador direto para o Registro.br; a Kimera não recebe nem guarda o que você digita."),
+    ]
+    return form, script, secoes, faq
+
+
 CORPOS = {"link-whatsapp": _corpo_link, "qr-code-whatsapp": _corpo_qr,
-          "assinatura-de-email": _corpo_assinatura, "contador-de-caracteres": _corpo_contador}
+          "assinatura-de-email": _corpo_assinatura, "contador-de-caracteres": _corpo_contador,
+          "consultar-dominio": _corpo_dominio}
+TODAS.insert(0, DOMINIO)
 
 
 def gerar_ferramenta(g, f):
@@ -351,7 +444,7 @@ def gerar_hub(g):
     path = BASE
     trail = [("Início", "/"), ("Ferramentas grátis", path)]
     title = "Ferramentas Grátis para Pequenos Negócios | Kimera Co."
-    desc = "Ferramentas grátis e sem cadastro para pequenos negócios: link e QR Code do WhatsApp, assinatura de e-mail e contador de caracteres para bio e Google."
+    desc = "Ferramentas grátis e sem cadastro: consulta de domínio .com.br, link e QR Code do WhatsApp, assinatura de e-mail e contador de caracteres."
     cards = "\n".join(
         f'          <a class="kp-card" href="{BASE}{x["slug"]}/"><h3>{E(x["nome"])}</h3><p>{E(x["lead"])}</p></a>' for x in TODAS)
     body = f"""    <section class="kp-hero" aria-labelledby="h1">
@@ -359,7 +452,7 @@ def gerar_hub(g):
         {g.breadcrumb_html(trail)}
         <p class="kp-eyebrow">Grátis · sem cadastro · roda no navegador</p>
         <h1 class="kp-h1" id="h1">Ferramentas grátis <em>para pequenos negócios</em></h1>
-        <p class="kp-lead">Coisas pequenas que fazem o cliente chegar mais fácil até você: link e QR Code do WhatsApp, assinatura de e-mail e textos no tamanho certo para a bio e para o Google.</p>
+        <p class="kp-lead">Coisas pequenas que fazem o cliente chegar mais fácil até você: consulta de domínio .com.br, link e QR Code do WhatsApp, assinatura de e-mail e textos no tamanho certo para a bio e para o Google.</p>
       </div>
     </section>
 
@@ -367,6 +460,7 @@ def gerar_hub(g):
       <div class="container">
         <div class="kp-head"><h2 class="kp-h2" id="lista-t">Escolha a ferramenta</h2></div>
         <div class="kp-grid">
+          <a class="kp-card" href="/orcamento-de-site/"><h3>Simulador de orçamento de site</h3><p>Responda poucas perguntas, veja uma prévia do seu site, consulte o domínio e descubra o plano, o prazo e os custos.</p></a>
 {cards}
         </div>
       </div>

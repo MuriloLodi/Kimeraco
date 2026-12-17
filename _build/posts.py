@@ -393,6 +393,7 @@ POSTS = [
             <li><strong>Igual ou parecido com o nome do negócio</strong> e com o @ do Instagram.</li>
             <li>Se o nome que você quer já tiver dono, tente juntar a cidade ou o que você faz: docesdamaria.com.br, mariadocestoledo.com.br.</li>
           </ul>
+          <p>Para testar vários nomes de uma vez, use a nossa <a href="/ferramentas/consultar-dominio/">consulta de domínio .com.br grátis</a>: ela mostra se o nome está livre, quando vence se já tiver dono e sugere variações com a sua cidade.</p>
 
           <h2>Passo a passo no Registro.br</h2>
           <ol>
@@ -537,7 +538,7 @@ POSTS = [
 
           <h2>O que você precisa antes de começar</h2>
           <ul>
-            <li><strong>Um domínio registrado no seu nome</strong>, como suaempresa.com.br. Se ainda não tem, veja <a href="/blog/como-registrar-dominio-com-br/">como registrar um domínio .com.br</a>. O domínio é a parte depois do @.</li>
+            <li><strong>Um domínio registrado no seu nome</strong>, como suaempresa.com.br. Se ainda não tem, veja <a href="/blog/como-registrar-dominio-com-br/">como registrar um domínio .com.br</a> e confira se o nome está livre na <a href="/ferramentas/consultar-dominio/">consulta de domínio</a>. O domínio é a parte depois do @.</li>
             <li><strong>Um serviço de e-mail</strong> que guarda as mensagens e entrega as que você manda. O domínio sozinho não recebe e-mail: ele só aponta para esse serviço.</li>
             <li><strong>Acesso à configuração do domínio</strong> (no Registro.br, é a área de DNS). É lá que você diz para onde os e-mails devem ir.</li>
           </ul>
