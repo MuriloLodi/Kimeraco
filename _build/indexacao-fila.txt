@@ -2,6 +2,9 @@
 # Prioridade: Toledo, Cascavel, Oeste do PR, capitais, depois por população (Censo 2022).
 # Topo: páginas de estado que o Search Console marcou como 'Detectada, mas não indexada' em 10/12.
 # Topo (10/12): ferramentas grátis e matéria de e-mail com domínio, publicadas em 10/12.
+# Topo (17/12): matérias de cardápio online e agendamento de salão, publicadas em 17/12.
+https://kimeraco.com.br/blog/cardapio-online-pedido-whatsapp/
+https://kimeraco.com.br/blog/site-para-salao-agendamento/
 https://kimeraco.com.br/ferramentas/
 https://kimeraco.com.br/ferramentas/link-whatsapp/
 https://kimeraco.com.br/ferramentas/qr-code-whatsapp/

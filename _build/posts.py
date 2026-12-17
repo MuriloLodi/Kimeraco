@@ -544,7 +544,7 @@ POSTS = [
 
           <h2>As opções que existem</h2>
           <p>Existem basicamente três caminhos. Os preços mudam com frequência, então confira o valor atual no site de cada serviço antes de decidir.</p>
-          <div class="kp-tablewrap">
+          <div class="kp-table-wrap">
             <table class="kp-table">
               <thead><tr><th scope="col">Opção</th><th scope="col">Como funciona</th><th scope="col">Bom para</th></tr></thead>
               <tbody>
@@ -587,6 +587,190 @@ POSTS = [
             ("Dá para ter e-mail com domínio próprio de graça?", "Existem serviços com plano grátis e limites de contas e de espaço, e algumas hospedagens incluem e-mail no plano do site. O domínio em si é pago: um .com.br custa cerca de R$ 40 por ano no Registro.br."),
             ("Posso continuar usando o aplicativo do Gmail?", "Pode. Com o Google Workspace o e-mail fica no próprio Gmail. Com outros serviços, dá para adicionar a conta no aplicativo do Gmail ou do Outlook no celular."),
             ("Por que meu e-mail novo está caindo no spam?", "Na maioria das vezes faltam os registros SPF, DKIM e DMARC no DNS do domínio. Cadastre os três com os valores que o seu serviço de e-mail informa e teste de novo."),
+        ],
+    ),
+    dict(
+        slug="cardapio-online-pedido-whatsapp",
+        curto="Cardápio online com pedido pelo WhatsApp",
+        titulo="Cardápio Online com Pedido pelo WhatsApp: Como Montar",
+        h1="Cardápio online com <em>pedido pelo WhatsApp</em>",
+        desc="Como montar um cardápio online com pedido pelo WhatsApp: cardápio em texto, mensagem pronta no link wa.me e regras que evitam pedido bagunçado.",
+        lead="Quem vende comida por encomenda conhece a cena: o cliente pede o cardápio, você manda uma foto, ele pergunta o preço que já estava na foto e o pedido vai sendo montado aos pedaços. Dá para organizar isso com pouca coisa.",
+        categoria="Começando",
+        data="2026-12-17",
+        links=[("Site para restaurantes", "/site-para-restaurantes/"), ("Site para confeitaria", "/site-para-confeitaria/"), ("Gerador de link do WhatsApp", "/ferramentas/link-whatsapp/")],
+        corpo="""
+          <p>Um <strong>cardápio online com pedido pelo WhatsApp</strong> é uma página com os seus produtos, preços e regras, e um botão que abre o WhatsApp do negócio com a mensagem do pedido já escrita. O cliente escolhe com calma, manda tudo de uma vez e você só confirma data, entrega e pagamento.</p>
+          <p>Serve para doceria, marmitaria, lanchonete, pizzaria de bairro, quem faz salgados para festa e qualquer negócio que hoje recebe pedido no WhatsApp. Este guia mostra o que o cardápio precisa ter, como fazer a mensagem chegar pronta e onde colocar o link para o cliente achar.</p>
+
+          <h2>Por que o cardápio deve ser texto, e não uma imagem</h2>
+          <p>O jeito mais comum é mandar o cardápio como foto ou PDF. Funciona, mas dá trabalho para os dois lados:</p>
+          <ul>
+            <li><strong>O Google não lê bem a foto.</strong> Quem pesquisa "brigadeiro gourmet Toledo" ou "marmita perto de mim" não encontra o que está escrito dentro de uma imagem. Com o cardápio em texto na página, cada produto pode aparecer na busca.</li>
+            <li><strong>No celular, imagem pede zoom.</strong> O cliente amplia, arrasta para o lado, perde a linha do preço. Texto se ajusta à tela sozinho.</li>
+            <li><strong>Mudar o preço vira um projeto.</strong> Na imagem, cada ajuste exige abrir o arquivo, editar e mandar de novo. No texto, você troca um número e pronto.</li>
+            <li><strong>Leitor de tela não lê foto.</strong> Quem tem baixa visão usa o celular para ler a página em voz alta. Imagem sem texto fica muda.</li>
+          </ul>
+          <p>Fotos continuam importantes, só que como apoio: uma foto real de cada produto ou de cada caixa, com o nome e o preço escritos do lado.</p>
+
+          <h2>O que o cardápio precisa mostrar</h2>
+          <p>A pergunta que você mais responde no WhatsApp é a que está faltando no cardápio. Antes de publicar, confira se ele tem:</p>
+          <ul>
+            <li><strong>Nome e uma linha de descrição</strong> de cada item, do jeito que o cliente fala ("bombom de morango com chocolate ao leite", e não só "Bombom M").</li>
+            <li><strong>Quantidade ou tamanho</strong> junto do preço: unidade, cento, meio cento, marmita pequena ou grande.</li>
+            <li><strong>Preço</strong>, ou "a partir de" quando depende de escolha. Esconder o preço faz o cliente perguntar e às vezes desistir antes.</li>
+            <li><strong>Pedido mínimo e antecedência</strong>: "mínimo de 25 unidades por sabor", "encomendas com 3 dias de antecedência".</li>
+            <li><strong>Entrega ou retirada</strong>: em quais bairros ou cidades entrega, se cobra taxa, onde é a retirada.</li>
+            <li><strong>Formas de pagamento</strong> e se pede sinal para confirmar a encomenda.</li>
+          </ul>
+
+          <h2>Como fazer o pedido chegar pronto no WhatsApp</h2>
+          <p>O WhatsApp tem um link oficial que abre a conversa com o seu número e com um texto já digitado. O formato é <strong>https://wa.me/55DDDNUMERO?text=</strong> seguido da mensagem. O cliente toca no botão, o WhatsApp abre, a mensagem aparece na caixa de texto e ele só aperta enviar.</p>
+          <p>Para não errar na montagem do link (espaço, acento e quebra de linha precisam ser convertidos), use o nosso <a href="/ferramentas/link-whatsapp/">gerador de link do WhatsApp</a>: você digita o número e a mensagem, ele devolve o link pronto para colar no botão.</p>
+          <p>Uma mensagem de pedido que funciona bem tem espaço para tudo que você precisa saber:</p>
+          <div class="kp-table-wrap">
+            <table class="kp-table">
+              <thead><tr><th scope="col">Parte da mensagem</th><th scope="col">Exemplo</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">Saudação e origem</th><td>Oi! Vim pelo cardápio do site e quero fazer um pedido.</td></tr>
+                <tr><th scope="row">Itens</th><td>1 cento de brigadeiro tradicional, meio cento de beijinho</td></tr>
+                <tr><th scope="row">Data</th><td>Para o dia 20/12</td></tr>
+                <tr><th scope="row">Entrega ou retirada</th><td>Entrega no centro</td></tr>
+                <tr><th scope="row">Nome</th><td>Meu nome é ...</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>A frase "vim pelo cardápio do site" parece detalhe, mas mostra de onde o pedido veio. Com o tempo você sabe se o site está trazendo cliente ou se tudo vem do Instagram.</p>
+
+          <h2>Os jeitos de montar, do mais simples ao mais completo</h2>
+          <p><strong>Um botão por produto.</strong> Cada item da página tem o próprio botão "Pedir este", com a mensagem já citando o produto. É o mais fácil de fazer e resolve bem para quem vende poucos itens ou um item por vez, como bolo de aniversário ou kit de festa.</p>
+          <p><strong>Uma lista que soma o pedido.</strong> O cliente marca quantidades, a página mostra o total e um botão no fim manda tudo no WhatsApp de uma vez. É o melhor caminho para quem vende vários sabores por encomenda, porque o pedido chega organizado e com a conta feita. Não precisa de sistema de loja nem de pagamento no site.</p>
+          <p><strong>Catálogo do WhatsApp Business ou aplicativo de delivery.</strong> O catálogo do próprio WhatsApp é grátis e mostra produtos dentro do aplicativo, mas não aparece no Google e fica limitado ao celular. Aplicativo de delivery traz cliente novo, só que cobra pelo pedido e o cliente fica sendo dele, não seu. Os dois podem andar junto com o cardápio no site.</p>
+
+          <h2>Um exemplo real: o "Monte sua caixa" da Docelê</h2>
+          <p>A Docelê Encanto, doceria de Toledo (PR), vende docinhos de festa por cento e meio cento, em duas linhas. No site dela, o cardápio virou um passo a passo chamado "Monte sua caixa": a pessoa escolhe a linha, o tamanho e os sabores, vê o valor somado na tela e toca em um botão que abre o WhatsApp com o pedido escrito. A Docelê recebe a encomenda inteira numa mensagem só. O projeto completo está em <a href="/blog/site-para-doceria-case-docele-encanto/">como fizemos o site da Docelê</a>, e o que costuma entrar num site de doceria está na página de <a href="/site-para-confeitaria/">site para confeitaria</a>.</p>
+
+          <h2>Regras que evitam pedido bagunçado</h2>
+          <ol>
+            <li><strong>Escreva as regras antes do botão</strong>, não depois. Mínimo, antecedência e sinal precisam estar à vista na hora da escolha.</li>
+            <li><strong>Deixe claro que a mensagem não confirma o pedido.</strong> Uma linha como "você recebe a confirmação com data e valor final" evita o cliente achar que já está tudo certo.</li>
+            <li><strong>Atualize o cardápio quando acabar um sabor.</strong> Item indisponível no site vira mensagem de desculpas no WhatsApp.</li>
+            <li><strong>Use o mesmo número em todo lugar.</strong> Se o WhatsApp do site é um e o do Instagram é outro, o pedido se perde.</li>
+            <li><strong>Teste o link no celular</strong> de outra pessoa antes de divulgar, para ver se a mensagem aparece inteira e sem símbolos estranhos.</li>
+          </ol>
+
+          <h2>Onde colocar o link do cardápio</h2>
+          <ul>
+            <li><strong>Na bio do Instagram</strong>, apontando direto para o cardápio, sem uma página de links no meio.</li>
+            <li><strong>No Perfil da Empresa no Google</strong>, no campo de site ou de pedido. Quem acha você no mapa chega ao cardápio em um toque. Se você trabalha de casa, veja <a href="/blog/google-maps-sem-endereco/">como aparecer no Google Maps sem mostrar o endereço</a>.</li>
+            <li><strong>Na resposta automática do WhatsApp Business</strong>: quem manda "oi" recebe o link do cardápio na hora.</li>
+            <li><strong>Na embalagem e no cartão</strong>, como QR code. Dá para gerar um no nosso <a href="/ferramentas/qr-code-whatsapp/">gerador de QR code do WhatsApp</a>.</li>
+          </ul>
+          <p>Para restaurante, lanchonete e marmitaria, a página de <a href="/site-para-restaurantes/">site para restaurantes</a> mostra o que mais costuma ser pedido.</p>
+
+          <h2>Quer o cardápio pronto, no seu domínio?</h2>
+          <p>O <a href="/site-barato/">Site Simples</a> da Kimera é um site de uma página, com o seu logo e as suas cores, preço fixo{PRECO} e domínio registrado no seu nome. Cabe nele um cardápio em texto com fotos reais, as regras do pedido e o botão que manda tudo pronto para o seu WhatsApp. Se o seu caso pede uma lista que soma o pedido, como a da Docelê, a gente conversa e diz o que muda.</p>""",
+        faq=[
+            ("Preciso de loja virtual para receber pedido pelo site?", "Não. Para quem confirma data e pagamento pelo WhatsApp, uma página com o cardápio e um botão que manda o pedido pronto resolve. Loja virtual faz sentido quando o pagamento precisa acontecer no site."),
+            ("O link do WhatsApp com mensagem pronta é oficial?", "É. O wa.me é o link do próprio WhatsApp para abrir uma conversa com um número, e o parâmetro text coloca a mensagem na caixa de texto. O cliente ainda precisa tocar em enviar."),
+            ("Vale colocar o preço no cardápio?", "Na maioria dos casos, sim. Preço à vista evita a troca de mensagens só para perguntar valor. Quando depende de escolha, use \"a partir de\" e explique o que muda."),
+        ],
+    ),
+    dict(
+        slug="site-para-salao-agendamento",
+        curto="Site para salão: WhatsApp ou agenda online?",
+        titulo="Site para Salão com Agendamento: WhatsApp ou Sistema?",
+        h1="Site para salão com agendamento: <em>WhatsApp ou sistema?</em>",
+        desc="Site para salão com agendamento: quando o WhatsApp dá conta, quando vale um sistema de agenda e como deixar o horário fácil de marcar no celular.",
+        lead="Num salão, a agenda é o negócio. Por isso a dúvida aparece logo que se pensa em site: o cliente marca pelo WhatsApp, como sempre, ou escolhe o horário sozinho num sistema? As duas coisas funcionam, para salões diferentes.",
+        categoria="Começando",
+        data="2026-12-17",
+        links=[("Site para salão de beleza", "/site-para-salao-de-beleza/"), ("Gerador de link do WhatsApp", "/ferramentas/link-whatsapp/")],
+        corpo="""
+          <p>Um <strong>site para salão com agendamento</strong> tem uma função principal: fazer a pessoa sair da página com o horário marcado, ou quase. O resto (fotos, serviços, preços, localização) existe para ela chegar nesse botão confiando no salão.</p>
+          <p>O jeito de marcar pode ser o WhatsApp, um sistema de agenda online ou os dois juntos. Este guia mostra os prós e contras de cada caminho e ajuda a escolher pelo tamanho e pela rotina do seu salão, seja de cabelo, unha, sobrancelha, estética ou barbearia.</p>
+
+          <h2>Agendamento pelo WhatsApp</h2>
+          <p>É o que quase todo salão já faz. O site só organiza: em vez de um "chama no zap" solto, cada serviço tem um botão que abre o WhatsApp com a mensagem pronta, citando o serviço.</p>
+          <p><strong>A favor:</strong></p>
+          <ul>
+            <li>Não tem mensalidade nem sistema novo para aprender.</li>
+            <li>A cliente fala com uma pessoa, o que muita gente prefere, principalmente em serviço que precisa de avaliação antes (coloração, alisamento, extensão de cílios).</li>
+            <li>Você encaixa horário, junta serviços e ajusta preço na conversa.</li>
+          </ul>
+          <p><strong>Contra:</strong></p>
+          <ul>
+            <li>Alguém precisa responder. Mensagem que fica sem resposta à noite vira cliente que marcou em outro lugar.</li>
+            <li>A agenda continua em caderno, planilha ou na cabeça, com risco de marcar duas pessoas no mesmo horário.</li>
+            <li>O lembrete de véspera é manual. Sem lembrete, a falta aumenta.</li>
+          </ul>
+
+          <h2>Sistema de agenda online</h2>
+          <p>São aplicativos e sites de agendamento em que a cliente vê os horários livres, escolhe o serviço e a profissional e confirma sozinha. O salão recebe o agendamento na agenda do sistema, no celular.</p>
+          <p><strong>A favor:</strong></p>
+          <ul>
+            <li>Marca a qualquer hora, sem ninguém responder. Muita gente agenda à noite, depois do trabalho.</li>
+            <li>Mostra só os horários livres de cada profissional, então não dá encaixe duplo.</li>
+            <li>A maioria manda lembrete automático por mensagem ou e-mail, e alguns cobram sinal no agendamento, o que ajuda com quem não aparece.</li>
+          </ul>
+          <p><strong>Contra:</strong></p>
+          <ul>
+            <li>Tem mensalidade, e em vários deles o valor sobe com o número de profissionais. Confira o preço atual antes de escolher.</li>
+            <li>Alguém precisa manter a agenda certa: folgas, bloqueios, duração real de cada serviço. Agenda desatualizada no sistema dá mais problema do que caderno.</li>
+            <li>Serviço que precisa de avaliação antes não cabe bem num clique.</li>
+          </ul>
+
+          <h2>Como escolher</h2>
+          <div class="kp-table-wrap">
+            <table class="kp-table">
+              <thead><tr><th scope="col">Seu salão</th><th scope="col">Caminho que costuma funcionar</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">Uma profissional, atende sozinha</th><td>WhatsApp com mensagem pronta por serviço. Se a falta incomoda, um sistema simples só para os lembretes.</td></tr>
+                <tr><th scope="row">Duas a quatro profissionais</th><td>Sistema de agenda, porque o encaixe entre agendas é onde o WhatsApp mais erra.</td></tr>
+                <tr><th scope="row">Muitos serviços com avaliação antes</th><td>WhatsApp para esses serviços e sistema para os rápidos (corte, escova, manicure).</td></tr>
+                <tr><th scope="row">Muito pedido fora do horário</th><td>Sistema de agenda, para não perder quem quer marcar às dez da noite.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>Uma regra prática: se hoje você passa um tempo grande do dia respondendo "tem horário sábado?", o sistema provavelmente se paga em tempo. Se o volume é pequeno e a conversa faz parte do atendimento, o WhatsApp bem organizado dá conta.</p>
+
+          <h2>Antes de assinar um sistema, faça um teste</h2>
+          <p>Quase todo sistema de agenda tem período de teste. Use esse tempo com a agenda real do salão, e não só olhando as telas:</p>
+          <ol>
+            <li><strong>Cadastre os serviços com a duração verdadeira</strong>, incluindo o tempo de limpeza entre uma cliente e outra.</li>
+            <li><strong>Marque um horário pelo celular como se fosse cliente.</strong> Conte quantos toques leva e veja se pede cadastro com senha, que faz muita gente desistir.</li>
+            <li><strong>Veja como chega o lembrete</strong> e se dá para escrever a mensagem do seu jeito.</li>
+            <li><strong>Confira como exportar a lista de clientes.</strong> Se um dia trocar de sistema, os contatos precisam ir junto.</li>
+          </ol>
+
+          <h2>O caminho do meio: site com os dois</h2>
+          <p>Não precisa escolher um só. O site pode mostrar a lista de serviços com duração e preço e, em cada um, o botão certo:</p>
+          <ul>
+            <li><strong>"Agendar online"</strong> nos serviços simples, levando para a página do sistema já no serviço escolhido.</li>
+            <li><strong>"Falar no WhatsApp"</strong> nos que pedem conversa, com a mensagem citando o serviço: "Oi! Vi no site e queria uma avaliação para mechas."</li>
+          </ul>
+          <p>Para montar esses links sem erro de acento e espaço, use o nosso <a href="/ferramentas/link-whatsapp/">gerador de link do WhatsApp</a>.</p>
+
+          <h2>O que mais o site do salão precisa ter</h2>
+          <ul>
+            <li><strong>Serviços com preço ou "a partir de"</strong> e a duração. É a primeira coisa que a cliente procura.</li>
+            <li><strong>Fotos de trabalhos reais</strong>, de preferência em luz natural. Banco de imagem com modelo de revista não convence ninguém do bairro.</li>
+            <li><strong>Endereço com mapa</strong>, horário de funcionamento e se tem estacionamento por perto.</li>
+            <li><strong>As profissionais</strong>, com o nome e a especialidade de cada uma, quando o salão tem equipe.</li>
+            <li><strong>Regras da agenda</strong>: tolerância de atraso, como remarcar, se cobra sinal.</li>
+          </ul>
+          <p>A página de <a href="/site-para-salao-de-beleza/">site para salão de beleza</a> traz a lista completa do que costuma entrar.</p>
+
+          <h2>Não esqueça do Google</h2>
+          <p>Boa parte das clientes novas chega pela busca "salão perto de mim" no mapa. No Perfil da Empresa no Google dá para colocar o link do site e um link de agendamento, que aparece como botão no próprio perfil. Coloque ali o mesmo link do site, seja do sistema ou do WhatsApp, para a cliente marcar sem sair do mapa. As avaliações também contam: mande o link de avaliação depois do atendimento, enquanto a cliente ainda está feliz com o resultado.</p>
+          <p>Se ainda está decidindo se precisa de site, a comparação de <a href="/blog/site-ou-instagram/">site ou só Instagram</a> ajuda.</p>
+
+          <h2>Um site de uma página já resolve</h2>
+          <p>Para a maioria dos salões, um site de uma página com serviços, fotos, mapa e os botões de agendar é suficiente. É o que o <a href="/site-barato/">Site Simples</a> da Kimera entrega: uma página com o seu logo e as suas cores, preço fixo{PRECO}, domínio no seu nome e os botões ligados ao WhatsApp ou ao sistema de agenda que você já usa.</p>""",
+        faq=[
+            ("Sistema de agenda online substitui o WhatsApp?", "Não precisa substituir. Muitos salões usam o sistema para os serviços rápidos e o WhatsApp para os que pedem avaliação, com os dois botões no site."),
+            ("Dá para colocar o agendamento no Google Maps?", "Dá. No Perfil da Empresa no Google existe um campo de link de agendamento, que vira um botão no perfil. Pode ser o link do sistema de agenda ou o link do WhatsApp com mensagem pronta."),
+            ("Como diminuir as faltas sem sistema?", "Mande uma mensagem de confirmação na véspera e deixe as regras de atraso e remarcação escritas no site e no WhatsApp. Alguns salões pedem sinal para serviços longos."),
         ],
     ),
 ]
