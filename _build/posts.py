@@ -373,12 +373,13 @@ POSTS = [
     dict(
         slug="como-registrar-dominio-com-br",
         curto="Como registrar um domínio .com.br",
-        titulo="Domínio .com.br: Como Registrar no Seu Nome, Passo a Passo",
-        h1="Como registrar um domínio .com.br <em>no seu nome</em>",
-        desc="Quanto custa e como registrar um domínio .com.br no Registro.br, no seu CPF ou CNPJ: passo a passo, renovação e o erro que mais dá dor de cabeça.",
-        lead="O domínio é o endereço do seu negócio na internet. Registrar leva poucos minutos, custa cerca de R$ 40 por ano e precisa ficar no seu nome.",
+        titulo="Domínio .com.br: Quanto Custa e Como Registrar no Seu Nome",
+        h1="Domínio .com.br: como registrar <em>no seu nome</em>",
+        desc="Domínio .com.br: quanto custa, como ver se está disponível, regras do nome e o passo a passo para registrar no Registro.br no seu CPF ou CNPJ.",
+        lead="O domínio .com.br é o endereço do seu negócio na internet. Registrar leva poucos minutos, custa cerca de R$ 40 por ano e precisa ficar no seu nome.",
         categoria="Começando",
         data="2026-12-03",
+        atualizado="2026-12-17",
         links=[("E-mail profissional", "/email-profissional/"), ("Site por 100 reais existe?", "/blog/site-por-100-reais/")],
         corpo="""          <p>O domínio é o endereço que a pessoa digita para chegar no seu site, como kimeraco.com.br. Ele vale mais do que parece: vai no cartão, na bio do Instagram, no adesivo do carro, no e-mail. Por isso ele precisa ser seu, de verdade. Dá para <strong>registrar um domínio .com.br</strong> em poucos minutos, sem depender de ninguém.</p>
 
@@ -393,7 +394,20 @@ POSTS = [
             <li><strong>Igual ou parecido com o nome do negócio</strong> e com o @ do Instagram.</li>
             <li>Se o nome que você quer já tiver dono, tente juntar a cidade ou o que você faz: docesdamaria.com.br, mariadocestoledo.com.br.</li>
           </ul>
-          <p>Para testar vários nomes de uma vez, use a nossa <a href="/ferramentas/consultar-dominio/">consulta de domínio .com.br grátis</a>: ela mostra se o nome está livre, quando vence se já tiver dono e sugere variações com a sua cidade.</p>
+
+          <h2>Como saber se o domínio .com.br está disponível</h2>
+          <p>A busca do próprio Registro.br responde na hora se o nome está livre. Para testar vários nomes de uma vez, use a nossa <a href="/ferramentas/consultar-dominio/">consulta de domínio .com.br grátis</a>: ela consulta a base pública do Registro.br, mostra se o nome está livre, quando vence se já tiver dono e sugere variações com a sua cidade.</p>
+          <p>Se o nome já tem dono, a data de vencimento ajuda a entender a situação. Um domínio que vence daqui a anos está em uso e dificilmente vai ficar livre. Nesse caso, vale mais partir para uma variação do que esperar. Desconfie de quem oferece "vender" um domínio parado por um valor alto: quase sempre existe uma variação boa e livre pelo preço normal.</p>
+
+          <h2>Regras do nome: o que pode e o que não pode</h2>
+          <ul>
+            <li><strong>Tamanho:</strong> de 2 a 26 caracteres, sem contar o ".com.br".</li>
+            <li><strong>Caracteres:</strong> letras, números e hífen. Espaço, ponto no meio do nome, sublinhado e outros símbolos não entram.</li>
+            <li><strong>Hífen:</strong> não pode ficar no começo nem no fim do nome.</li>
+            <li><strong>Só números:</strong> o nome não pode ser formado apenas por números.</li>
+            <li><strong>Acento e ç:</strong> o Registro.br aceita, mas muita gente digita sem acento. Para negócio pequeno, prefira o nome sem acento, que é o que a pessoa vai escrever no celular.</li>
+            <li><strong>Maiúscula e minúscula</strong> não fazem diferença: DocesDaMaria.com.br e docesdamaria.com.br são o mesmo endereço.</li>
+          </ul>
 
           <h2>Passo a passo no Registro.br</h2>
           <ol>
@@ -419,6 +433,7 @@ POSTS = [
 
           <h2>.com.br ou .com?</h2>
           <p>Para negócio que atende no Brasil, o .com.br é o caminho mais natural: as pessoas estão acostumadas, e ele mostra logo que a empresa é daqui. O .com serve bem para quem vende para fora do país ou quando o .com.br já tem dono. Se puder, registre o .com.br primeiro.</p>
+          <p>Além do .com.br, o Registro.br tem outras terminações, como .net.br, .blog.br, .art.br, .app.br e .tec.br. Algumas são reservadas para profissões e pedem comprovação, como o .adv.br para advogados. Para a maioria dos pequenos negócios, o .com.br continua sendo a escolha mais fácil de lembrar.</p>
 
           <h2>Quanto tempo leva para o site abrir no domínio novo</h2>
           <p>Depois que o pagamento é confirmado e o DNS é configurado, o site costuma abrir no endereço novo em algumas horas. Em alguns casos leva mais tempo para todos os provedores de internet atualizarem. Se não abrir no mesmo dia, espere um pouco antes de mexer em tudo de novo.</p>
@@ -431,6 +446,7 @@ POSTS = [
         faq=[
             ("Quanto custa um domínio .com.br?", "No Registro.br, cerca de R$ 40 por ano. Dá para pagar mais de um ano de uma vez."),
             ("Pessoa física pode registrar .com.br?", "Pode, usando o CPF. Quem tem empresa, inclusive MEI, pode registrar no CNPJ."),
+            ("Como saber se um domínio .com.br está disponível?", "Digite o nome na busca do Registro.br ou na consulta de domínio grátis da Kimera, que também mostra a data de vencimento quando o nome já tem dono e sugere variações livres."),
             ("O que acontece se eu não renovar o domínio?", "O site e o e-mail com aquele endereço param de funcionar, e depois de um tempo o nome volta a ficar livre para outra pessoa registrar."),
         ],
     ),
@@ -532,6 +548,7 @@ POSTS = [
         lead="Um e-mail no endereço da sua empresa passa mais confiança do que um @gmail.com. Montar não é difícil, mas tem três ou quatro detalhes que fazem diferença.",
         categoria="Começando",
         data="2026-12-10",
+        atualizado="2026-12-17",
         links=[("E-mail profissional", "/email-profissional/"), ("Gerador de assinatura de e-mail", "/ferramentas/assinatura-de-email/")],
         corpo="""          <p>Quando um cliente recebe um orçamento de <strong>contato@docesdaana.com.br</strong>, ele entende na hora que existe uma empresa por trás. Quando recebe de docesdaana2019@gmail.com, a impressão é outra, mesmo que o trabalho seja ótimo. Ter <strong>e-mail com domínio próprio</strong> é um dos jeitos mais baratos de parecer o negócio sério que você já é.</p>
           <p>Este guia explica o que você precisa, quais são as opções e o passo a passo para o e-mail funcionar sem cair no spam.</p>
@@ -556,6 +573,12 @@ POSTS = [
             </table>
           </div>
           <p>Há também serviços menores, alguns com plano grátis e limites (poucas contas, pouco espaço, sem aplicativo). Servem para testar, mas leia as regras antes de colocar o e-mail no cartão de visita.</p>
+
+          <h2>Gmail com domínio próprio: as duas formas</h2>
+          <p>Muita gente procura "Gmail com domínio próprio" porque já está acostumada com o aplicativo. Existem dois caminhos, e eles são bem diferentes.</p>
+          <p><strong>1. Google Workspace.</strong> É o Gmail de verdade, só que com o seu domínio: o endereço contato@suaempresa.com.br tem caixa própria, aplicativo, agenda e Drive. É pago por pessoa, e é o caminho mais simples de manter.</p>
+          <p><strong>2. Redirecionamento grátis para o Gmail que você já usa.</strong> Um serviço de redirecionamento, como o Email Routing da Cloudflare, recebe o que chega em contato@suaempresa.com.br e repassa para o seu Gmail pessoal. Receber fica de graça. Para <strong>responder</strong> como contato@, o Gmail tem a opção "Enviar e-mail como" (em Configurações, na aba Contas), mas ela pede um servidor de envio (SMTP), e é aí que a configuração costuma travar. Sem os registros de verificação certos, a resposta pode cair no spam de quem recebe.</p>
+          <p>Resumindo: o redirecionamento grátis serve para quem quer só receber contato no endereço do domínio e responde pouco. Quem usa o e-mail todo dia para atender cliente fica mais tranquilo com um serviço pago ou com o e-mail que já vem na hospedagem.</p>
 
           <h2>Passo a passo, do domínio ao primeiro e-mail</h2>
           <ol>
