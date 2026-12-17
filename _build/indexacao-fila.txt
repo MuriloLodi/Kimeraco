@@ -6,6 +6,9 @@
 # Topo (17/12): matérias de cardápio online e agendamento de salão, publicadas em 17/12.
 # Topo (17/12): simulador de orçamento e consulta de domínio, publicados em 17/12.
 # Topo (17/12, tarde): matérias de domínio e e-mail reforçadas (pedir reindexação).
+# Topo (17/12, noite): matérias novas de Search Console e checklist.
+https://kimeraco.com.br/blog/como-colocar-site-no-google/
+https://kimeraco.com.br/blog/checklist-site-pequeno-negocio/
 https://kimeraco.com.br/blog/como-registrar-dominio-com-br/
 https://kimeraco.com.br/blog/email-com-dominio-proprio/
 https://kimeraco.com.br/orcamento-de-site/

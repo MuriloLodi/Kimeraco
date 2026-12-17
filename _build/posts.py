@@ -797,4 +797,172 @@ POSTS = [
             ("Como diminuir as faltas sem sistema?", "Mande uma mensagem de confirmação na véspera e deixe as regras de atraso e remarcação escritas no site e no WhatsApp. Alguns salões pedem sinal para serviços longos."),
         ],
     ),
+
+    dict(
+        slug="como-colocar-site-no-google",
+        curto="Como colocar seu site no Google",
+        titulo="Como Colocar Seu Site no Google com o Search Console",
+        h1="Como colocar seu site no Google <em>com o Search Console</em>",
+        desc="Como colocar site no Google: verificar o domínio no Search Console, enviar o sitemap, pedir indexação e entender por que a página ainda não aparece.",
+        lead="Publicar o site não basta para ele aparecer na busca. O Google precisa encontrar, ler e guardar cada página. O Search Console é a ferramenta grátis do próprio Google para acompanhar isso, e configurar leva uns vinte minutos.",
+        categoria="Google",
+        data="2026-12-17",
+        links=[("Manutenção de sites", "/manutencao-de-sites/"), ("Como aparecer no Google Maps", "/blog/google-maps-sem-endereco/")],
+        corpo="""
+          <p>Quem acabou de publicar um site costuma pesquisar o nome da empresa no Google e não achar nada. Isso é normal nos primeiros dias. Para <strong>colocar o site no Google</strong> mais rápido e saber o que está acontecendo com ele, o caminho é o <strong>Google Search Console</strong>, uma ferramenta grátis em que o Google mostra quais páginas ele já conhece, quais guardou e por quais buscas o site aparece.</p>
+
+          <h2>Como o Google encontra um site novo</h2>
+          <p>São três etapas. Primeiro o Google <strong>descobre</strong> que a página existe, por um link em outro site ou por uma lista enviada por você. Depois ele <strong>rastreia</strong>, ou seja, visita e lê a página. Por fim ele decide se <strong>indexa</strong>, guardando a página para mostrar nas buscas. Só página indexada pode aparecer no resultado.</p>
+          <p>Sem o Search Console, você fica esperando o Google tropeçar no seu site. Com ele, você avisa que o site existe e acompanha cada etapa.</p>
+
+          <h2>Antes de começar</h2>
+          <ul>
+            <li><strong>O site já no ar</strong>, no endereço definitivo. Se ainda está num endereço provisório da plataforma, espere ligar o domínio.</li>
+            <li><strong>Acesso ao domínio.</strong> Se o domínio é .com.br, isso quer dizer a conta do Registro.br ou o painel onde o DNS está configurado. Se o domínio está no nome de outra pessoa, resolva isso antes: leia <a href="/blog/como-registrar-dominio-com-br/">como deixar o domínio .com.br no seu nome</a>.</li>
+            <li><strong>Uma conta Google</strong> da empresa, que você vai continuar usando. Evite a conta pessoal de quem fez o site.</li>
+          </ul>
+
+          <h2>Passo 1: adicionar o site e provar que ele é seu</h2>
+          <p>Entre em search.google.com/search-console e clique em adicionar propriedade. O Google oferece dois tipos:</p>
+          <div class="kp-table-wrap">
+            <table class="kp-table">
+              <thead><tr><th scope="col">Tipo</th><th scope="col">Como verifica</th><th scope="col">Quando usar</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">Domínio</th><td>Um registro TXT no DNS do domínio</td><td>Quase sempre. Cobre o site inteiro, com e sem www e com http e https.</td></tr>
+                <tr><th scope="row">Prefixo do URL</th><td>Arquivo no site, tag no código ou conta do Google Analytics</td><td>Quando você não tem acesso ao DNS, só ao site.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>No tipo Domínio, o Google mostra um código que começa com "google-site-verification=". No Registro.br, entre no domínio, abra a parte de DNS, crie um registro do tipo <strong>TXT</strong> e cole o código como está. Se o DNS do seu domínio fica com a hospedagem do site, o registro é criado no painel dela. Volte ao Search Console e clique em verificar. Às vezes a verificação só passa depois de algumas horas: se der erro, espere e tente de novo, sem apagar o registro.</p>
+
+          <h2>Passo 2: enviar o sitemap</h2>
+          <p>O sitemap é um arquivo com a lista das páginas do site, normalmente no endereço seusite.com.br/sitemap.xml. A maioria das plataformas gera esse arquivo sozinha. Abra esse endereço no navegador: se aparecer uma lista de links, ele existe.</p>
+          <p>No Search Console, abra o menu <strong>Sitemaps</strong>, digite "sitemap.xml" e envie. Em alguns dias o status deve mudar para "Processado", com o número de páginas encontradas. Se aparecer erro, confira se o endereço abre no navegador e se as páginas listadas são as do seu domínio.</p>
+
+          <h2>Passo 3: pedir a indexação das páginas principais</h2>
+          <p>Na barra de cima do Search Console fica a <strong>inspeção de URL</strong>. Cole o endereço da página inicial e espere a análise. Se aparecer que o URL não está no Google, clique em <strong>solicitar indexação</strong>. Faça o mesmo com as páginas que mais importam: serviços, cardápio, contato.</p>
+          <p>Existe um limite diário de pedidos, então não adianta colar o site inteiro. O sitemap cuida do resto. E pedir de novo a mesma página não acelera nada: um pedido por página basta.</p>
+
+          <h2>Quanto tempo demora para aparecer</h2>
+          <p>Para um site novo, o normal é levar de alguns dias a algumas semanas para as páginas aparecerem. Aparecer na busca pelo nome da empresa costuma vir antes. Aparecer em buscas como "bolo de pote em Toledo" depende de concorrência, do conteúdo da página e de o negócio ser encontrado em outros lugares, como o Perfil da Empresa no Google.</p>
+          <p>Para conferir o que já entrou, pesquise no Google <strong>site:seudominio.com.br</strong>. A lista mostra as páginas que o Google tem guardadas.</p>
+
+          <h2>Por que a página não aparece no Google</h2>
+          <p>No relatório de páginas do Search Console, cada página fora do Google vem com um motivo. Os mais comuns:</p>
+          <ul>
+            <li><strong>Detectada, mas não indexada.</strong> O Google sabe que a página existe, mas ainda não visitou. Em site novo, costuma ser só fila. Se a página for importante, peça a indexação dela.</li>
+            <li><strong>Rastreada, mas não indexada.</strong> O Google leu e decidiu não guardar por enquanto. Costuma acontecer com página de pouco texto ou muito parecida com outra do mesmo site. Melhorar o conteúdo resolve mais do que pedir de novo.</li>
+            <li><strong>Excluída pela tag "noindex".</strong> A página tem uma instrução para não entrar no Google. Às vezes ela fica ligada por engano depois que o site sai da fase de testes. Peça para quem fez o site conferir.</li>
+            <li><strong>Página alternativa com tag canônica adequada.</strong> É uma cópia de outra página, e o Google escolheu mostrar a original. Normalmente não é problema.</li>
+          </ul>
+
+          <h2>Depois de configurado: o que olhar uma vez por mês</h2>
+          <ul>
+            <li><strong>Desempenho:</strong> as buscas em que o site apareceu, quantas vezes e quantos cliques. É o melhor lugar para descobrir como as pessoas procuram o que você vende.</li>
+            <li><strong>Páginas:</strong> se alguma página importante saiu do Google.</li>
+            <li><strong>E-mails do Search Console:</strong> o Google avisa por e-mail quando encontra um problema sério. Use um e-mail que alguém lê.</li>
+          </ul>
+          <p>Para quem não quer acompanhar isso sozinho, a <a href="/manutencao-de-sites/">manutenção de sites</a> inclui olhar esses relatórios e corrigir o que aparecer. E se o seu negócio atende sem endereço aberto ao público, veja também <a href="/blog/google-maps-sem-endereco/">como aparecer no Google Maps trabalhando de casa</a>.</p>
+
+          <h2>Site novo já configurado no Google</h2>
+          <p>No <a href="/site-barato/">Site Simples</a> da Kimera{PRECO}, a página sai com sitemap, verificação no Search Console e pedido de indexação feitos, com o domínio registrado no seu CPF ou CNPJ. Você recebe o acesso para acompanhar tudo pela sua própria conta Google.</p>""",
+        faq=[
+            ("O Search Console é pago?", "Não. É uma ferramenta grátis do Google. Basta uma conta Google e acesso ao domínio ou ao site para provar que ele é seu."),
+            ("Quanto tempo o Google demora para mostrar um site novo?", "Normalmente de alguns dias a algumas semanas. Enviar o sitemap e pedir a indexação da página inicial no Search Console ajuda o Google a encontrar o site mais cedo."),
+            ("Pagar anúncio no Google ajuda o site a aparecer na busca normal?", "Não. Anúncio aparece na área de patrocinados enquanto você paga. A posição na busca normal depende do conteúdo do site e de como o Google avalia a página."),
+        ],
+    ),
+
+    dict(
+        slug="checklist-site-pequeno-negocio",
+        curto="Checklist do site de pequeno negócio",
+        titulo="O Que um Site Precisa Ter: Checklist do Pequeno Negócio",
+        h1="O que um site precisa ter: <em>checklist do pequeno negócio</em>",
+        desc="O que um site precisa ter antes de ir para o ar: checklist de contato, cidade, celular, velocidade, domínio, Google e dados da empresa para conferir.",
+        lead="Um site de pequeno negócio não precisa de muita coisa, mas precisa das coisas certas. Esta lista serve para conferir um site novo antes de divulgar, ou para revisar o que você já tem.",
+        categoria="Começando",
+        data="2026-12-17",
+        links=[("Site institucional", "/site-institucional/"), ("Como colocar seu site no Google", "/blog/como-colocar-site-no-google/")],
+        corpo="""
+          <p>Antes de colocar o endereço no Instagram e no cartão, vale passar por uma lista. Este <strong>checklist do que um site precisa ter</strong> foi pensado para doceria, salão, oficina, MEI e prestador de serviço. Abra o seu site no celular e vá marcando.</p>
+
+          <h2>1. Em três segundos, dá para entender o que você faz</h2>
+          <ul>
+            <li>O topo da página diz <strong>o que você vende e onde atende</strong>, com palavras simples: "Bolos e doces por encomenda em Toledo", e não só o nome da empresa e uma frase bonita.</li>
+            <li>Tem uma foto real do seu produto, do seu espaço ou de você trabalhando.</li>
+            <li>O botão principal aparece sem precisar rolar a tela.</li>
+          </ul>
+
+          <h2>2. O contato funciona de verdade</h2>
+          <ul>
+            <li>O botão do WhatsApp abre a conversa com o número certo e com uma mensagem pronta. Teste de outro celular. O nosso <a href="/ferramentas/link-whatsapp/">gerador de link do WhatsApp</a> monta o link sem erro de acento e espaço.</li>
+            <li>O telefone, quando aparece, abre a ligação ao ser tocado no celular.</li>
+            <li>Se tiver formulário, envie um teste e veja se a mensagem chega e em qual e-mail.</li>
+            <li>O horário de atendimento está escrito, inclusive sábado e feriado.</li>
+          </ul>
+
+          <h2>3. A cidade e a região estão escritas</h2>
+          <p>O Google precisa saber onde você atende para mostrar o site para quem procura perto. Escreva a cidade e os bairros ou cidades vizinhas que você atende, em texto, e não só dentro de uma imagem. Se tem endereço aberto ao público, coloque o endereço e o mapa. Se atende em casa ou só entrega, diga a região de entrega.</p>
+
+          <h2>4. Funciona bem no celular</h2>
+          <p>Quase todo cliente de pequeno negócio vai abrir o site pelo celular. Confira no seu:</p>
+          <ul>
+            <li>Nada fica cortado nem obriga a arrastar a tela para o lado.</li>
+            <li>O texto dá para ler sem dar zoom.</li>
+            <li>Os botões têm tamanho bom para o dedo e não ficam colados um no outro.</li>
+            <li>O botão de WhatsApp fixo no canto não cobre nenhuma informação importante.</li>
+          </ul>
+
+          <h2>5. Abre rápido, até no 4G</h2>
+          <ul>
+            <li>Teste longe do Wi-Fi. Se demorar para mostrar alguma coisa, o mais comum são fotos pesadas: foto tirada no celular precisa ser reduzida antes de ir para o site.</li>
+            <li>Vídeo que toca sozinho no topo pesa muito. Prefira uma foto e deixe o vídeo mais para baixo ou no Instagram.</li>
+            <li>Muitos efeitos de animação, letreiros correndo e janelas que pulam na tela também atrasam a página e atrapalham quem só quer achar o telefone. No site de pequeno negócio, menos costuma funcionar melhor.</li>
+          </ul>
+          <p>Para ter uma ideia objetiva, o PageSpeed Insights, ferramenta grátis do Google, dá uma nota para a versão de celular e aponta o que está pesando. Não precisa perseguir nota máxima: o importante é a página aparecer rápido e o botão de contato responder ao toque.</p>
+
+          <h2>6. O domínio é seu</h2>
+          <ul>
+            <li>O endereço é próprio, como seunegocio.com.br, e não um subdomínio da plataforma.</li>
+            <li>O domínio está registrado no <strong>seu CPF ou CNPJ</strong>. Dá para conferir quem é o titular e quando vence na nossa <a href="/ferramentas/consultar-dominio/">consulta de domínio .com.br</a>. Se estiver no nome de outra pessoa, veja <a href="/blog/como-registrar-dominio-com-br/">como deixar o domínio no seu nome</a>.</li>
+            <li>O site abre com cadeado (https), com e sem o "www" na frente.</li>
+          </ul>
+
+          <h2>7. Os dados da empresa estão no rodapé</h2>
+          <p>Quem vende pela internet precisa mostrar nome empresarial e CNPJ (ou CPF, quando não tem empresa) e um endereço ou meio de contato. Isso vem da lei do comércio eletrônico e também passa confiança. O MEI pode usar o próprio CNPJ. Se o site coleta dados, como nome e telefone num formulário, inclua uma política de privacidade curta dizendo para que esses dados servem.</p>
+
+          <h2>8. O Google sabe que o site existe</h2>
+          <ul>
+            <li>O site está no <strong>Google Search Console</strong> com o sitemap enviado. O passo a passo está em <a href="/blog/como-colocar-site-no-google/">como colocar seu site no Google</a>.</li>
+            <li>Cada página tem um título próprio que diz o que ela é e a cidade, como "Bolos por encomenda em Toledo | Nome da doceria".</li>
+            <li>O link do site está no <strong>Perfil da Empresa no Google</strong> e na bio do Instagram.</li>
+          </ul>
+
+          <h2>9. Informação que o cliente procura antes de chamar</h2>
+          <ul>
+            <li><strong>Preço ou "a partir de"</strong>, quando faz sentido para o seu ramo. Mesmo um valor inicial evita conversa com quem está fora do orçamento.</li>
+            <li><strong>Como funciona o pedido</strong>: antecedência, sinal, entrega ou retirada, formas de pagamento.</li>
+            <li><strong>Fotos de trabalhos reais</strong> e, se tiver, avaliações de clientes de verdade, com permissão deles.</li>
+            <li>As perguntas que você mais responde no WhatsApp, respondidas na própria página.</li>
+          </ul>
+
+          <h2>10. Tem alguém cuidando depois que fica pronto</h2>
+          <ul>
+            <li>Alguém sabe trocar preço, foto e horário quando mudar. Site com informação velha faz o cliente desconfiar.</li>
+            <li>A renovação do domínio está com um e-mail que você lê, para o aviso de vencimento não se perder.</li>
+            <li>Uma vez por mês, alguém abre o site no celular e testa o botão de contato.</li>
+          </ul>
+          <p>Se essa parte pesa, a <a href="/manutencao-de-sites/">manutenção de sites</a> cuida das trocas e da conferência mensal.</p>
+
+          <h2>O que pode ficar para depois</h2>
+          <p>Blog, loja virtual completa, área de cliente e versão em outro idioma são úteis para alguns negócios, mas não precisam estar prontos no primeiro dia. Um site de uma página bem feito, com tudo desta lista, já faz o trabalho principal: mostrar o que você vende e levar a pessoa até a conversa. Quando o negócio pedir mais páginas, veja o <a href="/site-institucional/">site institucional</a>.</p>
+
+          <h2>Uma página com tudo isso</h2>
+          <p>O <a href="/site-barato/">Site Simples</a> da Kimera{PRECO} é uma página feita para passar nesta lista: contato que funciona, cidade escrita, celular em primeiro lugar, domínio no seu nome e o cadastro no Search Console feito.</p>""",
+        faq=[
+            ("Site de uma página só é suficiente para pequeno negócio?", "Para muitos negócios, sim. Se a página mostra o que você vende, onde atende, como pedir e tem o contato funcionando, ela já cumpre o papel principal. Mais páginas ajudam quando há muitos serviços diferentes."),
+            ("Preciso colocar CNPJ no site?", "Quem vende pela internet deve informar nome empresarial e CNPJ, ou CPF quando não tem empresa, além de endereço ou meio de contato. O MEI pode usar o próprio CNPJ."),
+            ("Como saber se meu site está bom no celular?", "Abra no seu celular fora do Wi-Fi e confira se nada fica cortado, se o texto dá para ler sem zoom, se os botões são fáceis de tocar e se o WhatsApp abre com a mensagem certa."),
+        ],
+    ),
 ]
