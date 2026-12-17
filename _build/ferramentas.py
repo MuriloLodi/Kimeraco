@@ -460,7 +460,7 @@ def gerar_hub(g):
       <div class="container">
         <div class="kp-head"><h2 class="kp-h2" id="lista-t">Escolha a ferramenta</h2></div>
         <div class="kp-grid">
-          <a class="kp-card" href="/orcamento-de-site/"><h3>Simulador de orçamento de site</h3><p>Responda poucas perguntas, veja uma prévia do seu site, consulte o domínio e descubra o plano, o prazo e os custos.</p></a>
+          <a class="kp-card" href="/orcamento-de-site/"><h3>Simulador de orçamento de site</h3><p>Responda poucas perguntas, veja uma prévia do seu site, consulte o domínio e peça o orçamento pelo WhatsApp.</p></a>
 {cards}
         </div>
       </div>

@@ -276,7 +276,7 @@ def gerar_guia_preco(g):
         <div class="kp-prose">
           <p>O preço de um site é a soma de duas partes. A primeira é a <strong>criação</strong>, paga uma vez, que muda conforme o tipo de site, o número de páginas, quem escreve os textos e o que precisa ser integrado. A segunda são os <strong>custos de manter o site no ar</strong>: domínio, hospedagem e, se você quiser, e-mail profissional e manutenção.</p>
           <p>Por isso a mesma pergunta recebe respostas tão diferentes. Um orçamento só faz sentido quando diz o que está incluso. Mais abaixo tem uma lista de perguntas para fazer antes de fechar com qualquer pessoa, inclusive com a gente.</p>
-          <p>Para ter uma ideia rápida do seu caso, use o <a class="kp-link" href="/orcamento-de-site/">simulador de orçamento de site</a>: em um minuto ele indica o plano, o prazo e os custos fixos, e ainda mostra uma prévia do site com o nome do seu negócio.</p>
+          <p>Para ter uma ideia rápida do seu caso, use o <a class="kp-link" href="/orcamento-de-site/">simulador de orçamento de site</a>: em um minuto ele organiza o seu pedido, mostra o prazo estimado e uma prévia do site com o nome do seu negócio, e manda tudo para o orçamento no WhatsApp.</p>
         </div>
       </div>
     </section>

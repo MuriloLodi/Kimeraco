@@ -70,34 +70,31 @@
       '<div class="ks-p-foot">' + esc(dominio()) + '.com.br</div>';
   }
 
+  var TAM = { uma: 'Uma página com tudo', algumas: 'Algumas páginas', completo: 'Site completo', loja: 'Loja com pagamento no site' };
+
+  // Sem plano e sem preço: o valor é sempre fechado no orçamento pelo WhatsApp.
   function resultado() {
-    var p = plano(), P = K.planos[p], simples = p === 'simples', loja = p === 'loja';
-    var criacao = simples && K.preco ? brl(K.preco) + ' (preço fixo)' : 'Sob orçamento, fechado no WhatsApp';
-    var hosp = simples ? 'Sem mensalidade' : (loja ? 'Depende da plataforma da loja' : brl(K.hosp) + ' por mês');
-    var ano;
-    if (simples && K.preco) ano = brl(K.preco + K.dom) + ' no total (site + domínio)';
-    else if (loja) ano = 'Domínio de cerca de ' + brl(K.dom) + ' + projeto e plataforma da loja';
-    else ano = brl(K.dom + 12 * K.hosp) + ' de domínio e hospedagem + o valor do projeto';
-    var dom = '';
+    var P = K.planos[plano()], e = el.email.options[el.email.selectedIndex].text;
+    var dom = 'Cerca de ' + brl(K.dom) + ' por ano no Registro.br, no seu nome';
     if (domEstado && domEstado.nome === dominio()) {
-      dom = domEstado.st === 'livre' ? '<tr><th scope="row">Domínio ' + esc(dominio()) + '.com.br</th><td>Parece livre. Registre logo no seu nome.</td></tr>'
-        : domEstado.st === 'ocupado' ? '<tr><th scope="row">Domínio ' + esc(dominio()) + '.com.br</th><td>Já tem dono. Teste outra opção acima.</td></tr>' : '';
+      if (domEstado.st === 'livre') dom = esc(dominio()) + '.com.br parece livre. Registre logo no seu nome.';
+      else if (domEstado.st === 'ocupado') dom = esc(dominio()) + '.com.br já tem dono. Teste outra opção acima.';
     }
     el.res.innerHTML =
-      '<div class="ks-res-head"><p class="kp-eyebrow">Plano indicado para você</p><h2 class="kp-h2">' + esc(P.nome) + '</h2><p>' + esc(P.resumo) + '</p></div>' +
+      '<div class="ks-res-head"><p class="kp-eyebrow">Seu pedido de orçamento</p><h2 class="kp-h2">Site para ' + esc(nome()) + '</h2>' +
+      '<p>O valor é fechado na conversa pelo WhatsApp, depois de entender o que você precisa. O orçamento não tem compromisso.</p></div>' +
       '<div class="kp-table-wrap"><table class="kp-table"><tbody>' +
-      '<tr><th scope="row">Criação do site</th><td>' + criacao + '</td></tr>' +
-      '<tr><th scope="row">Prazo de entrega</th><td>' + esc(P.prazo) + '</td></tr>' +
-      '<tr><th scope="row">Domínio .com.br</th><td>Cerca de ' + brl(K.dom) + ' por ano, no seu nome</td></tr>' +
-      '<tr><th scope="row">Hospedagem</th><td>' + hosp + '</td></tr>' +
-      dom +
-      '<tr><th scope="row">Primeiro ano</th><td>' + ano + '</td></tr>' +
+      '<tr><th scope="row">Tipo de site</th><td>' + esc(TAM[tam()]) + '</td></tr>' +
+      '<tr><th scope="row">Identidade visual</th><td>' + (el.logo.checked ? 'Sim, criar a marca' : 'Já tenho logo') + '</td></tr>' +
+      '<tr><th scope="row">E-mails profissionais</th><td>' + esc(e) + '</td></tr>' +
+      '<tr><th scope="row">Prazo estimado</th><td>' + esc(P.prazo) + '</td></tr>' +
+      '<tr><th scope="row">Domínio .com.br</th><td>' + dom + '</td></tr>' +
+      '<tr><th scope="row">Valor</th><td>Sob orçamento, pelo WhatsApp</td></tr>' +
       '</tbody></table></div>' +
-      '<div class="kp-actions"><a class="btn btn-primary" id="ks-wpp" target="_blank" rel="noopener noreferrer" href="' + esc(linkWpp(P)) + '">Receber o orçamento no WhatsApp</a>' +
-      '<a class="btn btn-secondary" href="' + esc(P.url) + '">Ver o que vem no plano</a></div>';
+      '<div class="kp-actions"><a class="btn btn-primary" id="ks-wpp" target="_blank" rel="noopener noreferrer" href="' + esc(linkWpp()) + '">Pedir orçamento no WhatsApp</a></div>';
   }
 
-  function linkWpp(P) {
+  function linkWpp() {
     var t = { uma: 'uma página', algumas: 'algumas páginas', completo: 'site completo', loja: 'loja com pagamento no site' }[tam()];
     var linhas = [
       'Olá! Fiz o simulador de orçamento no site da Kimera Co.',
@@ -105,7 +102,7 @@
       'Serviços: ' + servicos().join(', '),
       'Site: ' + t + (el.logo.checked ? ', com identidade visual' : '') + ', e-mails: ' + el.email.options[el.email.selectedIndex].text,
       'Domínio: ' + dominio() + '.com.br' + (domEstado && domEstado.nome === dominio() ? (domEstado.st === 'livre' ? ' (parece livre)' : domEstado.st === 'ocupado' ? ' (já tem dono)' : '') : ''),
-      'Plano indicado: ' + P.nome
+      'Quero um orçamento.'
     ];
     return 'https://wa.me/' + K.wpp + '?text=' + encodeURIComponent(linhas.join('\n'));
   }

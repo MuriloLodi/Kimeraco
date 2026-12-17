@@ -1,20 +1,17 @@
 """Simulador de orçamento de site com prévia (/orcamento-de-site/).
 
 A pessoa responde poucas perguntas, vê uma prévia do site com o nome, as cores e os serviços dela,
-consulta o domínio .com.br (base pública do Registro.br, RDAP) e recebe o plano indicado com prazo
-e custos conhecidos. O botão final manda tudo para o WhatsApp da Kimera.
+consulta o domínio .com.br (base pública do Registro.br, RDAP) e recebe um resumo do pedido com o prazo
+estimado. O botão final manda tudo para o WhatsApp da Kimera.
 
-Regras: nada de preço inventado. Os únicos valores mostrados são:
-- Site Simples: OFERTA["preco"] (blog.py)
-- Domínio .com.br: cerca de R$ 40 por ano (Registro.br)
-- Hospedagem dos planos Essencial, Profissional e Premium: HOSPEDAGEM_MES (informado pelo Murilo em 17/12/2026)
-Os planos maiores continuam "sob orçamento", como em planos.html.
+Regras (Murilo, 17/12/2026): sem plano indicado e sem preço. Tudo é "sob orçamento", fechado no WhatsApp.
+O único valor que aparece é o do domínio .com.br, cerca de R$ 40 por ano, porque é pago ao Registro.br.
+PLANOS só serve para o prazo estimado; o nome do plano não aparece na tela.
 Tudo roda no navegador; nada é enviado para servidor até a pessoa tocar no botão do WhatsApp.
 """
 import json
 
 PATH = "/orcamento-de-site/"
-HOSPEDAGEM_MES = 30
 DOMINIO_ANO = 40
 
 SEGMENTOS = [
@@ -43,11 +40,11 @@ PLANOS = {
 }
 
 FAQ = [
-    ("O valor que aparece é o preço final?", "Para o Site Simples, sim: o preço é fixo. Para os outros planos, o simulador mostra o plano indicado, o prazo e os custos que todo site tem (domínio e hospedagem). O valor do projeto é fechado na conversa pelo WhatsApp, depois de entender o que você precisa."),
+    ("O simulador mostra o preço?", "Não. Cada site é diferente, então o valor é fechado na conversa pelo WhatsApp, depois de entender o que você precisa. O simulador organiza o seu pedido, mostra o prazo estimado e consulta o domínio. O orçamento não tem compromisso."),
     ("A prévia é o meu site pronto?", "Não. É um rascunho montado com as suas respostas, para você enxergar o caminho. O site de verdade é feito com as suas fotos, os seus textos e o layout pensado para o seu negócio."),
     ("Vocês guardam o que eu digito?", "Não. O simulador roda no seu navegador. Nada é enviado para a Kimera até você tocar no botão do WhatsApp, e aí vai só o resumo que você vê na tela."),
-    ("Por que tem custo de domínio e hospedagem?", "O domínio é o endereço do site (seunegocio.com.br) e é pago por ano ao Registro.br, no seu nome. A hospedagem é onde o site fica no ar. No Site Simples o site é uma página estática e não tem mensalidade de hospedagem."),
-    ("Preciso ter logo, textos e fotos?", "Não precisa ter tudo. Mande o que tiver. Se não tiver logo, os planos Profissional e Premium incluem identidade visual."),
+    ("Por que o domínio é pago à parte?", "O domínio é o endereço do site (seunegocio.com.br). Ele é pago por ano direto ao Registro.br e fica no seu nome, e não no nome de quem faz o site."),
+    ("Preciso ter logo, textos e fotos?", "Não precisa ter tudo. Mande o que tiver. Se não tiver logo, marque a opção de identidade visual e ela entra no orçamento."),
 ]
 
 
@@ -56,14 +53,13 @@ def _opcoes():
 
 
 def gerar_simulador(g):
-    from blog import OFERTA
     E = g.E
     trail = [("Início", "/"), ("Orçamento de site", PATH)]
-    title = "Orçamento de Site Grátis: Simule o Preço e Veja uma Prévia"
-    desc = "Simule o orçamento do seu site em 1 minuto: veja uma prévia com o nome do seu negócio, consulte o domínio .com.br e descubra o plano, o prazo e os custos."
+    title = "Orçamento de Site Grátis: Simule e Veja uma Prévia do Seu Site"
+    desc = "Simule o orçamento do seu site em 1 minuto: veja uma prévia com o nome do seu negócio, consulte o domínio .com.br e peça o orçamento pelo WhatsApp."
     dados = {
         "seg": {k: {"tag": t, "serv": s.split("|")} for k, _, t, s in SEGMENTOS},
-        "planos": PLANOS, "preco": OFERTA.get("preco"), "hosp": HOSPEDAGEM_MES, "dom": DOMINIO_ANO,
+        "planos": {k: {"prazo": v["prazo"]} for k, v in PLANOS.items()}, "dom": DOMINIO_ANO,
         "wpp": g.WPP_NUM,
     }
     body = f"""    <section class="kp-hero" aria-labelledby="h1">
@@ -71,7 +67,7 @@ def gerar_simulador(g):
         {g.breadcrumb_html(trail)}
         <p class="kp-eyebrow">Grátis · sem cadastro · 1 minuto</p>
         <h1 class="kp-h1" id="h1">Orçamento de site: <em>simule e veja uma prévia</em></h1>
-        <p class="kp-lead">Responda algumas perguntas sobre o seu negócio. Na hora você vê um rascunho do seu site, descobre se o domínio .com.br está livre e recebe o plano indicado, com prazo e custos.</p>
+        <p class="kp-lead">Responda algumas perguntas sobre o seu negócio. Na hora você vê um rascunho do seu site, descobre se o domínio .com.br está livre e manda o pedido de orçamento pelo WhatsApp, já organizado.</p>
 
         <div class="ks-sim">
           <form class="ks-form" id="ks-form" novalidate>
@@ -122,10 +118,10 @@ def gerar_simulador(g):
 
     <section class="kp-section" aria-labelledby="como-t">
       <div class="container kp-split">
-        <div><h2 class="kp-h2" id="como-t">Como o orçamento é calculado</h2></div>
+        <div><h2 class="kp-h2" id="como-t">Como funciona o orçamento</h2></div>
         <div class="kp-prose">
-          <p>O que mais muda o preço de um site é o tamanho dele, quem cria a marca e se tem venda com pagamento online. O simulador usa essas respostas para indicar o plano. Os custos que todo site tem também aparecem: o <strong>domínio .com.br</strong>, de cerca de R$ {DOMINIO_ANO} por ano no Registro.br, e a <strong>hospedagem</strong>, de R$ {HOSPEDAGEM_MES} por mês nos planos Essencial, Profissional e Premium.</p>
-          <p>Para quem precisa de uma página só, o <a class="kp-link" href="/site-barato/">Site Simples</a> tem preço fixo{(" de R$ " + str(OFERTA["preco"])) if OFERTA.get("preco") else ""} e não tem mensalidade de hospedagem. Os outros planos têm o valor fechado na conversa, depois de entender o que você precisa. A explicação completa do que pesa no preço está no guia <a class="kp-link" href="/quanto-custa-um-site/">quanto custa um site</a>.</p>
+          <p>O que mais muda o valor de um site é o tamanho dele, quem cria a marca e se tem venda com pagamento online. Por isso o simulador pergunta essas coisas: com as respostas, o seu pedido chega no WhatsApp já organizado, e o orçamento sai mais rápido e mais certo.</p>
+          <p>O valor é sempre fechado na conversa, sem compromisso. O único custo que fica de fora é o <strong>domínio .com.br</strong>, de cerca de R$ {DOMINIO_ANO} por ano, pago direto ao Registro.br no seu nome. A explicação do que pesa no preço está no guia <a class="kp-link" href="/quanto-custa-um-site/">quanto custa um site</a>.</p>
         </div>
       </div>
     </section>
@@ -146,7 +142,7 @@ def gerar_simulador(g):
       </div>
     </section>
 <script>var KS={json.dumps(dados, ensure_ascii=False)};</script>
-<script src="/assets/js/simulador.js?v=20261217" defer></script>"""
+<script src="/assets/js/simulador.js?v=20261217b" defer></script>"""
     graph = [
         {"@type": "WebPage", "@id": g.SITE + PATH, "url": g.SITE + PATH, "name": title, "description": desc,
          "inLanguage": "pt-BR", "isPartOf": {"@id": g.SITE + "/#website"}},
