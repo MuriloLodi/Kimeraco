@@ -366,10 +366,74 @@ btn.addEventListener('click',roda);
     return form, script, secoes, faq
 
 
+PALETA = dict(
+    slug="paleta-de-cores",
+    nome="Gerador de paleta de cores para marca",
+    curto="Paleta de cores",
+    title="Gerador de Paleta de Cores para Marca (Grátis, com HEX)",
+    h1='Gerador de paleta de cores <em>para a sua marca</em>',
+    desc="Escolha a cor principal da sua marca e receba uma paleta com tons de apoio, cor de destaque e teste de leitura. Grátis, sem cadastro, com códigos HEX.",
+    lead="Escolha a cor principal do seu negócio. A ferramenta monta os tons de apoio, sugere uma cor de destaque e mostra se o texto fica legível em cima de cada cor.",
+)
+
+
+def _corpo_paleta(g):
+    form = """        <div class="kp-tool">
+          <div class="kp-tool-campos">
+            <label class="kp-campo"><span>Cor principal da marca</span><input type="color" id="pc-cor" value="#e11d2a"></label>
+            <label class="kp-campo"><span>Ou digite o código HEX</span><input type="text" id="pc-hex" value="#e11d2a" maxlength="7" spellcheck="false" autocapitalize="none"></label>
+            <p class="kp-tool-aviso" id="pc-aviso" role="status" aria-live="polite">Toque numa cor da paleta para copiar o código.</p>
+          </div>
+          <div class="kp-tool-saida">
+            <ul class="pc-lista" id="pc-lista" aria-label="Paleta gerada"></ul>
+            <div class="pc-amostra" id="pc-amostra"><strong>Nome do seu negócio</strong><span>Assim fica um botão e um título com a sua cor.</span><em id="pc-btn">Pedir orçamento</em></div>
+          </div>
+        </div>"""
+    script = r"""<script>
+(function(){var c=document.getElementById('pc-cor'),h=document.getElementById('pc-hex'),l=document.getElementById('pc-lista'),av=document.getElementById('pc-aviso'),am=document.getElementById('pc-amostra'),bt=document.getElementById('pc-btn');
+function hx2rgb(x){x=x.replace('#','');return[0,2,4].map(function(i){return parseInt(x.substr(i,2),16);});}
+function rgb2hsl(r,g,b){r/=255;g/=255;b/=255;var M=Math.max(r,g,b),m=Math.min(r,g,b),H=0,S=0,L=(M+m)/2,d=M-m;if(d){S=L>.5?d/(2-M-m):d/(M+m);H=M===r?(g-b)/d+(g<b?6:0):M===g?(b-r)/d+2:(r-g)/d+4;H*=60;}return[H,S,L];}
+function hsl2hx(H,S,L){H=((H%360)+360)%360;S=Math.max(0,Math.min(1,S));L=Math.max(0,Math.min(1,L));var k=function(n){return(n+H/30)%12;},a=S*Math.min(L,1-L),f=function(n){var v=L-a*Math.max(-1,Math.min(k(n)-3,Math.min(9-k(n),1)));return('0'+Math.round(v*255).toString(16)).slice(-2);};return'#'+f(0)+f(8)+f(4);}
+function lum(x){return hx2rgb(x).map(function(v){v/=255;return v<=.03928?v/12.92:Math.pow((v+.055)/1.055,2.4);}).reduce(function(s,v,i){return s+v*[.2126,.7152,.0722][i];},0);}
+function contraste(a,b){var x=lum(a),y=lum(b);return(Math.max(x,y)+.05)/(Math.min(x,y)+.05);}
+function leg(fundo){var w=contraste(fundo,'#ffffff'),k=contraste(fundo,'#111111');var cor=w>=k?'#ffffff':'#111111',r=Math.max(w,k);return{cor:cor,r:r,ok:r>=4.5};}
+function gera(x){var t=rgb2hsl.apply(null,hx2rgb(x)),H=t[0],S=t[1],L=t[2];
+return[['Principal',x],['Escura (texto e rodapé)',hsl2hx(H,Math.min(S,.6),.16)],['Média',hsl2hx(H,S,Math.max(.25,L-.15))],['Clara',hsl2hx(H,S*.7,Math.min(.85,L+.3))],['Fundo suave',hsl2hx(H,S*.5,.96)],['Destaque (cor oposta)',hsl2hx(H+180,Math.max(S,.5),Math.min(Math.max(L,.4),.6))],['Neutra (cinza da marca)',hsl2hx(H,.08,.45)]];}
+function at(x){if(!/^#[0-9a-fA-F]{6}$/.test(x))return;x=x.toLowerCase();c.value=x;h.value=x;
+l.innerHTML=gera(x).map(function(p){var g=leg(p[1]);return'<li><button type="button" data-hex="'+p[1]+'" style="background:'+p[1]+';color:'+g.cor+'"><strong>'+p[1].toUpperCase()+'</strong><span>'+p[0]+'</span><small>'+(g.ok?'Texto legível':'Texto difícil de ler')+'</small></button></li>';}).join('');
+var g=leg(x);am.style.borderColor=x;am.querySelector('strong').style.color=x;bt.style.background=x;bt.style.color=g.cor;}
+c.addEventListener('input',function(){at(c.value);});h.addEventListener('input',function(){var v=h.value.trim();if(v[0]!=='#')v='#'+v;at(v);});
+l.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var v=b.getAttribute('data-hex').toUpperCase();(navigator.clipboard?navigator.clipboard.writeText(v):Promise.reject()).then(function(){av.textContent='Copiado: '+v;},function(){av.textContent='Código: '+v;});});
+at(c.value);})();
+</script>"""
+    secoes = [
+        ("Como a paleta é montada", [
+            "A ferramenta parte da sua cor principal e mexe só na claridade e na intensidade dela para criar os tons de apoio: uma versão escura para textos e rodapé, uma média, uma clara e um fundo bem suave. Como todas vêm da mesma cor, elas combinam entre si.",
+            "A <strong>cor de destaque</strong> é a oposta no círculo das cores. Ela serve para chamar atenção em poucos lugares, como um selo de promoção ou um detalhe no Instagram. Usada em tudo, ela briga com a principal.",
+            "A <strong>neutra</strong> é um cinza puxado para a cor da marca. Fica melhor que um cinza puro em textos secundários, linhas e ícones.",
+        ]),
+        ("O teste de leitura", [
+            "Cada cor mostra se um texto branco ou preto em cima dela fica fácil de ler. O cálculo segue a regra de contraste usada em acessibilidade na web (WCAG): abaixo de 4,5 para 1, o texto pequeno fica difícil de ler, principalmente no celular e no sol.",
+            "Se a sua cor principal aparecer como \"difícil de ler\", ela ainda pode ser a cor da marca. Só não use ela de fundo atrás de texto pequeno: deixe para títulos grandes, ícones e detalhes.",
+        ]),
+        ("Paleta pronta não é identidade visual", [
+            "A paleta ajuda a manter o Instagram, o cardápio e o site com a mesma cara. Uma <a class=\"kp-link\" href=\"/identidade-visual/\">identidade visual</a> completa vai além: logo com versões, fontes, regras de uso e as cores com os códigos certos para impressão. Se a sua marca ainda não tem logo, vale fazer as duas coisas juntas. As <a class=\"kp-link\" href=\"/artes-para-redes-sociais/\">artes para redes sociais</a> da Kimera já saem no padrão da sua paleta.",
+            "Para entender como escolher a cor principal, leia <a class=\"kp-link\" href=\"/blog/cores-da-marca/\">como escolher as cores da sua marca</a>.",
+        ]),
+    ]
+    faq = [
+        ("Posso usar essas cores no Canva?", "Pode. Copie o código HEX de cada cor e cole no Canva, no Instagram ou em qualquer programa de arte. No Canva, dá para salvar a paleta no kit de marca."),
+        ("Para impressão serve o código HEX?", "O HEX é para tela. Para gráfica, a cor precisa ser convertida para CMYK, e o resultado muda conforme o papel. Numa identidade visual feita por designer, os dois códigos já vêm definidos."),
+        ("A cor que eu escolho fica salva?", "Não. A paleta é montada no seu navegador e nada é enviado para servidor."),
+    ]
+    return form, script, secoes, faq
+
+
 CORPOS = {"link-whatsapp": _corpo_link, "qr-code-whatsapp": _corpo_qr,
           "assinatura-de-email": _corpo_assinatura, "contador-de-caracteres": _corpo_contador,
-          "consultar-dominio": _corpo_dominio}
+          "consultar-dominio": _corpo_dominio, "paleta-de-cores": _corpo_paleta}
 TODAS.insert(0, DOMINIO)
+TODAS.append(PALETA)
 
 
 def gerar_ferramenta(g, f):
@@ -444,7 +508,7 @@ def gerar_hub(g):
     path = BASE
     trail = [("Início", "/"), ("Ferramentas grátis", path)]
     title = "Ferramentas Grátis para Pequenos Negócios | Kimera Co."
-    desc = "Ferramentas grátis e sem cadastro: consulta de domínio .com.br, link e QR Code do WhatsApp, assinatura de e-mail e contador de caracteres."
+    desc = "Ferramentas grátis e sem cadastro: consulta de domínio .com.br, link e QR Code do WhatsApp, assinatura de e-mail, paleta de cores e contador de caracteres."
     cards = "\n".join(
         f'          <a class="kp-card" href="{BASE}{x["slug"]}/"><h3>{E(x["nome"])}</h3><p>{E(x["lead"])}</p></a>' for x in TODAS)
     body = f"""    <section class="kp-hero" aria-labelledby="h1">
@@ -452,7 +516,7 @@ def gerar_hub(g):
         {g.breadcrumb_html(trail)}
         <p class="kp-eyebrow">Grátis · sem cadastro · roda no navegador</p>
         <h1 class="kp-h1" id="h1">Ferramentas grátis <em>para pequenos negócios</em></h1>
-        <p class="kp-lead">Coisas pequenas que fazem o cliente chegar mais fácil até você: consulta de domínio .com.br, link e QR Code do WhatsApp, assinatura de e-mail e textos no tamanho certo para a bio e para o Google.</p>
+        <p class="kp-lead">Coisas pequenas que fazem o cliente chegar mais fácil até você: consulta de domínio .com.br, link e QR Code do WhatsApp, assinatura de e-mail, paleta de cores para a marca e textos no tamanho certo para a bio e para o Google.</p>
       </div>
     </section>
 

@@ -965,4 +965,128 @@ POSTS = [
             ("Como saber se meu site está bom no celular?", "Abra no seu celular fora do Wi-Fi e confira se nada fica cortado, se o texto dá para ler sem zoom, se os botões são fáceis de tocar e se o WhatsApp abre com a mensagem certa."),
         ],
     ),
+    dict(
+        slug="por-que-ter-um-site",
+        curto="Por que ter um site",
+        titulo="Por Que Ter um Site: o Que Ele Faz pelo Pequeno Negócio",
+        h1="Por que ter um site <em>se você já tem Instagram e WhatsApp</em>",
+        desc="Por que ter um site no pequeno negócio: o que ele faz que o Instagram não faz, como ajuda no Google e quando ainda dá para esperar. Explicado sem rodeio.",
+        lead="O Instagram mostra o seu trabalho e o WhatsApp fecha a venda. O site cuida da parte do meio: ser encontrado por quem ainda não te conhece e passar confiança antes da primeira mensagem.",
+        categoria="Começando",
+        data="2026-12-18",
+        links=[("Criação de sites", "/criacao-de-sites/"), ("Site ou só Instagram?", "/blog/site-ou-instagram/")],
+        corpo="""
+          <p>Muita gente que tem um pequeno negócio se pergunta <strong>por que ter um site</strong> se o Instagram já está lá, com fotos, e o WhatsApp não para. A pergunta faz sentido. O site não substitui nenhum dos dois. Ele resolve problemas que eles não resolvem, e quase todos acontecem antes do cliente falar com você.</p>
+
+          <h2>1. Quem procura no Google ainda não te conhece</h2>
+          <p>Pense em como alguém acha uma oficina, uma confeitaria ou um contador numa cidade nova. A pessoa abre o Google e digita o que precisa e onde: "bolo de aniversário em Toledo", "mecânico perto de mim", "contador para MEI". Ela não sabe o seu nome, então não vai procurar o seu perfil.</p>
+          <p>O Instagram aparece pouco nesse tipo de busca. Quem aparece são os sites e os perfis de empresa no Google Maps. Um site com o que você faz e a cidade onde atende, escrito com as palavras que o cliente usa, entra nessa disputa. Sem ele, quem busca encontra outro negócio.</p>
+          <p>Isso não acontece no primeiro dia. O Google leva um tempo para conhecer um site novo, e o passo a passo para ele aparecer está em <a href="/blog/como-colocar-site-no-google/">como colocar seu site no Google</a>.</p>
+
+          <h2>2. O site responde antes de você precisar responder</h2>
+          <p>Todo dono de pequeno negócio conhece as mesmas perguntas no WhatsApp: "vocês entregam?", "qual o horário?", "atende no sábado?", "como faço o pedido?". Cada uma toma um pouco do dia.</p>
+          <p>No site, essas respostas ficam numa página só: o que você faz, como funciona o pedido, a região que atende, as formas de pagamento. Quem chega no WhatsApp depois de ler já vem sabendo o básico, e a conversa vai direto ao ponto. A pessoa que não combina com o que você oferece também descobre antes, e não toma o seu tempo.</p>
+
+          <h2>3. Confiança na hora de escolher</h2>
+          <p>Quando alguém está entre dois fornecedores, procura sinais de que o negócio é sério. Um endereço próprio, como <strong>seunegocio.com.br</strong>, um e-mail com o mesmo nome e uma página organizada passam essa impressão. Um link que leva para um perfil sem informação ou um site montado às pressas passa a impressão contrária, mesmo que o seu trabalho seja melhor.</p>
+          <p>Isso pesa mais em serviço que envolve dinheiro ou confiança: clínica, contabilidade, advocacia, reforma, eventos. Para quem vende para empresa, um site e um <a href="/email-profissional/">e-mail profissional</a> costumam ser cobrados antes mesmo do orçamento.</p>
+
+          <h2>4. O site é seu. O perfil é emprestado</h2>
+          <p>O Instagram muda as regras quando quer. Um dia o alcance cai, outro dia a conta é bloqueada por engano, e o caminho para recuperar pode ser longo. Tudo o que você construiu lá depende de uma empresa que não é sua.</p>
+          <p>O site fica num domínio registrado no seu CPF ou CNPJ. Ninguém tira esse endereço de você enquanto ele estiver pago, e ele continua funcionando se você trocar de rede social, de número de WhatsApp ou de quem cuida do marketing. Por isso o domínio tem que ficar <strong>no seu nome</strong>, nunca no de quem fez o site. O passo a passo está em <a href="/blog/como-registrar-dominio-com-br/">como registrar um domínio .com.br</a>.</p>
+
+          <h2>5. Um lugar para mandar todo mundo</h2>
+          <p>Cartão de visita, adesivo no carro, cardápio, panfleto, assinatura de e-mail, bio do Instagram e perfil do Google pedem um link. Com o site, todos levam para o mesmo lugar, que você controla e atualiza quando muda alguma coisa. Sem ele, cada material aponta para um canto, e mudar o número ou o horário vira uma caça a tudo o que foi impresso.</p>
+
+          <h2>O que o site não faz sozinho</h2>
+          <p>É melhor saber antes. O site não traz cliente só por existir. Ele ajuda quem já está procurando a te encontrar e a confiar, mas o resto continua dependendo do seu trabalho, do atendimento e da divulgação. Também precisa de cuidado: informação velha, telefone errado e foto de produto que você não vende mais afastam o cliente.</p>
+          <p>Ele também não precisa ser grande. Para a maioria dos pequenos negócios, uma página bem feita resolve: o que você faz, fotos reais, onde atende, como pedir e um botão de WhatsApp. O <a href="/blog/checklist-site-pequeno-negocio/">checklist do que um site precisa ter</a> mostra o que não pode faltar.</p>
+
+          <h2>Quando dá para esperar</h2>
+          <ul>
+            <li><strong>O negócio ainda está sendo testado</strong> e você não sabe se vai continuar no mesmo ramo daqui a alguns meses.</li>
+            <li><strong>Todos os clientes vêm por indicação</strong> e você já está com a agenda cheia, sem querer crescer agora.</li>
+            <li><strong>Você não consegue manter</strong> nem as informações básicas em dia. Nesse caso, comece pelo perfil da empresa no Google, que é mais simples.</li>
+          </ul>
+          <p>Fora desses casos, o site vale pelo que ele evita: o cliente que procurou e não achou, a pergunta repetida no WhatsApp e a venda perdida para quem parecia mais organizado. A comparação completa com o Instagram está em <a href="/blog/site-ou-instagram/">site ou só Instagram</a>.</p>
+
+          <h2>Por onde começar</h2>
+          <ol>
+            <li>Veja se o nome do seu negócio está livre como domínio na <a href="/ferramentas/consultar-dominio/">consulta de domínio .com.br</a>.</li>
+            <li>Separe fotos reais do seu trabalho, a lista de serviços e as perguntas que mais chegam no WhatsApp.</li>
+            <li>Decida o tamanho: uma página resolve para a maioria. Mais páginas fazem sentido quando você tem serviços bem diferentes ou atende várias cidades.</li>
+            <li>Faça o <a href="/orcamento-de-site/">simulador de orçamento</a> para ver uma prévia com o nome do seu negócio.</li>
+          </ol>
+          <p>Se uma página com tudo isso já atende você, o <a href="/site-barato/">Site Simples</a> da Kimera foi feito para esse caso: uma página com o que você faz, fotos, área de atendimento e botão de WhatsApp, no domínio registrado no seu nome.</p>
+""",
+        faq=[
+            ("Pequeno negócio precisa mesmo de site?", "Não é obrigatório, mas ajuda quem ainda não te conhece a te achar no Google e a confiar antes de chamar. Se a agenda já vive cheia só com indicação, dá para esperar."),
+            ("O site substitui o Instagram?", "Não. O Instagram mostra o dia a dia e o site guarda as informações fixas e aparece nas buscas. Os dois funcionam melhor juntos, com um levando para o outro."),
+            ("Uma página só já serve?", "Para a maioria dos pequenos negócios, sim. Uma página com o que você faz, fotos, região atendida e botão de WhatsApp resolve. Mais páginas fazem sentido quando há serviços bem diferentes entre si."),
+        ],
+    ),
+    dict(
+        slug="cores-da-marca",
+        curto="Como escolher as cores da marca",
+        titulo="Como Escolher as Cores da Sua Marca: Guia Prático",
+        h1="Como escolher as cores da sua marca <em>sem depender de achismo</em>",
+        desc="Como escolher as cores da sua marca: cor principal, tons de apoio, contraste para leitura no celular e como usar no Instagram, no site e na fachada.",
+        lead="A cor é a primeira coisa que o cliente guarda da sua marca, antes do nome. Escolher bem é menos sobre gosto pessoal e mais sobre o seu ramo, a concorrência e onde a cor vai aparecer.",
+        categoria="Design",
+        data="2026-12-18",
+        links=[("Identidade visual", "/identidade-visual/"), ("Artes para redes sociais", "/artes-para-redes-sociais/"), ("Paleta de cores grátis", "/ferramentas/paleta-de-cores/")],
+        corpo="""
+          <p>Saber <strong>como escolher as cores da marca</strong> evita um problema comum no pequeno negócio: cada material com uma cor diferente. O logo é vermelho, o Instagram usa rosa, a fachada é amarela e o site ficou azul porque era o modelo pronto. O cliente não sabe explicar, mas sente que falta padrão. Este guia mostra um caminho simples para escolher e manter as cores.</p>
+
+          <h2>Comece pela cor principal</h2>
+          <p>A marca precisa de uma cor que seja dela. É a que vai no logo, no botão do site e nos detalhes do Instagram. Para escolher, olhe três coisas, nesta ordem:</p>
+          <ol>
+            <li><strong>O que o seu ramo costuma usar.</strong> Saúde puxa para azul e verde, comida para tons quentes, advocacia e contabilidade para azul escuro e cinza. Seguir o costume ajuda o cliente a entender rápido o que você faz.</li>
+            <li><strong>O que os concorrentes da sua cidade usam.</strong> Se as três confeitarias da região são rosa, uma quarta rosa some no meio. Dá para ficar no clima do ramo e ainda ser diferente: um vinho, um verde-oliva, um laranja.</li>
+            <li><strong>Onde a cor vai aparecer.</strong> Uma cor muito clara some no sol, na fachada e no papel. Uma cor muito escura pode ficar parecida com preto no celular.</li>
+          </ol>
+          <p>O gosto pessoal entra depois, para escolher entre as opções que passaram nesses três filtros.</p>
+          <p>Um teste rápido ajuda a decidir: coloque a cor candidata num quadrado pequeno, do tamanho do ícone de um aplicativo, e veja no celular ao lado dos perfis dos concorrentes. Se ela some, fica parecida com a de alguém ou cansa a vista depois de alguns segundos, passe para a próxima. Se a sua marca já tem um logo que os clientes reconhecem, parta da cor dele em vez de começar do zero.</p>
+
+          <h2>Monte os tons de apoio a partir dela</h2>
+          <p>Uma cor sozinha não sustenta um site nem um feed. Você precisa de tons para fundo, texto e detalhes. O jeito mais seguro é tirar esses tons da própria cor principal: uma versão bem escura para textos e rodapé, uma clara para fundos de destaque e uma quase branca para áreas grandes. Como saem da mesma cor, eles combinam entre si.</p>
+          <p>Para completar, escolha uma <strong>cor de destaque</strong>, de preferência a oposta no círculo das cores, e use pouco: um selo de promoção, um detalhe numa arte. E um <strong>cinza</strong> puxado para a cor da marca, para textos secundários e linhas.</p>
+          <p>A <a href="/ferramentas/paleta-de-cores/">ferramenta de paleta de cores</a> faz essa conta para você: escolha a cor principal e ela mostra os tons de apoio, o destaque e o cinza, com o código HEX de cada um.</p>
+
+          <h2>Teste se dá para ler</h2>
+          <p>Uma cor bonita pode ser ruim atrás de texto. Amarelo com letra branca, verde-claro com letra branca e cinza com letra preta são combinações que somem no celular, e mais ainda no sol. A web tem uma regra para medir isso, a de contraste da WCAG: para texto pequeno, o contraste entre a letra e o fundo deve ser de pelo menos 4,5 para 1.</p>
+          <p>Não precisa fazer a conta. A ferramenta de paleta mostra, em cada cor, se o texto fica legível em cima dela. Se a sua cor principal não passar, ela ainda pode ser a cor da marca: use em títulos grandes, ícones e detalhes, e deixe o texto pequeno em cima de um fundo claro ou escuro.</p>
+
+          <h2>Quantas cores usar</h2>
+          <p>Para um pequeno negócio, menos é mais fácil de manter. Uma divisão que funciona:</p>
+          <ul>
+            <li><strong>Principal</strong>: logo, botões, títulos de destaque.</li>
+            <li><strong>Escura e clara</strong> da mesma cor: textos, fundos e áreas grandes.</li>
+            <li><strong>Destaque</strong>: só onde precisa chamar atenção.</li>
+            <li><strong>Branco e cinza</strong>: o respiro entre tudo isso.</li>
+          </ul>
+          <p>Mais cores que isso costumam virar bagunça, porque cada pessoa que for fazer uma arte vai escolher uma diferente.</p>
+
+          <h2>Tela e gráfica não são a mesma coisa</h2>
+          <p>O código HEX, como #E11D2A, é para tela: site, Instagram, WhatsApp. A gráfica trabalha com CMYK, e a mesma cor muda conforme o papel, o acabamento e a máquina. Um vermelho vivo na tela pode sair mais apagado no cartão de visita.</p>
+          <p>Por isso, antes de imprimir fachada, cardápio ou cartão em quantidade, peça uma prova de cor para a gráfica. Numa <a href="/identidade-visual/">identidade visual</a> feita por designer, os códigos para tela e para impressão já vêm definidos e testados.</p>
+
+          <h2>Escolheu? Agora mantenha</h2>
+          <ul>
+            <li>Anote os códigos num lugar fácil e mande para quem faz suas artes, seu site e sua fachada.</li>
+            <li>No Canva, salve as cores no kit de marca para não precisar digitar toda vez.</li>
+            <li>Use as mesmas cores em todos os posts. As <a href="/artes-para-redes-sociais/">artes para redes sociais</a> ficam com cara de marca quando seguem a paleta, e o feed fica com padrão.</li>
+            <li>No site, a cor principal vai no botão de WhatsApp e nos títulos, para o cliente reconhecer a marca que viu no Instagram.</li>
+          </ul>
+
+          <h2>Quando chamar um designer</h2>
+          <p>Escolher a paleta sozinho resolve para começar. Vale chamar um designer quando a marca ainda não tem logo, quando o logo atual não funciona pequeno no celular ou quando você vai investir em fachada, uniforme ou embalagem, que custam caro para refazer. Nesse caso, a cor é decidida junto com o logo e as fontes, e o padrão já sai pronto para todos os usos.</p>
+          <p>Com as cores escolhidas, o próximo passo é colocar a marca num lugar seu. O <a href="/site-barato/">Site Simples</a> da Kimera é uma página com o que você faz, fotos e botão de WhatsApp, já nas cores da sua marca e no domínio registrado no seu nome.</p>
+""",
+        faq=[
+            ("Quantas cores uma marca deve ter?", "Para pequeno negócio, uma cor principal, os tons claro e escuro dela, uma cor de destaque usada pouco e o branco com um cinza. Mais que isso fica difícil de manter igual em todo lugar."),
+            ("A cor do logo precisa ser a mesma do site?", "Sim. O site, o Instagram e o material impresso usam as mesmas cores, para o cliente reconhecer a marca em qualquer lugar."),
+            ("Por que a cor impressa saiu diferente da tela?", "A tela usa luz (RGB, código HEX) e a gráfica usa tinta (CMYK). A conversão muda a cor, e o papel também. Peça uma prova de cor antes de imprimir em quantidade."),
+        ],
+    ),
 ]

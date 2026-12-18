@@ -191,7 +191,7 @@ def page(path, title, description, body, graph, og_image="/assets/img/og-kimera.
   <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/assets/css/design-system.css">
   <link rel="stylesheet" href="/assets/css/styles.css">
-  <link rel="stylesheet" href="/assets/css/paginas.css">
+  <link rel="stylesheet" href="/assets/css/paginas.css?v=20261218">
   <link rel="icon" href="/assets/img/logo.ico">
 {jsonld(schema)}
 </head>
